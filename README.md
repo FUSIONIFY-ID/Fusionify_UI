@@ -146,7 +146,7 @@ Menjalankan sebagian: `npm test -- kursor` (nama file mengandung kata itu). Peme
 | `seo/` | Paket SEO, GEO, AIO, AEO: contoh `robots.txt` (bot AI diizinkan), `sitemap.xml` dengan hreflang, `llms.txt`, dan panduan langkah di luar kode |
 | `tokens/` | Token dan huruf untuk aplikasi native (Flutter, SwiftUI, Compose, React Native, Android XML untuk Kotlin/Java) |
 | `fonts/` | Afacad Flux, Sansation, Caveat, Exo 2 (woff2, OFL) |
-| `brand/` | Segel Fi, wordmark, emblem, logo horizontal/vertikal/legacy, ikon aplikasi (`app-icons/`) |
+| `brand/` | Segel Fi, wordmark, emblem, logo horizontal/vertikal/legacy, versi putih polos satu warna, ikon aplikasi (`app-icons/`) |
 | `mascot/` | Maskot badan penuh, kepala, papan, stiker bot; pose welcome, loading, empty, paid, pay-failed, offline; `POSE-BARU.md` untuk cara menambah pose |
 | `badge/` | "Sebuah produk dari FUSIONIFY" ID/EN, terang/gelap |
 | `demo/` | Halaman contoh semua komponen |

@@ -183,7 +183,7 @@ Di Figma, warna ada di koleksi `Warna` (grup `brand/`, `teks/`, `latar/`, `garis
 - **Segel bergelombang**: lingkaran 12 lekukan, `seal(50, 50, 44, 3.2, 12)` di viewBox 100 (`r = R + amp * sin(12a)`). Tersedia juga sebagai CSS mask `var(--seal-mask)` di `tokens.css`. Dipakai sebagai latar maskot, cincin kursor, bingkai foto, ikon layanan, nomor langkah, bulan, tirai transisi, loader, spinner.
 - **Titik i**: bulatan `--blue-light` di akhir judul hero.
 - **Gaya stiker**: garis tepi 2px `--edge`, bayangan pejal ke bawah (`--edge-shadow`), sudut bulat besar. Ini memang meminjam rasa neo-brutalism (aliran, bukan karya siapa pun), tapi identitas FUSIONIFY datang dari segel, maskot, palet biru, dan sudut bulat besar. Jangan menempel komponen dari UI kit neo-brutalism lain.
-- **Logo company**: segel Fi + wordmark resmi (SVG). Jangan pernah mengetik "FUSIONIFY" dengan font sebagai pengganti logo. Versi putih untuk latar gelap, mono putih untuk latar biru.
+- **Logo company**: segel Fi + wordmark resmi (SVG). Jangan pernah mengetik "FUSIONIFY" dengan font sebagai pengganti logo. Versi putih untuk latar gelap, mono putih untuk latar biru, dan putih polos (`brand/kit/*-all-white`, `fusionify-mark-white`) untuk cetak satu warna dan watermark.
 - **Logo produk**: produk boleh pakai logonya sendiri (mis. Premiumify memakai segel S biru), tetap dengan warna dan huruf di atas.
 
 ## Maskot

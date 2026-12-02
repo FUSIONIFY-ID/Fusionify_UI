@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.16.1 · 2 Desember 2026
+
+Aset baru, tidak ada kelas, markup, atau token yang berubah.
+
+- **Logo putih polos** di `brand/kit/` (SVG + PNG), disalin dari Media Kit fusionify.id: `fusionify-mark-white`, `fusionify-wordmark-all-white`, `fusionify-logo-horizontal-all-white`, `fusionify-logo-vertical-all-white`. Bagian biru segel jadi putih, huruf "fi", titiknya, dan bukaan lensa di huruf O tembus ke latar. Pakai untuk cetak satu warna, watermark, dan latar gelap atau biru. DESIGN.md, README, dan skill `fusionify-brand-style` ikut mencatatnya.
+
 ## 1.16.0 · 13 November 2026
 
 Perbaikan dari audit 13 November 2026 (`PETA-KODE.md` bagian 8.5). Tidak ada kelas atau markup yang dihapus atau diganti nama; produk yang naik dari 1.15 tidak perlu mengubah apa pun.

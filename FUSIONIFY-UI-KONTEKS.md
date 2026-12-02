@@ -362,6 +362,7 @@ Semua berlisensi SIL OFL, di-host sendiri dari `fonts/` (subset latin, `font-dis
 - **Segel Fi** (`brand/mark-128|256|512.webp`, sumber resolusi tinggi `brand/fusionify-mark.png` 1024px): favicon, menu, loader, tirai transisi.
 - **Wordmark resmi** (`brand/wordmark.svg`, warna #0D6CD7 dan #539DE9): menu. `wordmark-white.svg` untuk latar gelap, `wordmark-mono-white.svg` untuk latar biru.
 - **Logo horizontal dan vertikal**, versi terang dan putih: `brand/kit/`.
+- **Putih polos** satu warna (`brand/kit/fusionify-mark-white`, `fusionify-wordmark-all-white`, `fusionify-logo-horizontal-all-white`, `fusionify-logo-vertical-all-white`, SVG + PNG): bagian biru segel jadi putih, huruf "fi", titiknya, dan bukaan lensa di huruf O tembus ke latar. Untuk cetak satu warna, watermark, dan latar gelap atau biru.
 - **Logo legacy Fusion Tempest VPN** (`brand/kit/fusion-tempest-vpn-logo-legacy.png`) hanya untuk arsip.
 - **Badge produk**: `badge/produk-fusionify-{id,en}-{light,dark}.png`, ditaruh di footer web produk dan ditautkan ke https://fusionify.id.
 - Jangan mengetik ulang nama FUSIONIFY dengan font sebagai pengganti logo.
