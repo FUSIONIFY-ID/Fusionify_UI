@@ -14,9 +14,28 @@
 <a class="skip" href="#isi">Lewati ke konten</a>
 <header class="doc-head"><div class="wrap doc-head-inner">
   <a class="doc-brand" href="./index.html"><img src="../brand/mark-128.webp" alt="" width="38" height="38"> FUSIONIFY UI</a>
-  <div class="doc-actions"><a href="../templates/ikon.html">Ikon</a><button class="btn ghost sm" type="button" data-theme-toggle aria-pressed="false">Tema gelap</button></div>
+  <div class="doc-actions"><button class="btn ghost sm" type="button" data-theme-toggle aria-pressed="false">Tema gelap</button></div>
 </div></header>
-<main id="isi" tabindex="-1" class="wrap doc-main">
+<div class="wrap doc-shell">
+  <aside class="doc-sidebar">
+    <nav class="doc-side-nav" aria-label="Dokumentasi" data-portal-nav>
+      <span class="kicker">Panduan</span>
+      <a href="#komponen">Komponen</a>
+    <a href="#fondasi">Fondasi</a>
+    <a href="#pola">Pola</a>
+    <a href="#aset">Aset</a>
+    </nav>
+  </aside>
+  <details class="doc-mobile-menu" data-mobile-menu>
+    <summary>Menu dokumentasi</summary>
+    <nav aria-label="Dokumentasi" data-portal-nav>
+      <a href="#komponen">Komponen</a>
+    <a href="#fondasi">Fondasi</a>
+    <a href="#pola">Pola</a>
+    <a href="#aset">Aset</a>
+    </nav>
+  </details>
+<main id="isi" tabindex="-1" class="doc-main">
 <div class="doc-hero">
   <p class="kicker">Dokumentasi sistem desain</p>
   <h1 class="h-hero">Fusionify UI<span class="dot">.</span></h1>
@@ -29,28 +48,118 @@
     <input class="input" type="search" id="cari-komponen" placeholder="Contoh: dialog" autocomplete="off">
     <p role="status" data-search-result></p>
   </div>
-  <ul class="doc-cards"><li class="card" data-component="Tombol Button Aksi Jalankan aksi atau arahkan pengguna. Pakai satu aksi utama yang jelas per konteks."><p class="kicker">Aksi</p><h3><a href="komponen/tombol.html">Tombol</a></h3><p>Jalankan aksi atau arahkan pengguna. Pakai satu aksi utama yang jelas per konteks.</p></li>
-<li class="card" data-component="Kolom input Input Formulir Masukkan satu nilai dengan label yang tetap terlihat sebelum dan sesudah pengguna mengetik."><p class="kicker">Formulir</p><h3><a href="komponen/input.html">Kolom input</a></h3><p>Masukkan satu nilai dengan label yang tetap terlihat sebelum dan sesudah pengguna mengetik.</p></li>
-<li class="card" data-component="Dialog Dialog Lapisan Hentikan alur sebentar hanya untuk keputusan yang perlu perhatian penuh."><p class="kicker">Lapisan</p><h3><a href="komponen/dialog.html">Dialog</a></h3><p>Hentikan alur sebentar hanya untuk keputusan yang perlu perhatian penuh.</p></li>
-<li class="card" data-component="Navigasi Navigation Navigasi Bantu pengguna berpindah ke tujuan utama tanpa kehilangan konteks."><p class="kicker">Navigasi</p><h3><a href="komponen/navigasi.html">Navigasi</a></h3><p>Bantu pengguna berpindah ke tujuan utama tanpa kehilangan konteks.</p></li>
-<li class="card" data-component="Snackbar Snackbar Umpan balik Sampaikan konfirmasi singkat tanpa mengganggu aktivitas pengguna."><p class="kicker">Umpan balik</p><h3><a href="komponen/snackbar.html">Snackbar</a></h3><p>Sampaikan konfirmasi singkat tanpa mengganggu aktivitas pengguna.</p></li>
+  <div class="doc-catalog">
+  <section class="doc-group" data-component-group aria-labelledby="group-aksi-input">
+  <h3 id="group-aksi-input">Aksi & input</h3>
+  <ul class="doc-cards">
+    <li class="doc-component" data-component="Tombol Button Aksi Jalankan aksi atau arahkan pengguna. Pakai satu aksi utama yang jelas per konteks.">
+      <a class="doc-component-link" href="komponen/tombol.html">
+        <span class="doc-component-copy"><strong>Tombol</strong><span>Jalankan aksi atau arahkan pengguna. Pakai satu aksi utama yang jelas per konteks.</span></span>
+        <span class="doc-support"><span class="doc-tag">Web</span><span class="doc-tag">React</span><span class="doc-link-arrow" aria-hidden="true">›</span></span>
+      </a>
+    </li>
+    <li class="doc-component" data-component="Kolom input Input Formulir Masukkan satu nilai dengan label yang tetap terlihat sebelum dan sesudah pengguna mengetik.">
+      <a class="doc-component-link" href="komponen/input.html">
+        <span class="doc-component-copy"><strong>Kolom input</strong><span>Masukkan satu nilai dengan label yang tetap terlihat sebelum dan sesudah pengguna mengetik.</span></span>
+        <span class="doc-support"><span class="doc-tag">Web</span><span class="doc-link-arrow" aria-hidden="true">›</span></span>
+      </a>
+    </li>
   </ul>
+</section>
+<section class="doc-group" data-component-group aria-labelledby="group-arah-lapisan">
+  <h3 id="group-arah-lapisan">Navigasi & lapisan</h3>
+  <ul class="doc-cards">
+    <li class="doc-component" data-component="Navigasi Navigation Navigasi Bantu pengguna berpindah ke tujuan utama tanpa kehilangan konteks.">
+      <a class="doc-component-link" href="komponen/navigasi.html">
+        <span class="doc-component-copy"><strong>Navigasi</strong><span>Bantu pengguna berpindah ke tujuan utama tanpa kehilangan konteks.</span></span>
+        <span class="doc-support"><span class="doc-tag">Web</span><span class="doc-link-arrow" aria-hidden="true">›</span></span>
+      </a>
+    </li>
+    <li class="doc-component" data-component="Dialog Dialog Lapisan Hentikan alur sebentar hanya untuk keputusan yang perlu perhatian penuh.">
+      <a class="doc-component-link" href="komponen/dialog.html">
+        <span class="doc-component-copy"><strong>Dialog</strong><span>Hentikan alur sebentar hanya untuk keputusan yang perlu perhatian penuh.</span></span>
+        <span class="doc-support"><span class="doc-tag">Web</span><span class="doc-link-arrow" aria-hidden="true">›</span></span>
+      </a>
+    </li>
+  </ul>
+</section>
+<section class="doc-group" data-component-group aria-labelledby="group-umpan-balik">
+  <h3 id="group-umpan-balik">Umpan balik</h3>
+  <ul class="doc-cards">
+    <li class="doc-component" data-component="Snackbar Snackbar Umpan balik Sampaikan konfirmasi singkat tanpa mengganggu aktivitas pengguna.">
+      <a class="doc-component-link" href="komponen/snackbar.html">
+        <span class="doc-component-copy"><strong>Snackbar</strong><span>Sampaikan konfirmasi singkat tanpa mengganggu aktivitas pengguna.</span></span>
+        <span class="doc-support"><span class="doc-tag">Web</span><span class="doc-link-arrow" aria-hidden="true">›</span></span>
+      </a>
+    </li>
+  </ul>
+</section>
+  <div class="doc-empty" data-search-empty hidden>
+    <img src="../mascot/empty-420.webp" alt="" width="132" height="159" loading="lazy">
+    <div><h3>Tidak ada hasil</h3><p>Coba kata yang lebih pendek, misalnya dialog atau tombol.</p><button class="btn ghost sm" type="button" data-search-reset>Hapus pencarian</button></div>
+  </div>
+</div>
 </section>
 <section id="fondasi" class="doc-section" aria-labelledby="judul-fondasi">
   <h2 id="judul-fondasi" class="h-sec">Fondasi<span class="dot">.</span></h2>
+  <p>Empat dasar yang bikin halaman berbeda tetap terasa satu keluarga.</p>
   <div class="doc-foundations">
-  <div class="card"><h3>Tipografi</h3><p>Afacad Flux untuk judul, Sansation untuk teks antarmuka, Exo 2 untuk label kecil dan angka, Caveat untuk catatan tangan.</p></div>
-  <div class="card"><h3>Warna dan tema</h3><p>Biru FUSIONIFY untuk aksi utama, ink untuk teks, dan paper untuk latar. Ambil warna dari token, bukan dari salinan nilai hex.</p></div>
-  <div class="card"><h3>Ikon dan identitas</h3><p>Segel Fi, titik biru, garis membulat, dan maskot sesuai konteks. <a href="../templates/ikon.html">Buka katalog ikon</a>.</p></div>
-  <div class="card"><h3>Garis dan gerak</h3><p>Gunakan garis serta bayangan stiker ketika sesuai. Dokumentasi memakai varian teknis; area toko dan pembayaran punya kepadatan dan penekanan berbeda.</p></div>
+    <section class="card doc-foundation" aria-labelledby="tipografi-t"><h3 id="tipografi-t">Tipografi</h3>
+      <dl class="doc-type-preview">
+        <div><dt class="doc-type-head">Judul tegas</dt><dd>Afacad Flux · judul</dd></div>
+        <div><dt class="doc-type-body">Teks mudah dibaca.</dt><dd>Sansation · teks UI</dd></div>
+        <div><dt class="doc-type-num">01 / LABEL</dt><dd>Exo 2 · label dan angka</dd></div>
+        <div><dt class="doc-type-hand">Catatan kecil!</dt><dd>Caveat · tulisan tangan</dd></div>
+      </dl>
+    </section>
+    <section class="card doc-foundation" aria-labelledby="warna-t"><h3 id="warna-t">Warna dan tema</h3>
+      <p>Contoh warna berubah mengikuti tema. Salin nama token, bukan nilai warnanya.</p>
+      <ul class="doc-swatches">
+        <li><span class="doc-swatch doc-blue" aria-hidden="true"></span><code>--blue</code><button class="btn ghost sm" type="button" data-copy="var(--blue)" aria-label="Salin token blue">Salin</button></li>
+        <li><span class="doc-swatch doc-paper" aria-hidden="true"></span><code>--paper</code><button class="btn ghost sm" type="button" data-copy="var(--paper)" aria-label="Salin token paper">Salin</button></li>
+        <li><span class="doc-swatch doc-ink" aria-hidden="true"></span><code>--ink</code><button class="btn ghost sm" type="button" data-copy="var(--ink)" aria-label="Salin token ink">Salin</button></li>
+      </ul>
+    </section>
+    <section class="card doc-foundation" aria-labelledby="ikon-t"><h3 id="ikon-t">Ikon khas</h3>
+      <ul class="doc-icons">
+        <li><svg class="ikon" aria-hidden="true"><use href="../ikon/ikon.svg#ikon-segel"></use></svg><span>Segel</span></li>
+        <li><svg class="ikon" aria-hidden="true"><use href="../ikon/ikon.svg#ikon-fusi"></use></svg><span>Fusi</span></li>
+        <li><svg class="ikon" aria-hidden="true"><use href="../ikon/ikon.svg#ikon-progres"></use></svg><span>Progres</span></li>
+      </ul>
+      <p><a href="../templates/ikon.html">Jelajahi katalog ikon</a>.</p>
+    </section>
+    <section class="card doc-foundation" aria-labelledby="gerak-t"><h3 id="gerak-t">Garis dan gerak</h3>
+      <div class="doc-style-example" data-gaya="stiker"><span class="btn">Contoh gaya stiker</span></div>
+      <p>Dokumentasi memakai varian teknis. Sisakan gaya stiker untuk aksi, demo, atau halaman yang butuh ekspresi lebih.</p>
+    </section>
   </div>
+</section>
+<section id="pola" class="doc-section" aria-labelledby="judul-pola">
+  <h2 id="judul-pola" class="h-sec">Pola<span class="dot">.</span></h2>
+  <p>Pelajari bagaimana komponen dipakai bersama dalam satu alur.</p>
+  <ul class="doc-resource-list">
+    <li><a href="../templates/bayar-qris.html">Pembayaran QRIS</a><span>Menunggu, berhasil, kedaluwarsa, dan gagal.</span></li>
+    <li><a href="../templates/auth/verifikasi.html">Verifikasi akun</a><span>Kode OTP dan aksi kirim ulang.</span></li>
+    <li><a href="../templates/app-mobile.html">Navigasi aplikasi HP</a><span>Bar bawah dan rail pada layar yang lebih lebar.</span></li>
+  </ul>
+</section>
+<section id="aset" class="doc-section" aria-labelledby="judul-aset">
+  <h2 id="judul-aset" class="h-sec">Aset<span class="dot">.</span></h2>
+  <ul class="doc-resource-list">
+    <li><a href="../templates/ikon.html">Katalog ikon</a><span>Ikon orisinal dan contoh pemakaian.</span></li>
+    <li><a href="https://github.com/FUSIONIFY-ID/Fusionify_UI/tree/main/fonts">Font resmi</a><span>Afacad Flux, Sansation, Exo 2, dan Caveat.</span></li>
+    <li><a href="https://github.com/FUSIONIFY-ID/Fusionify_UI/tree/main/brand/kit">Logo dan segel</a><span>Varian untuk latar terang dan gelap.</span></li>
+    <li><a href="https://github.com/FUSIONIFY-ID/Fusionify_UI/tree/main/mascot">Maskot</a><span>Pose dan ekspresi sesuai konteks.</span></li>
+  </ul>
 </section>
 <section class="doc-section" aria-labelledby="judul-platform">
  <h2 id="judul-platform" class="h-sec">Dukungan platform<span class="dot">.</span></h2>
  <p>HTML/CSS: kelima komponen punya demo. React: lihat cakupan tiap komponen. Native: token tersedia, tetapi kesetaraan implementasi belum diverifikasi.</p>
  <p><a href="../templates/komponen.html">Buka katalog HTML lengkap</a> · <a href="https://github.com/FUSIONIFY-ID/Fusionify_UI/blob/main/tokens/README.md">Panduan token native</a></p>
 </section>
+<div class="toast" role="status" aria-live="polite" data-toast><span data-toast-text></span></div>
 </main>
+</div>
 <footer class="doc-foot"><div class="wrap">FUSIONIFY UI · Pratinjau dokumentasi. Komponen memakai kit yang sama.</div></footer>
 </body>
 </html>

@@ -4,9 +4,10 @@ Pratinjau tahap pertama untuk dokumentasi setingkat M3, memakai aset dan CSS Fus
 
 Dari root repo, jalankan `python3 -m http.server 8080`, lalu buka `http://localhost:8080/portal/`. Jangan membuka HTML dengan skema `file://`, karena skrip memakai ES modules.
 
-- Fondasi: tema, font, ikon dan ciri khas.
+- Navigasi: Komponen, Fondasi, Pola, dan Aset; sidebar desktop dan menu pada HP.
+- Fondasi: sampel font, warna bertoken, dan ikon orisinal. Katalog diringkas per kategori dan menunjukkan cakupan Web/React.
 - Lima spesifikasi: Tombol, Kolom input, Dialog, Navigasi, Snackbar.
-- Setiap halaman: demo, kode, aksesibilitas, dan status dukungan platform.
+- Setiap halaman: navigasi isi, demo, varian, kode, aksesibilitas, dan status dukungan platform.
 - Lanjutan: [validasi penerapan di FUSIONIFY Bot dan StudyDate](PILOT.md); perluas katalog per keluarga; validasi Figma dan native; baru sambungkan portal ke domain yang diotorisasi.
 
 Prototipe tidak mengubah komponen inti atau mengklaim kesetaraan React/native. `noindex` bukan kontrol akses.

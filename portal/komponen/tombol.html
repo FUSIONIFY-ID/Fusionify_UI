@@ -14,28 +14,56 @@
 <a class="skip" href="#isi">Lewati ke konten</a>
 <header class="doc-head"><div class="wrap doc-head-inner">
   <a class="doc-brand" href="../index.html"><img src="../../brand/mark-128.webp" alt="" width="38" height="38"> FUSIONIFY UI</a>
-  <div class="doc-actions"><a href="../../templates/ikon.html">Ikon</a><button class="btn ghost sm" type="button" data-theme-toggle aria-pressed="false">Tema gelap</button></div>
+  <div class="doc-actions"><button class="btn ghost sm" type="button" data-theme-toggle aria-pressed="false">Tema gelap</button></div>
 </div></header>
-<main id="isi" tabindex="-1" class="wrap doc-main">
+<div class="wrap doc-shell">
+  <aside class="doc-sidebar">
+    <nav class="doc-side-nav" aria-label="Dokumentasi" data-portal-nav>
+      <span class="kicker">Panduan</span>
+      <a href="../index.html#komponen" class="doc-parent-current">Komponen</a>
+    <a href="../index.html#fondasi">Fondasi</a>
+    <a href="../index.html#pola">Pola</a>
+    <a href="../index.html#aset">Aset</a>
+      <div class="doc-side-children"><span class="kicker">Komponen inti</span>
+        <a href="tombol.html" aria-current="page">Tombol</a>
+        <a href="input.html">Kolom input</a>
+        <a href="dialog.html">Dialog</a>
+        <a href="navigasi.html">Navigasi</a>
+        <a href="snackbar.html">Snackbar</a>
+      </div>
+    </nav>
+  </aside>
+  <details class="doc-mobile-menu" data-mobile-menu>
+    <summary>Menu dokumentasi</summary>
+    <nav aria-label="Dokumentasi" data-portal-nav>
+      <a href="../index.html#komponen" aria-current="location">Komponen</a>
+    <a href="../index.html#fondasi">Fondasi</a>
+    <a href="../index.html#pola">Pola</a>
+    <a href="../index.html#aset">Aset</a>
+    </nav>
+  </details>
+<main id="isi" tabindex="-1" class="doc-main">
 <nav aria-label="Lokasi halaman" class="doc-path"><a href="../index.html#komponen">Semua komponen</a> / <span aria-current="page">Tombol</span></nav>
-<div class="doc-hero"><p class="kicker">Aksi · Button</p><h1 class="h-hero">Tombol<span class="dot">.</span></h1><p class="lead">Jalankan aksi atau arahkan pengguna. Pakai satu aksi utama yang jelas per konteks.</p></div>
-<section class="doc-section" aria-labelledby="judul-demo"><h2 class="h-sec" id="judul-demo">Demo</h2><div class="card doc-demo"><div class="doc-demo-row">
+<div class="doc-hero doc-hero-component"><p class="kicker">Aksi · Button</p><h1 class="h-hero">Tombol<span class="dot">.</span></h1><p class="lead">Jalankan aksi atau arahkan pengguna. Pakai satu aksi utama yang jelas per konteks.</p></div>
+<nav class="doc-page-nav" aria-label="Di halaman ini"><a href="#demo">Demo</a><a href="#varian">Varian</a><a href="#kode">Kode</a><a href="#aksesibilitas">Aksesibilitas</a><a href="#platform">Platform</a></nav>
+<section id="demo" class="doc-section" aria-labelledby="judul-demo"><h2 class="h-sec" id="judul-demo">Demo</h2><div class="card doc-demo"><div class="doc-demo-row">
   <button class="btn" type="button" data-snackbar="Perubahan disimpan">Simpan</button>
   <button class="btn ghost" type="button" data-snackbar="Perubahan dibatalkan">Batal</button>
   <button class="btn" type="button" disabled aria-busy="true"><span class="spinner" aria-hidden="true"></span>Menyimpan</button>
 </div></div></section>
-<section class="doc-section" aria-labelledby="judul-kode"><h2 class="h-sec" id="judul-kode">Kode HTML</h2>
+<section id="varian" class="doc-section" aria-labelledby="judul-varian"><h2 class="h-sec" id="judul-varian">Varian</h2><p>Utama untuk aksi paling penting, ghost untuk aksi sekunder, dan danger untuk aksi yang berisiko. Saat proses berlangsung, pertahankan label yang menjelaskan apa yang sedang terjadi.</p></section>
+<section id="kode" class="doc-section" aria-labelledby="judul-kode"><h2 class="h-sec" id="judul-kode">Kode HTML</h2>
  <div class="code-block"><pre><code>&lt;button class=&quot;btn&quot; type=&quot;button&quot;&gt;Simpan&lt;/button&gt;
 &lt;button class=&quot;btn ghost&quot; type=&quot;button&quot;&gt;Batal&lt;/button&gt;</code></pre><button class="btn sm ghost" type="button" data-copy>Salin kode</button></div>
  <p>Demo interaktif memakai <code>initApp()</code> dari kit. <a href="../../templates/komponen.html#tombol">Lihat contoh di katalog kit</a>.</p>
 </section>
-<section class="doc-section" aria-labelledby="judul-panduan"><h2 class="h-sec" id="judul-panduan">Panduan</h2><div class="doc-foundations"><div class="card"><h3>Varian</h3><p>Utama untuk aksi paling penting, ghost untuk aksi sekunder, dan danger untuk aksi yang berisiko. Saat proses berlangsung, pertahankan label yang menjelaskan apa yang sedang terjadi.</p></div>
-<div class="card"><h3>Aksesibilitas</h3><p>Pakai button untuk aksi dan a untuk pindah halaman. Beri nama aksesibel pada tombol ikon; jangan menghilangkan fokus keyboard. Untuk disabled, tulis alasannya di dekat tombol jika tidak jelas.</p></div></div></section>
-<section class="doc-section" aria-labelledby="judul-platform"><h2 class="h-sec" id="judul-platform">Dukungan platform</h2>
+<section id="aksesibilitas" class="doc-section" aria-labelledby="judul-aksesibilitas"><h2 class="h-sec" id="judul-aksesibilitas">Aksesibilitas</h2><p>Pakai button untuk aksi dan a untuk pindah halaman. Beri nama aksesibel pada tombol ikon; jangan menghilangkan fokus keyboard. Untuk disabled, tulis alasannya di dekat tombol jika tidak jelas.</p></section>
+<section id="platform" class="doc-section" aria-labelledby="judul-platform"><h2 class="h-sec" id="judul-platform">Dukungan platform</h2>
   <dl class="doc-platform"><div><dt>HTML/CSS</dt><dd>Demo dan contoh kode tersedia</dd></div><div><dt>React</dt><dd>Tersedia: Tombol</dd></div><div><dt>Native</dt><dd>Token gaya; komponen belum diverifikasi</dd></div></dl>
 </section>
 <div class="toast" role="status" aria-live="polite" data-toast><span data-toast-text></span></div>
 </main>
+</div>
 <footer class="doc-foot"><div class="wrap">FUSIONIFY UI · Pratinjau dokumentasi. Komponen memakai kit yang sama.</div></footer>
 </body>
 </html>

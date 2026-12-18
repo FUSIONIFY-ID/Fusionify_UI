@@ -35,3 +35,82 @@
 .doc-foot { color:var(--ink-2); border-block-start:1px solid var(--line); padding-block:20px; }
 [hidden] { display:none !important; }
 .no-js :is([data-theme-toggle],[data-copy],[data-open-modal],[data-snackbar],[data-demo-input] [type=submit]) { display:none; }
+
+/* Tata letak portal dokumentasi; komponen tetap bersumber dari kit. */
+.doc-shell { display:grid; gap:0 34px; grid-template-columns:minmax(0,1fr); max-width:1240px; }
+.doc-shell .doc-main { min-width:0; width:100%; max-width:none; }
+.doc-sidebar { display:none; }
+.doc-mobile-menu { border-block-end:1px solid var(--line); }
+.doc-mobile-menu > summary { padding:15px 0; color:var(--ink); cursor:pointer; font-weight:700; }
+.doc-mobile-menu > summary::marker { color:var(--text-blue); }
+.doc-side-nav,.doc-mobile-menu nav { display:grid; gap:5px; }
+.doc-mobile-menu nav { padding:0 0 14px; }
+:is(.doc-side-nav,.doc-mobile-menu nav) a { display:block; min-height:44px; padding:9px 12px; border-radius:var(--r-m); color:var(--ink-2); text-decoration:none; }
+:is(.doc-side-nav,.doc-mobile-menu nav) a:hover { background:var(--surface); color:var(--ink); }
+:is(.doc-side-nav,.doc-mobile-menu nav) a[aria-current] { color:var(--text-blue-deep); background:var(--surface); font-weight:700; box-shadow:inset 3px 0 var(--blue); }
+@media (min-width:960px) {
+  .doc-shell { grid-template-columns:190px minmax(0,1fr); }
+  .doc-sidebar { display:block; border-inline-end:1px solid var(--line); padding:32px 18px 32px 0; }
+  .doc-side-nav { position:sticky; top:24px; }
+  .doc-side-nav .kicker { margin:0 0 10px 12px; }
+  .doc-mobile-menu { display:none; }
+}
+.doc-hero { padding-block:clamp(27px,5vw,60px) 14px; }
+.doc-hero .h-hero { font-size:clamp(38px,7vw,76px); line-height:.99; margin-block:8px 12px; }
+.doc-hero .lead { max-width:55ch; }
+.doc-section { margin-block:26px 45px; scroll-margin-top:24px; }
+.doc-section > p { max-width:72ch; }
+.doc-hero-component { padding-block-start:22px; }
+.doc-hero-component .h-hero { font-size:clamp(36px,6vw,60px); }
+.doc-page-nav { display:flex; gap:6px 16px; flex-wrap:wrap; padding-block:8px; border-block:1px solid var(--line); }
+.doc-page-nav a { min-height:36px; display:inline-flex; align-items:center; color:var(--text-blue-deep); font-weight:700; }
+.doc-main .doc-cards { display:block; margin:0; }
+.doc-group { margin-block-start:18px; }
+.doc-group > h3 { margin:0; padding-block:7px; font:700 .9rem var(--f-num); letter-spacing:.05em; color:var(--ink-2); }
+.doc-component { border-block-start:1px solid var(--line); }
+.doc-component:last-child { border-block-end:1px solid var(--line); }
+.doc-component-link { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:7px 14px; min-height:66px; padding:9px 8px; text-decoration:none; border-radius:8px; color:var(--ink); }
+.doc-component-link:hover { background:var(--surface); }
+.doc-component-copy { min-width:0; display:grid; gap:1px; }
+.doc-component-copy strong { color:var(--ink); font:800 1.32rem var(--f-head); }
+.doc-component-copy span { color:var(--ink-2); font-size:.92rem; }
+.doc-support { display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:5px; }
+.doc-tag { border:1px solid var(--line); border-radius:999px; padding:2px 7px; color:var(--ink-2); background:var(--card); font:700 .75rem var(--f-num); }
+.doc-link-arrow { font-size:1.35rem; color:var(--text-blue); }
+@media (max-width:450px) {
+  .doc-component-link { grid-template-columns:1fr; gap:5px; }
+  .doc-support { justify-content:flex-start; }
+  .doc-link-arrow { display:none; }
+}
+.doc-empty { display:flex; align-items:center; gap:14px; padding:16px; border:1px solid var(--line); border-radius:var(--r-l); background:var(--card); }
+.doc-empty img { width:clamp(68px,18vw,132px); height:auto; }
+.doc-empty h3,.doc-empty p { margin:0 0 8px; }
+.doc-foundations { grid-template-columns:1fr; }
+@media (min-width:650px) { .doc-foundations { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.doc-foundation { display:grid; align-content:start; gap:10px; }
+.doc-foundation .doc-type-preview,.doc-swatches,.doc-icons,.doc-resource-list { padding:0; margin:0; list-style:none; }
+.doc-type-preview div { padding-block:4px; border-block-end:1px solid var(--line); }
+.doc-type-preview dt { margin:0; line-height:1.13; }
+.doc-type-preview dd { margin:0; color:var(--ink-2); font-size:.85rem; }
+.doc-type-head { font:800 1.7rem var(--f-head); }
+.doc-type-body { font:400 1rem var(--f-body); }
+.doc-type-num { font:700 1rem var(--f-num); }
+.doc-type-hand { font:600 1.3rem var(--f-hand); }
+.doc-swatches li { padding-block:6px; display:grid; grid-template-columns:26px minmax(0,1fr) auto; gap:8px; align-items:center; border-block-end:1px solid var(--line); }
+.doc-swatch { width:26px; height:26px; border:1px solid var(--line); border-radius:6px; }
+.doc-blue { background:var(--blue); }
+.doc-paper { background:var(--paper); }
+.doc-ink { background:var(--ink); }
+.doc-icons { display:flex; gap:12px; flex-wrap:wrap; }
+.doc-icons li { display:grid; justify-items:center; gap:4px; color:var(--ink-2); font-size:.85rem; }
+.doc-icons .ikon { width:28px; height:28px; color:var(--ink); }
+.doc-style-example { --edge:var(--ink); --edge-width:2px; --r-l:30px; --shadow-pop:0 3px 0 var(--edge-shadow); --shadow-sticker:0 6px 0 var(--edge-shadow); padding-block:2px 9px; }
+.doc-resource-list li { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.35fr); align-items:center; gap:4px 12px; padding:10px 0; border-block-start:1px solid var(--line); }
+.doc-resource-list li:last-child { border-block-end:1px solid var(--line); }
+.doc-resource-list li span { color:var(--ink-2); }
+@media (max-width:530px) { .doc-resource-list li { grid-template-columns:1fr; } }
+:where(.doc-main,.doc-sidebar,.doc-mobile-menu) :focus-visible { outline:2px solid var(--text-blue); outline-offset:3px; }
+
+.doc-side-children { display:grid; gap:3px; margin-block-start:16px; border-block-start:1px solid var(--line); padding-block-start:14px; }
+.doc-side-children a { font-size:.92rem; }
+.doc-parent-current { font-weight:700; }
