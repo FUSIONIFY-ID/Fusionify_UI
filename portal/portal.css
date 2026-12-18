@@ -1,0 +1,37 @@
+/* Tata letak dokumentasi saja; visual komponen diambil dari Fusionify UI. */
+.doc-head { border-block-end:1px solid var(--line); background:var(--card); }
+.doc-head-inner,.doc-actions,.doc-demo-row { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+.doc-head-inner { justify-content:space-between; min-height:68px; padding-block:10px; }
+.doc-brand { display:inline-flex; gap:10px; align-items:center; color:var(--ink); font-weight:700; }
+.doc-brand img { flex:none; }
+.doc-main { max-width:1060px; }
+.doc-hero { padding-block:clamp(36px,7vw,88px) 28px; }
+.doc-hero .h-hero { font-size:clamp(42px,8vw,86px); }
+.doc-hero .lead { margin-inline:0; }
+.doc-section { margin-block:28px 52px; scroll-margin-top:20px; }
+.doc-section .h-sec { font-size:clamp(28px,4vw,46px); margin-block-end:16px; }
+.doc-cards,.doc-foundations { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 240px),1fr)); gap:16px; padding:0; }
+.doc-cards { list-style:none; }
+.doc-main .card { padding:22px; min-width:0; }
+.doc-main .card h3 { margin:6px 0 8px; font-family:var(--f-head); font-size:1.45rem; }
+.doc-main .card p,.doc-platform dd { margin:0; }
+.doc-main .card a,.doc-path a { text-decoration:underline; text-underline-offset:.15em; }
+.doc-search { max-width:440px; margin-block:16px; }
+.doc-search [role="status"] { margin-block:6px; }
+.doc-path { margin-block-start:20px; color:var(--ink-2); }
+.doc-demo { min-height:110px; }
+.doc-form { display:grid; gap:8px; place-items:start; max-width:420px; }
+.doc-form p { overflow-wrap:anywhere; }
+.doc-form [role="alert"]:not(:empty) { color:var(--danger); }
+.doc-main .code-block pre { overflow:auto; padding:16px; margin:0; }
+.doc-main .code-block { overflow:hidden; }
+.doc-main .code-block [data-copy] { position:static; margin:0 12px 12px; }
+.doc-platform,.doc-nav-targets { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 200px),1fr)); gap:12px; }
+.doc-platform dt,.doc-nav-targets dt { font-weight:700; }
+.doc-platform dd,.doc-nav-targets dd { margin:0; }
+.doc-main .doc-nav-example { position:static; inset:auto; z-index:auto; display:flex; width:100%; transform:none; }
+.doc-nav-targets div { padding:8px; scroll-margin-top:12px; }
+.doc-nav-targets div:target { outline:2px solid var(--text-blue); outline-offset:2px; }
+.doc-foot { color:var(--ink-2); border-block-start:1px solid var(--line); padding-block:20px; }
+[hidden] { display:none !important; }
+.no-js :is([data-theme-toggle],[data-copy],[data-open-modal],[data-snackbar],[data-demo-input] [type=submit]) { display:none; }

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id" class="no-js" data-gaya="teknis">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dokumentasi · Fusionify UI</title>
+<script>document.documentElement.classList.replace("no-js","js");try{const tema=localStorage.getItem("fy-theme");if(tema==="light"||tema==="dark")document.documentElement.dataset.theme=tema}catch{}</script>
+<link rel="icon" href="../brand/mark-128.webp">
+<link rel="stylesheet" href="../css/fusionify.css">
+<link rel="stylesheet" href="./portal.css">
+<script type="module" src="./portal.js"></script>
+</head>
+<body>
+<a class="skip" href="#isi">Lewati ke konten</a>
+<header class="doc-head"><div class="wrap doc-head-inner">
+  <a class="doc-brand" href="./index.html"><img src="../brand/mark-128.webp" alt="" width="38" height="38"> FUSIONIFY UI</a>
+  <div class="doc-actions"><a href="../templates/ikon.html">Ikon</a><button class="btn ghost sm" type="button" data-theme-toggle aria-pressed="false">Tema gelap</button></div>
+</div></header>
+<main id="isi" tabindex="-1" class="wrap doc-main">
+<div class="doc-hero">
+  <p class="kicker">Dokumentasi sistem desain</p>
+  <h1 class="h-hero">Fusionify UI<span class="dot">.</span></h1>
+  <p class="lead">Fondasi, ikon, dan komponen FUSIONIFY. Mulai dari lima komponen inti, masing-masing dengan demo, kode, dan panduan aksesibilitas.</p>
+</div>
+<section class="doc-section" id="komponen" aria-labelledby="judul-komponen">
+  <h2 id="judul-komponen" class="h-sec">Komponen<span class="dot">.</span></h2>
+  <div class="doc-search" hidden data-search-ui>
+    <label class="field" for="cari-komponen"><span>Cari komponen</span></label>
+    <input class="input" type="search" id="cari-komponen" placeholder="Contoh: dialog" autocomplete="off">
+    <p role="status" data-search-result></p>
+  </div>
+  <ul class="doc-cards"><li class="card" data-component="Tombol Button Aksi Jalankan aksi atau arahkan pengguna. Pakai satu aksi utama yang jelas per konteks."><p class="kicker">Aksi</p><h3><a href="komponen/tombol.html">Tombol</a></h3><p>Jalankan aksi atau arahkan pengguna. Pakai satu aksi utama yang jelas per konteks.</p></li>
+<li class="card" data-component="Kolom input Input Formulir Masukkan satu nilai dengan label yang tetap terlihat sebelum dan sesudah pengguna mengetik."><p class="kicker">Formulir</p><h3><a href="komponen/input.html">Kolom input</a></h3><p>Masukkan satu nilai dengan label yang tetap terlihat sebelum dan sesudah pengguna mengetik.</p></li>
+<li class="card" data-component="Dialog Dialog Lapisan Hentikan alur sebentar hanya untuk keputusan yang perlu perhatian penuh."><p class="kicker">Lapisan</p><h3><a href="komponen/dialog.html">Dialog</a></h3><p>Hentikan alur sebentar hanya untuk keputusan yang perlu perhatian penuh.</p></li>
+<li class="card" data-component="Navigasi Navigation Navigasi Bantu pengguna berpindah ke tujuan utama tanpa kehilangan konteks."><p class="kicker">Navigasi</p><h3><a href="komponen/navigasi.html">Navigasi</a></h3><p>Bantu pengguna berpindah ke tujuan utama tanpa kehilangan konteks.</p></li>
+<li class="card" data-component="Snackbar Snackbar Umpan balik Sampaikan konfirmasi singkat tanpa mengganggu aktivitas pengguna."><p class="kicker">Umpan balik</p><h3><a href="komponen/snackbar.html">Snackbar</a></h3><p>Sampaikan konfirmasi singkat tanpa mengganggu aktivitas pengguna.</p></li>
+  </ul>
+</section>
+<section id="fondasi" class="doc-section" aria-labelledby="judul-fondasi">
+  <h2 id="judul-fondasi" class="h-sec">Fondasi<span class="dot">.</span></h2>
+  <div class="doc-foundations">
+  <div class="card"><h3>Tipografi</h3><p>Afacad Flux untuk judul, Sansation untuk teks antarmuka, Exo 2 untuk label kecil dan angka, Caveat untuk catatan tangan.</p></div>
+  <div class="card"><h3>Warna dan tema</h3><p>Biru FUSIONIFY untuk aksi utama, ink untuk teks, dan paper untuk latar. Ambil warna dari token, bukan dari salinan nilai hex.</p></div>
+  <div class="card"><h3>Ikon dan identitas</h3><p>Segel Fi, titik biru, garis membulat, dan maskot sesuai konteks. <a href="../templates/ikon.html">Buka katalog ikon</a>.</p></div>
+  <div class="card"><h3>Garis dan gerak</h3><p>Gunakan garis serta bayangan stiker ketika sesuai. Dokumentasi memakai varian teknis; area toko dan pembayaran punya kepadatan dan penekanan berbeda.</p></div>
+  </div>
+</section>
+<section class="doc-section" aria-labelledby="judul-platform">
+ <h2 id="judul-platform" class="h-sec">Dukungan platform<span class="dot">.</span></h2>
+ <p>HTML/CSS: kelima komponen punya demo. React: lihat cakupan tiap komponen. Native: token tersedia, tetapi kesetaraan implementasi belum diverifikasi.</p>
+ <p><a href="../templates/komponen.html">Buka katalog HTML lengkap</a> · <a href="https://github.com/FUSIONIFY-ID/Fusionify_UI/blob/main/tokens/README.md">Panduan token native</a></p>
+</section>
+</main>
+<footer class="doc-foot"><div class="wrap">FUSIONIFY UI · Pratinjau dokumentasi. Komponen memakai kit yang sama.</div></footer>
+</body>
+</html>

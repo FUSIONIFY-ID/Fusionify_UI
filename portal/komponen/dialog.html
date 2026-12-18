@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id" class="no-js" data-gaya="teknis">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dialog · Fusionify UI</title>
+<script>document.documentElement.classList.replace("no-js","js");try{const tema=localStorage.getItem("fy-theme");if(tema==="light"||tema==="dark")document.documentElement.dataset.theme=tema}catch{}</script>
+<link rel="icon" href="../../brand/mark-128.webp">
+<link rel="stylesheet" href="../../css/fusionify.css">
+<link rel="stylesheet" href="../portal.css">
+<script type="module" src="../portal.js"></script>
+</head>
+<body>
+<a class="skip" href="#isi">Lewati ke konten</a>
+<header class="doc-head"><div class="wrap doc-head-inner">
+  <a class="doc-brand" href="../index.html"><img src="../../brand/mark-128.webp" alt="" width="38" height="38"> FUSIONIFY UI</a>
+  <div class="doc-actions"><a href="../../templates/ikon.html">Ikon</a><button class="btn ghost sm" type="button" data-theme-toggle aria-pressed="false">Tema gelap</button></div>
+</div></header>
+<main id="isi" tabindex="-1" class="wrap doc-main">
+<nav aria-label="Lokasi halaman" class="doc-path"><a href="../index.html#komponen">Semua komponen</a> / <span aria-current="page">Dialog</span></nav>
+<div class="doc-hero"><p class="kicker">Lapisan · Dialog</p><h1 class="h-hero">Dialog<span class="dot">.</span></h1><p class="lead">Hentikan alur sebentar hanya untuk keputusan yang perlu perhatian penuh.</p></div>
+<section class="doc-section" aria-labelledby="judul-demo"><h2 class="h-sec" id="judul-demo">Demo</h2><div class="card doc-demo"><button class="btn" type="button" data-open-modal="demo-dialog">Buka dialog</button>
+<dialog class="modal" id="demo-dialog" aria-labelledby="demo-dialog-title">
+  <div class="m-body"><h2 id="demo-dialog-title">Batalkan perubahan?</h2><p>Ini hanya simulasi. Tidak ada data yang berubah.</p></div>
+  <div class="m-foot">
+    <button class="btn ghost" type="button" data-close autofocus>Kembali</button>
+    <button class="btn" type="button" data-close>Batalkan perubahan</button>
+  </div>
+</dialog></div></section>
+<section class="doc-section" aria-labelledby="judul-kode"><h2 class="h-sec" id="judul-kode">Kode HTML</h2>
+ <div class="code-block"><pre><code>&lt;button class=&quot;btn&quot; type=&quot;button&quot; data-open-modal=&quot;demo-dialog&quot;&gt;Buka dialog&lt;/button&gt;
+&lt;dialog class=&quot;modal&quot; id=&quot;demo-dialog&quot; aria-labelledby=&quot;demo-dialog-title&quot;&gt;
+  &lt;div class=&quot;m-body&quot;&gt;&lt;h2 id=&quot;demo-dialog-title&quot;&gt;Batalkan perubahan?&lt;/h2&gt;&lt;p&gt;Ini hanya simulasi. Tidak ada data yang berubah.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class=&quot;m-foot&quot;&gt;
+    &lt;button class=&quot;btn ghost&quot; type=&quot;button&quot; data-close autofocus&gt;Kembali&lt;/button&gt;
+    &lt;button class=&quot;btn&quot; type=&quot;button&quot; data-close&gt;Batalkan perubahan&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;</code></pre><button class="btn sm ghost" type="button" data-copy>Salin kode</button></div>
+ <p>Demo interaktif memakai <code>initApp()</code> dari kit. <a href="../../templates/komponen.html#sheet">Lihat contoh di katalog kit</a>.</p>
+</section>
+<section class="doc-section" aria-labelledby="judul-panduan"><h2 class="h-sec" id="judul-panduan">Panduan</h2><div class="doc-foundations"><div class="card"><h3>Varian</h3><p>Gunakan dialog untuk konfirmasi. Untuk pilihan tambahan yang perlu ruang lebih besar di HP, pertimbangkan bottom sheet. Untuk pesan singkat yang tidak memblokir, pakai snackbar.</p></div>
+<div class="card"><h3>Aksesibilitas</h3><p>Beri judul yang ditautkan dengan aria-labelledby dan tombol tutup yang jelas. Pastikan Escape, fokus di dalam dialog, dan pengembalian fokus ke pemicu bekerja. Fokus awal untuk keputusan berisiko sebaiknya pada Batal.</p></div></div></section>
+<section class="doc-section" aria-labelledby="judul-platform"><h2 class="h-sec" id="judul-platform">Dukungan platform</h2>
+  <dl class="doc-platform"><div><dt>HTML/CSS</dt><dd>Demo dan contoh kode tersedia</dd></div><div><dt>React</dt><dd>Gunakan HTML/CSS dan pengendali kit; belum ada wrapper khusus</dd></div><div><dt>Native</dt><dd>Token gaya; komponen belum diverifikasi</dd></div></dl>
+</section>
+<div class="toast" role="status" aria-live="polite" data-toast><span data-toast-text></span></div>
+</main>
+<footer class="doc-foot"><div class="wrap">FUSIONIFY UI · Pratinjau dokumentasi. Komponen memakai kit yang sama.</div></footer>
+</body>
+</html>

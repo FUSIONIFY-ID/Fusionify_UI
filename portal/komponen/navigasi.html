@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id" class="no-js" data-gaya="teknis">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Navigasi · Fusionify UI</title>
+<script>document.documentElement.classList.replace("no-js","js");try{const tema=localStorage.getItem("fy-theme");if(tema==="light"||tema==="dark")document.documentElement.dataset.theme=tema}catch{}</script>
+<link rel="icon" href="../../brand/mark-128.webp">
+<link rel="stylesheet" href="../../css/fusionify.css">
+<link rel="stylesheet" href="../portal.css">
+<script type="module" src="../portal.js"></script>
+</head>
+<body>
+<a class="skip" href="#isi">Lewati ke konten</a>
+<header class="doc-head"><div class="wrap doc-head-inner">
+  <a class="doc-brand" href="../index.html"><img src="../../brand/mark-128.webp" alt="" width="38" height="38"> FUSIONIFY UI</a>
+  <div class="doc-actions"><a href="../../templates/ikon.html">Ikon</a><button class="btn ghost sm" type="button" data-theme-toggle aria-pressed="false">Tema gelap</button></div>
+</div></header>
+<main id="isi" tabindex="-1" class="wrap doc-main">
+<nav aria-label="Lokasi halaman" class="doc-path"><a href="../index.html#komponen">Semua komponen</a> / <span aria-current="page">Navigasi</span></nav>
+<div class="doc-hero"><p class="kicker">Navigasi · Navigation</p><h1 class="h-hero">Navigasi<span class="dot">.</span></h1><p class="lead">Bantu pengguna berpindah ke tujuan utama tanpa kehilangan konteks.</p></div>
+<section class="doc-section" aria-labelledby="judul-demo"><h2 class="h-sec" id="judul-demo">Demo</h2><div class="card doc-demo"><nav class="navbar doc-nav-example" aria-label="Contoh navigasi" data-demo-nav>
+  <a href="#demo-beranda" aria-current="location"><span class="lbl">Beranda</span></a>
+  <a href="#demo-jelajah"><span class="lbl">Jelajah</span></a>
+  <a href="#demo-profil"><span class="lbl">Profil</span></a>
+</nav>
+<dl class="doc-nav-targets">
+  <div id="demo-beranda"><dt>Beranda</dt><dd>Ringkasan aktivitas.</dd></div>
+  <div id="demo-jelajah"><dt>Jelajah</dt><dd>Temukan produk atau konten.</dd></div>
+  <div id="demo-profil"><dt>Profil</dt><dd>Preferensi dan akun.</dd></div>
+</dl></div></section>
+<section class="doc-section" aria-labelledby="judul-kode"><h2 class="h-sec" id="judul-kode">Kode HTML</h2>
+ <div class="code-block"><pre><code>&lt;nav class=&quot;navbar&quot; aria-label=&quot;Navigasi utama&quot;&gt;
+  &lt;a href=&quot;/beranda&quot; aria-current=&quot;page&quot;&gt;&lt;span class=&quot;lbl&quot;&gt;Beranda&lt;/span&gt;&lt;/a&gt;
+  &lt;a href=&quot;/jelajah&quot;&gt;&lt;span class=&quot;lbl&quot;&gt;Jelajah&lt;/span&gt;&lt;/a&gt;
+  &lt;a href=&quot;/profil&quot;&gt;&lt;span class=&quot;lbl&quot;&gt;Profil&lt;/span&gt;&lt;/a&gt;
+&lt;/nav&gt;</code></pre><button class="btn sm ghost" type="button" data-copy>Salin kode</button></div>
+ <p>Demo interaktif memakai <code>initApp()</code> dari kit. <a href="../../templates/app-mobile.html">Lihat contoh di katalog kit</a>.</p>
+</section>
+<section class="doc-section" aria-labelledby="judul-panduan"><h2 class="h-sec" id="judul-panduan">Panduan</h2><div class="doc-foundations"><div class="card"><h3>Varian</h3><p>Pakai bar bawah pada layar ringkas, rail pada layar sedang, dan sidebar jika ruang dan hierarki membutuhkannya. Demo ini memperlihatkan bar, bukan seluruh aplikasi.</p></div>
+<div class="card"><h3>Aksesibilitas</h3><p>Pakai nav dengan nama yang jelas. Tandai halaman aktif dengan aria-current=&quot;page&quot;. Pertahankan label teks dan urutan tujuan saat layout berubah; ikon dekoratif tidak perlu dibaca.</p></div></div></section>
+<section class="doc-section" aria-labelledby="judul-platform"><h2 class="h-sec" id="judul-platform">Dukungan platform</h2>
+  <dl class="doc-platform"><div><dt>HTML/CSS</dt><dd>Demo dan contoh kode tersedia</dd></div><div><dt>React</dt><dd>Gunakan HTML/CSS kit; belum ada wrapper navigasi utama</dd></div><div><dt>Native</dt><dd>Token dan panduan adaptif; komponen belum diverifikasi</dd></div></dl>
+</section>
+<div class="toast" role="status" aria-live="polite" data-toast><span data-toast-text></span></div>
+</main>
+<footer class="doc-foot"><div class="wrap">FUSIONIFY UI · Pratinjau dokumentasi. Komponen memakai kit yang sama.</div></footer>
+</body>
+</html>

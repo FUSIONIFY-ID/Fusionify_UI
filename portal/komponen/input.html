@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id" class="no-js" data-gaya="teknis">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kolom input · Fusionify UI</title>
+<script>document.documentElement.classList.replace("no-js","js");try{const tema=localStorage.getItem("fy-theme");if(tema==="light"||tema==="dark")document.documentElement.dataset.theme=tema}catch{}</script>
+<link rel="icon" href="../../brand/mark-128.webp">
+<link rel="stylesheet" href="../../css/fusionify.css">
+<link rel="stylesheet" href="../portal.css">
+<script type="module" src="../portal.js"></script>
+</head>
+<body>
+<a class="skip" href="#isi">Lewati ke konten</a>
+<header class="doc-head"><div class="wrap doc-head-inner">
+  <a class="doc-brand" href="../index.html"><img src="../../brand/mark-128.webp" alt="" width="38" height="38"> FUSIONIFY UI</a>
+  <div class="doc-actions"><a href="../../templates/ikon.html">Ikon</a><button class="btn ghost sm" type="button" data-theme-toggle aria-pressed="false">Tema gelap</button></div>
+</div></header>
+<main id="isi" tabindex="-1" class="wrap doc-main">
+<nav aria-label="Lokasi halaman" class="doc-path"><a href="../index.html#komponen">Semua komponen</a> / <span aria-current="page">Kolom input</span></nav>
+<div class="doc-hero"><p class="kicker">Formulir · Input</p><h1 class="h-hero">Kolom input<span class="dot">.</span></h1><p class="lead">Masukkan satu nilai dengan label yang tetap terlihat sebelum dan sesudah pengguna mengetik.</p></div>
+<section class="doc-section" aria-labelledby="judul-demo"><h2 class="h-sec" id="judul-demo">Demo</h2><div class="card doc-demo"><form class="doc-form" data-demo-input novalidate>
+  <label class="field" for="demo-email"><span>Alamat email</span></label>
+  <input class="input" id="demo-email" type="email" required autocomplete="off" aria-describedby="demo-email-hint demo-email-error">
+  <p id="demo-email-hint">Gunakan alamat seperti nama@contoh.id. Data demo tidak dikirim.</p>
+  <p id="demo-email-error" role="alert"></p>
+  <button class="btn" type="submit">Periksa email</button>
+  <p role="status" data-demo-input-status></p>
+</form></div></section>
+<section class="doc-section" aria-labelledby="judul-kode"><h2 class="h-sec" id="judul-kode">Kode HTML</h2>
+ <div class="code-block"><pre><code>&lt;label class=&quot;field&quot; for=&quot;email&quot;&gt;&lt;span&gt;Alamat email&lt;/span&gt;&lt;/label&gt;
+&lt;input class=&quot;input&quot; id=&quot;email&quot; type=&quot;email&quot; name=&quot;email&quot;
+       autocomplete=&quot;email&quot; aria-describedby=&quot;email-hint&quot; required&gt;
+&lt;p id=&quot;email-hint&quot;&gt;Gunakan alamat email yang aktif.&lt;/p&gt;</code></pre><button class="btn sm ghost" type="button" data-copy>Salin kode</button></div>
+ <p>Demo interaktif memakai <code>initApp()</code> dari kit. <a href="../../templates/komponen.html#form-plus">Lihat contoh di katalog kit</a>.</p>
+</section>
+<section class="doc-section" aria-labelledby="judul-panduan"><h2 class="h-sec" id="judul-panduan">Panduan</h2><div class="doc-foundations"><div class="card"><h3>Varian</h3><p>Mulai dari label, kolom, dan petunjuk singkat. Gunakan awalan atau akhiran hanya jika memperjelas nilai, misalnya Rp. Placeholder bukan pengganti label.</p></div>
+<div class="card"><h3>Aksesibilitas</h3><p>Hubungkan label dengan kolom. Untuk galat, set aria-invalid dan hubungkan pesan dengan aria-describedby. Pertahankan input yang sudah ditulis; jangan hanya mengandalkan warna.</p></div></div></section>
+<section class="doc-section" aria-labelledby="judul-platform"><h2 class="h-sec" id="judul-platform">Dukungan platform</h2>
+  <dl class="doc-platform"><div><dt>HTML/CSS</dt><dd>Demo dan contoh kode tersedia</dd></div><div><dt>React</dt><dd>Gunakan HTML/CSS kit; belum ada wrapper khusus</dd></div><div><dt>Native</dt><dd>Token gaya; komponen belum diverifikasi</dd></div></dl>
+</section>
+<div class="toast" role="status" aria-live="polite" data-toast><span data-toast-text></span></div>
+</main>
+<footer class="doc-foot"><div class="wrap">FUSIONIFY UI · Pratinjau dokumentasi. Komponen memakai kit yang sama.</div></footer>
+</body>
+</html>
