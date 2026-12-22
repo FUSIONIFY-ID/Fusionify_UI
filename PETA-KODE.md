@@ -52,7 +52,7 @@ Folder aset biner (hanya dihitung):
 
 - `package.json` `version` = **1.14.0**; bagian teratas `CHANGELOG.md` = **1.14.0 · 31 Oktober 2026**. Cocok. Tag terakhir `v1.14.0` (lokal; dorong dengan `git push origin v1.14.0`).
 - `name` `@fusionify/ui`, `private: true`, `type: module`. `exports`: `./css/*`, `./js/motion|seal|app|theme|controls|lisensi`, `./tokens/*`, `./snippets/*`, `./fonts/*`, `./brand/*`, `./mascot/*`, `./badge/*`, `./templates/*`, `./react` (index.tsx), `./react/tailwind-preset`, `./email`, `./email/templates`, `./grafis/*`, `./dokumen/*`, `./ikon/*`.
-- devDependencies: playwright 1.56.0, axe-core 4.10.3, docx 9.7.1, pptxgenjs 4.0.1, simple-icons 13.21.0, react/react-dom 18.3.1 (+types), typescript 5.6.3, gsap 3.12.5, lenis 1.1.13.
+- devDependencies: playwright 1.65.2, axe-core 4.14.1, docx 9.7.1, pptxgenjs 4.0.1, simple-icons 13.21.0 (ditahan: versi 14 ke atas membuang logo LinkedIn), react/react-dom 18.3.1 (+types), typescript 5.6.3, gsap 3.15.1, lenis 1.3.30.
 
 ### 1.4 Perintah npm (semua `scripts`)
 
