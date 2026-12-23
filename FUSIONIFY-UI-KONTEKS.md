@@ -805,6 +805,8 @@ Surat, invoice, penawaran, kuitansi, proposal, slide, dan spreadsheet memakai si
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: auto; background: var(--paper); overflow-x: clip; }
 html.lenis, html.lenis body { height: auto; }
+/* Scroll dikunci (menu terbuka, loader): tombol End, spasi, dan panah juga tidak boleh menggulir halaman di belakangnya */
+.lenis.lenis-stopped { overflow: clip; }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
 /* Kunci scroll di layar sentuh (menu terbuka), dipasang lockScroll() dari motion.js */
 html.scroll-lock, html.scroll-lock body { overflow: hidden; }
@@ -2113,6 +2115,8 @@ a.svc:hover { transform: translateY(-4px); box-shadow: 0 calc(10px * var(--angka
   .hero-meta b { font-size: 24px; }
   .hero-meta span { font-size: 12.5px; line-height: 1.35; max-width: 11ch; }
 }
+/* HP kecil dan layar luar HP lipat: gelembung ditahan 10px dari tepi kiri layar supaya tidak terpotong */
+@media (max-width: 420px) { .stage .bubble { right: auto; left: max(calc((100% - 100vw) / 2 + 10px), -10%); font-size: 17px; } }
 @media (prefers-reduced-motion: reduce) { .stage .seal-bg, .stage .seal-ring, .stage .mascot .body, .scroll-hint i::after { animation: none; } }
 
 /* ---------- Pola pratinjau: tampilan produk sungguhan dalam bingkai, boleh bertumpuk ---------- */

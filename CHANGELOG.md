@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.17.1 · 22 Desember 2026
+
+Perbaikan aman. Tidak ada kelas, markup, atau token yang berubah.
+
+- **Gelembung maskot di hero tidak lagi terpotong di HP kecil.** Di lebar 420px ke bawah (termasuk layar luar HP lipat 344px) gelembung ditahan dari tepi kiri layar.
+- **Menu terbuka benar-benar mengunci gulir.** Sebelumnya tombol End, spasi, dan panah di keyboard masih menggulir halaman di belakang menu.
+- **Dependensi dinaikkan**: GSAP 3.15.1, Lenis 1.3.30, Playwright 1.65.2, axe-core 4.14.1. Produk yang memasang GSAP dan Lenis sendiri tidak wajib ikut naik, rentang versinya tetap sama.
+- **simple-icons ditahan di 13.21.0**: versi yang lebih baru membuang logo LinkedIn yang dipakai kit.
+- Uji: gelembung di 320 sampai 412px dan kunci gulir lewat keyboard.
+
 ## 1.17.0 · 6 Desember 2026
 
 Kit disamakan dengan fusionify.id yang live. Cara ceknya: halaman situs dirender dua kali (CSS situs dan CSS kit), lalu gaya terhitung setiap elemen dibandingkan di 12 lebar layar, tanpa JS dan dengan JS. Tidak ada kelas yang dihapus atau diganti nama.

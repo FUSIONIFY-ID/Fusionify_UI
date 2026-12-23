@@ -138,5 +138,25 @@ for (const g of ['tenang', 'teknis']) {
   await c.close();
 }
 
+// 7. HP kecil dan layar luar HP lipat: gelembung maskot utuh di dalam layar
+for (const w of [320, 344, 375, 390, 412]) {
+  const { c, p } = await buka('demo/index.html', w, 882, { reducedMotion: 'reduce' });
+  const g = await p.evaluate(() => { const r = document.querySelector('.stage .bubble').getBoundingClientRect(); return [r.left, r.right]; });
+  cek(g[0] >= 0 && g[1] <= w, `gelembung @${w}: harus di dalam layar (${g.map(Math.round)})`);
+  await c.close();
+}
+
+// 8. Menu terbuka: roda mouse dan tombol End tidak menggulir halaman, setelah ditutup bisa lagi
+{
+  const { c, p } = await buka('templates/landing-produk.html', 900, 800);
+  await p.locator('.menu-btn, [data-menu], [data-menu-toggle]').first().click(); await p.waitForTimeout(900);
+  await p.mouse.move(450, 400); await p.mouse.wheel(0, 600); await p.keyboard.press('End'); await p.waitForTimeout(900);
+  const y = await p.evaluate(() => scrollY);
+  cek(y === 0, `menu terbuka: halaman tidak boleh bergulir (${y})`);
+  await p.keyboard.press('Escape'); await p.waitForTimeout(900); await p.mouse.wheel(0, 600); await p.waitForTimeout(1500);
+  cek((await p.evaluate(() => scrollY)) > 300, 'menu ditutup: halaman bisa digulir lagi');
+  await c.close();
+}
+
 console.log(`${ok} OK ${fail} FAIL`);
 await b.close();
