@@ -36,23 +36,23 @@
 <meta name="apple-mobile-web-app-title" content="Nama Produk">
 <style>
 
-.m-main { width: 100%; max-width: 840px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right)) 28px max(16px, env(safe-area-inset-left)); display: grid; gap: 26px; }
-.m-sec { display: grid; gap: 12px; min-width: 0; }
-.m-sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.m-sec-head h2 { font-size: 24px; }
-.m-sec-head a { display: inline-block; padding: 10px 2px; margin: -10px -2px; font-weight: 700; }
-.m-sec-head a { font-weight: 700; font-size: 14.5px; color: var(--text-blue-deep); }
-.feat { text-decoration: none; display: grid; gap: 10px; align-content: end; min-height: 200px; padding: 18px; background: var(--blue); color: var(--on-dark); position: relative; overflow: hidden; }
-.feat .seal-deco { position: absolute; right: -36px; top: -46px; width: 150px; height: 150px; color: rgba(255,255,255,.14); }
+.m-main { width: 100%; max-width: calc(840 * var(--u)); margin: 0 auto; padding: 0 max(calc(16 * var(--u)), env(safe-area-inset-right)) calc(28 * var(--u)) max(calc(16 * var(--u)), env(safe-area-inset-left)); display: grid; gap: calc(26 * var(--u)); }
+.m-sec { display: grid; gap: calc(12 * var(--u)); min-width: 0; }
+.m-sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: calc(12 * var(--u)); }
+.m-sec-head h2 { font-size: calc(24 * var(--u)); }
+.m-sec-head a { display: inline-block; padding: calc(10 * var(--u)) calc(2 * var(--u)); margin: calc(-10 * var(--u)) calc(-2 * var(--u)); font-weight: 700; }
+.m-sec-head a { font-weight: 700; font-size: calc(14.5 * var(--u)); color: var(--text-blue-deep); }
+.feat { text-decoration: none; display: grid; gap: calc(10 * var(--u)); align-content: end; min-height: calc(200 * var(--u)); padding: calc(18 * var(--u)); background: var(--blue); color: var(--on-dark); position: relative; overflow: hidden; }
+.feat .seal-deco { position: absolute; right: calc(-36 * var(--u)); top: calc(-46 * var(--u)); width: calc(150 * var(--u)); height: calc(150 * var(--u)); color: rgba(255,255,255,.14); }
 .feat .chip { justify-self: start; position: relative; background: var(--on-dark); color: var(--blue-deep); }
-.feat b { position: relative; font-family: var(--f-head); font-weight: 800; font-size: 26px; line-height: 1.05; }
-.feat span { position: relative; color: #f2f8ff; font-size: 14.5px; }
+.feat b { position: relative; font-family: var(--f-head); font-weight: 800; font-size: calc(26 * var(--u)); line-height: 1.05; }
+.feat span { position: relative; color: #f2f8ff; font-size: calc(14.5 * var(--u)); }
 .slide.soft .feat { background: var(--surface-2); color: var(--ink); }
 .slide.soft .feat span:not(.chip) { color: var(--ink-2); }
 .slide.soft .feat .seal-deco { color: var(--seal-tint); }
-.label-sm { display: block; margin-bottom: 8px; font-family: var(--f-num); font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
+.label-sm { display: block; margin-bottom: calc(8 * var(--u)); font-family: var(--f-num); font-size: calc(12 * var(--u)); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
 @media (min-width: 600px) { .m-app .fab-dock, .appbar .app-logo, .appbar .theme-btn { display: none; } }
-.feat:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.feat:hover b { text-decoration: underline; text-underline-offset: calc(4 * var(--u)); }
 
 </style>
 </head>
@@ -80,7 +80,7 @@
 
 <header class="appbar collapse" data-appbar>
   <!-- GANTI: logo produk -->
-  <img class="app-logo" src="../brand/mark-128.webp" alt="" width="34" height="34" style="margin-left:8px">
+  <img class="app-logo" src="../brand/mark-128.webp" alt="" width="34" height="34" style="margin-left:calc(8 * var(--u))">
   <span class="title" aria-hidden="true">Beranda</span>
   <div class="actions">
     <div class="notif" data-notif>
@@ -104,7 +104,7 @@
 
 <main id="main" class="m-main">
   <h1 class="appbar-title" style="padding-inline:0">Hai, Rina<span class="dot">.</span></h1> <!-- GANTI: nama pengguna dari sistem -->
-  <p class="sample-note" style="margin-top:-18px">Data contoh. Ganti dengan data asli dari sistem.</p>
+  <p class="sample-note" style="margin-top:calc(-18 * var(--u))">Data contoh. Ganti dengan data asli dari sistem.</p>
 
   <div class="search-bar" data-suggest>
     <svg class="ikon" aria-hidden="true"><use href="#ikon-cari"/></svg>
@@ -133,7 +133,7 @@
 
   <section class="m-sec" aria-labelledby="h-dekat">
     <div class="m-sec-head"><h2 id="h-dekat">Segera</h2><a href="#">Lihat semua</a></div>
-    <ul class="list divided" style="margin-inline:-16px">
+    <ul class="list divided" style="margin-inline:calc(-16 * var(--u))">
       <li><a class="li" href="#"><span class="ev-date" aria-hidden="true"><b>24</b><small>Okt</small></span><span class="li-txt"><b>Workshop desain UI</b><span>Aula kampus · 32 ikut</span></span><span class="li-trail"><svg class="ikon" aria-hidden="true"><use href="#ikon-chevron-kanan"/></svg></span></a></li>
       <li><a class="li" href="#"><span class="ev-date" aria-hidden="true"><b>25</b><small>Okt</small></span><span class="li-txt"><b>Nonton bareng final</b><span>Kafe Teras · 18 ikut</span></span><span class="li-trail"><svg class="ikon" aria-hidden="true"><use href="#ikon-chevron-kanan"/></svg></span></a></li>
       <li><a class="li" href="#"><span class="ev-date" aria-hidden="true"><b>27</b><small>Okt</small></span><span class="li-txt"><b>Jalan pagi ke Kebun Raya</b><span>Pintu utama · 12 ikut</span></span><span class="li-trail"><svg class="ikon" aria-hidden="true"><use href="#ikon-chevron-kanan"/></svg></span></a></li>
@@ -143,9 +143,9 @@
 
   <section class="m-sec" aria-labelledby="h-memuat">
     <div class="m-sec-head"><h2 id="h-memuat">Teman di sekitarmu</h2></div>
-    <div role="status" aria-busy="true" aria-label="Sedang memuat teman" style="display:grid;gap:14px">
-      <div style="display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center"><span class="skel circle" style="width:44px;height:44px"></span><div><span class="skel text" style="width:50%"></span><span class="skel text" style="width:75%"></span></div></div>
-      <div style="display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center"><span class="skel circle" style="width:44px;height:44px"></span><div><span class="skel text" style="width:40%"></span><span class="skel text" style="width:65%"></span></div></div>
+    <div role="status" aria-busy="true" aria-label="Sedang memuat teman" style="display:grid;gap:calc(14 * var(--u))">
+      <div style="display:grid;grid-template-columns:calc(44 * var(--u)) 1fr;gap:calc(12 * var(--u));align-items:center"><span class="skel circle" style="width:calc(44 * var(--u));height:calc(44 * var(--u))"></span><div><span class="skel text" style="width:50%"></span><span class="skel text" style="width:75%"></span></div></div>
+      <div style="display:grid;grid-template-columns:calc(44 * var(--u)) 1fr;gap:calc(12 * var(--u));align-items:center"><span class="skel circle" style="width:calc(44 * var(--u));height:calc(44 * var(--u))"></span><div><span class="skel text" style="width:40%"></span><span class="skel text" style="width:65%"></span></div></div>
     </div>
   </section>
 </main>
@@ -167,7 +167,7 @@
       <div class="field"><label for="b-jam">Jam mulai</label>
             <div class="picker" data-timepicker data-step="5"><input class="input" id="b-jam" readonly placeholder="Pilih jam"><button type="button" class="picker-btn" aria-label="Buka pilihan jam untuk jam mulai"><svg class="ikon" aria-hidden="true"><use href="#ikon-jam"/></svg></button><input type="hidden" name="jam"></div></div>
     </div>
-    <div><span id="b-kat" style="display:block;margin-bottom:8px;font-weight:700;font-size:15px">Kategori</span>
+    <div><span id="b-kat" style="display:block;margin-bottom:calc(8 * var(--u));font-weight:700;font-size:calc(15 * var(--u))">Kategori</span>
       <div class="chip-set" role="group" aria-labelledby="b-kat" data-single><button class="chip-btn" type="button" aria-pressed="true">Belajar</button><button class="chip-btn" type="button" aria-pressed="false">Main</button><button class="chip-btn" type="button" aria-pressed="false">Olahraga</button><button class="chip-btn" type="button" aria-pressed="false">Sosial</button></div></div>
     <div class="slider-field"><div class="top"><label for="b-kuota">Kuota</label><output for="b-kuota">20 orang</output></div><input class="slider" id="b-kuota" name="kuota" type="range" min="2" max="100" value="20" data-format="{v} orang"></div>
     <div class="settings-row" style="padding:0;border:0"><div><b>Terbuka untuk umum</b><p>Siapa pun bisa melihat dan ikut.</p></div><label class="switch"><input type="checkbox" role="switch" name="publik" checked><span></span><span class="sr-only">Terbuka untuk umum</span></label></div>

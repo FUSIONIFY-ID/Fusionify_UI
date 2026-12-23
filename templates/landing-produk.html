@@ -112,8 +112,8 @@
 <style>
   /* Hanya untuk template ini */
   .center { text-align: center; justify-items: center; }
-  .price-switch { display: flex; justify-content: center; margin-bottom: 40px; }
-  .contact-form { max-width: 720px; }
+  .price-switch { display: flex; justify-content: center; margin-bottom: calc(40 * var(--u)); }
+  .contact-form { max-width: calc(720 * var(--u)); }
 </style>
 </head>
 <body>
@@ -132,7 +132,7 @@
 <nav class="nav" data-nav aria-label="Utama">
   <a class="brand" href="#top" aria-label="Nama Produk">
     <img class="brand-mark" src="../brand/mark-128.webp" alt="" width="34" height="34">
-    <span style="font-family:var(--f-head);font-weight:800;font-size:22px">Nama Produk</span>
+    <span style="font-family:var(--f-head);font-weight:800;font-size:calc(22 * var(--u))">Nama Produk</span>
   </a>
   <ul class="nav-links">
     <li><a href="#fitur">Fitur</a></li>
@@ -254,7 +254,7 @@
   </section>
 
   <section class="sec" id="mulai">
-    <div class="wrap" style="display:grid;gap:60px">
+    <div class="wrap" style="display:grid;gap:calc(60 * var(--u))">
       <div class="cta-band" data-reveal>
         <svg class="seal-deco" viewBox="0 0 100 100" aria-hidden="true"><use href="#seal" /></svg>
         <div><h2>Siap mulai?</h2><p>Ajakan singkat. Tidak perlu janji berlebihan.</p>

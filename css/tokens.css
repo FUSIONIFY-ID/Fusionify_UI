@@ -46,19 +46,25 @@
   --f-hand: "Caveat Variable", "Caveat", cursive;                         /* suara maskot */
   --f-num: "Exo 2 Variable", "Exo 2", "Exo 2 Fallback", system-ui, sans-serif;             /* angka dan label */
 
+  /* Skala ukuran: tepat 1px sampai lebar layar 1920px, lalu membesar sebanding dengan layar (monitor 2K, 4K, TV),
+     sama dengan fusionify.id. Semua ukuran di CSS kit ditulis calc(N * var(--u)), bukan Npx langsung.
+     Halaman aplikasi (css/app.css) menguncinya di 1px: layar besar dipakai untuk memuat lebih banyak isi.
+     Web yang tidak mau ikut membesar: <html data-ukuran="tetap">. */
+  --u: 1px;
+
   /* Bentuk dan ukuran */
-  --r-s: 10px;
-  --r-m: 18px;
-  --r-l: 28px;
+  --r-s: calc(10 * var(--u));
+  --r-m: calc(18 * var(--u));
+  --r-l: calc(28 * var(--u));
   --r-pill: 999px;
 
   /* Jarak (sama dengan library Figma: jarak/xs sampai jarak/2xl) */
-  --sp-xs: 4px; --sp-s: 8px; --sp-m: 12px; --sp-l: 16px; --sp-xl: 24px; --sp-2xl: 32px;
-  --edge-width: 2px;   /* tebal garis stiker */
+  --sp-xs: calc(4 * var(--u)); --sp-s: calc(8 * var(--u)); --sp-m: calc(12 * var(--u)); --sp-l: calc(16 * var(--u)); --sp-xl: calc(24 * var(--u)); --sp-2xl: calc(32 * var(--u));
+  --edge-width: calc(2 * var(--u));   /* tebal garis stiker */
   --angkat: 1;         /* pengali tebal bayangan pejal: 1 stiker, 0.5 tipis, 0 datar. Diatur data-gaya */
-  --touch-min: 44px;   /* target sentuh minimal */
-  --gut: clamp(16px, 4vw, 48px);
-  --max: 1240px;
+  --touch-min: calc(44 * var(--u));   /* target sentuh minimal */
+  --gut: clamp(calc(16 * var(--u)), 4vw, calc(48 * var(--u)));
+  --max: calc(1240 * var(--u));
 
   /* Kelas ukuran layar, sama dengan window size class Material 3 (batas bawah tiap kelas).
      ringkas < 600 · sedang 600-839 · lebar 840-1199 · besar 1200-1599 · sangat besar >= 1600.
@@ -97,13 +103,13 @@
 
   /* Skala huruf (px, sama dengan kit lain: teks dasar 17px di body). Untuk komponen dan produk baru;
      komponen lama dipindah bertahap. Judul besar tetap clamp di --h-hero dan --h-sec. */
-  --fs-label: 13px;      /* kicker, label Exo 2 kapital */
-  --fs-kecil: 14px;      /* keterangan, chip, meta */
-  --fs-teks: 17px;       /* teks dasar */
-  --fs-lead: 20px;       /* paragraf pembuka */
-  --fs-judul-s: 24px;    /* judul kartu */
-  --fs-judul-m: 32px;    /* judul panel */
-  --fs-judul-l: 44px;    /* judul halaman aplikasi */
+  --fs-label: calc(13 * var(--u));      /* kicker, label Exo 2 kapital */
+  --fs-kecil: calc(14 * var(--u));      /* keterangan, chip, meta */
+  --fs-teks: calc(17 * var(--u));       /* teks dasar */
+  --fs-lead: calc(20 * var(--u));       /* paragraf pembuka */
+  --fs-judul-s: calc(24 * var(--u));    /* judul kartu */
+  --fs-judul-m: calc(32 * var(--u));    /* judul panel */
+  --fs-judul-l: calc(44 * var(--u));    /* judul halaman aplikasi */
 
   /* Gerak */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -153,12 +159,15 @@
   --code-num: #ffd27a;           /* angka */
 
   /* Bayangan */
-  --shadow: 0 1px 0 rgba(13, 108, 215, 0.06), 0 12px 32px -14px rgba(11, 15, 26, 0.18);
-  --shadow-pop: 0 3px 0 var(--edge-shadow);      /* tombol */
-  --shadow-sticker: 0 6px 0 var(--edge-shadow);  /* kartu bergaya stiker */
+  --shadow: 0 calc(1 * var(--u)) 0 rgba(13, 108, 215, 0.06), 0 calc(12 * var(--u)) calc(32 * var(--u)) calc(-14 * var(--u)) rgba(11, 15, 26, 0.18);
+  --shadow-pop: 0 calc(3 * var(--u)) 0 var(--edge-shadow);      /* tombol */
+  --shadow-sticker: 0 calc(6 * var(--u)) 0 var(--edge-shadow);  /* kartu bergaya stiker */
 
   color-scheme: light;
 }
+
+@media (min-width: 1600px) { :root { --u: max(1px, 100vw / 1920); } }
+:root[data-ukuran="tetap"] { --u: 1px; }
 
 /* Segel 12 lekukan sebagai mask (sama dengan js/seal.js). Dipakai .ikon-segel, .spinner, .svc-ico, dll.
    Ada di sini (bukan product.css) supaya components.css/controls.css bisa dimuat tanpa product.css. */
@@ -185,7 +194,7 @@
   --eos: #b5c0d0; --eos-bg: #1c2638; --danger: #ff9ba1; --danger-bg: #3d1418;
   --placeholder: #8597b3; --footer-top: #1f3459; --bintang: #ffc93d;
   --danger-fill: #c4323a; --warn-fill: #e8a33d; --online: #3fd277; --wa: #5fdc93;
-  --shadow: 0 1px 0 rgba(0, 0, 0, 0.2), 0 12px 32px -14px rgba(0, 0, 0, 0.6);
+  --shadow: 0 calc(1 * var(--u)) 0 rgba(0, 0, 0, 0.2), 0 calc(12 * var(--u)) calc(32 * var(--u)) calc(-14 * var(--u)) rgba(0, 0, 0, 0.6);
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -203,7 +212,7 @@
     --eos: #b5c0d0; --eos-bg: #1c2638; --danger: #ff9ba1; --danger-bg: #3d1418;
     --placeholder: #8597b3; --footer-top: #1f3459; --bintang: #ffc93d;
     --danger-fill: #c4323a; --warn-fill: #e8a33d; --online: #3fd277; --wa: #5fdc93;
-    --shadow: 0 1px 0 rgba(0, 0, 0, 0.2), 0 12px 32px -14px rgba(0, 0, 0, 0.6);
+    --shadow: 0 calc(1 * var(--u)) 0 rgba(0, 0, 0, 0.2), 0 calc(12 * var(--u)) calc(32 * var(--u)) calc(-14 * var(--u)) rgba(0, 0, 0, 0.6);
     color-scheme: dark;
   }
 }

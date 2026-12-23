@@ -3,6 +3,7 @@
 // 1. Dua blok gelap di css/tokens.css (tombol tema dan prefers-color-scheme) identik.
 // 2. Tidak ada warna hex di CSS komponen (base, components, product, controls, app, gaya): semua lewat token.
 // 3. Setiap var(--x) tanpa nilai cadangan di CSS kit didefinisikan di suatu tempat.
+// 5. Tidak ada px langsung di CSS kit (skala --u).
 // 4. Warna email (email/fy-email.js) sama dengan token terang di tokens.css.
 import fs from "node:fs";
 import path from "node:path";
@@ -41,6 +42,12 @@ for (const [f, s] of semua) {
   const hex = [...tanpaUri.matchAll(/#[0-9a-fA-F]{3,8}\b/g)].map((m) => m[0]);
   cek(hex.length === 0, `${f} masih menulis hex: ${[...new Set(hex)].join(", ")}`);
   for (const m of s.matchAll(/var\(--([\w-]+)\s*\)/g)) cek(didefinisikan.has(m[1]), `${f} memakai var(--${m[1]}) yang tidak didefinisikan`);
+}
+
+// 5. Ukuran ditulis calc(N * var(--u)), supaya ikut membesar di layar 2K/4K. Batas @media dan --kelas-* tetap px.
+for (const [f, s] of [...semua, ["css/tokens.css", tokens]]) {
+  const px = [...s.replace(/@(?:media|supports|container)[^{]*/g, "").replace(/url\("[^"]*"\)/g, "").replace(/--(?:kelas-[\w-]+|u)\s*:[^;}]*/g, "").matchAll(/(?<![\w.])(\d*\.?\d+)px\b/g)].map((m) => m[1]).filter((n) => +n > 0 && +n < 999);
+  cek(px.length === 0, `${f} menulis px langsung, pakai calc(N * var(--u)): ${[...new Set(px)].slice(0, 8).join(", ")}`);
 }
 
 // 4

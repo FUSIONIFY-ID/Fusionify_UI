@@ -5,7 +5,7 @@ import fs from 'fs';
 const pages=['demo/index.html','templates/landing-produk.html','templates/404.html','templates/halaman-perusahaan.html','templates/halaman-karya.html','templates/auth/masuk.html','templates/auth/daftar.html','templates/auth/lupa-password.html','templates/auth/atur-ulang-password.html','templates/dashboard.html','templates/admin.html','templates/komponen.html','templates/app-mobile.html','templates/chat.html','templates/acara.html','templates/auth/verifikasi.html','templates/500.html','templates/offline.html','templates/maintenance.html','templates/bayar-qris.html','templates/status.html','templates/dokumentasi.html','templates/legal/privasi.html','templates/legal/syarat.html','templates/ikon.html','templates/gaya.html','templates/gaya.html?gaya=toko','templates/gaya.html?gaya=tenang','templates/gaya.html?gaya=jasa','templates/gaya.html?gaya=teknis'];
 // HP, layar luar HP lipat (sempit), batas kelas sedang, layar dalam HP lipat (hampir persegi, tegak dan mendatar), tablet, laptop, desktop.
 // Ukuran HP lipat kira-kira dan berbeda tiap generasi; tetap cek di perangkat asli.
-const sizes=[[344,882],[375,667],[390,844],[600,960],[673,841],[841,673],[768,1024],[820,1180],[1024,768],[1366,768],[1440,900],[1920,1080]];
+const sizes=[[344,882],[375,667],[390,844],[600,960],[673,841],[841,673],[768,1024],[820,1180],[1024,768],[1366,768],[1440,900],[1920,1080],[2560,1440],[3840,2160]];
 const b = await chromium.launch(); const issues=[];
 const route = (p)=>p.route(/cdn\.jsdelivr\.net\/npm\/(gsap|lenis)@[^/]+\/(.*)$/, r=>{ const m=r.request().url().match(/npm\/(gsap|lenis)@[^/]+\/(.*)$/); r.fulfill({path: NM+m[1]+'/'+m[2], contentType:'text/javascript'}); });
 // FY_SKEMA=light|dark menjalankan satu tema saja (dipakai CI untuk membagi uji ke dua job paralel)
@@ -15,7 +15,8 @@ for (const scheme of skema) for (const pg of pages) {
     const c = await b.newContext({viewport:{width:w,height:h}, colorScheme:scheme}); const p = await c.newPage(); await route(p);
     const bad=[]; p.on('response', r=>{ if(r.status()>=400) bad.push(r.status()+' '+r.url()); }); p.on('pageerror',e=>bad.push('JS '+e.message));
     await p.goto(BASE+''+pg,{waitUntil:'networkidle'}); await p.waitForTimeout(500);
-    for (let y=0;y<12000;y+=900){ await p.evaluate(y=>scrollTo(0,y),y); await p.waitForTimeout(50); }
+    const tinggi = await p.evaluate(()=>document.documentElement.scrollHeight); // di 4K halaman bisa di atas 17.000px
+    for (let y=0;y<tinggi;y+=Math.max(900, h*0.6)){ await p.evaluate(y=>scrollTo(0,y),y); await p.waitForTimeout(50); }
     await p.waitForTimeout(700);
     const r = await p.evaluate((w)=>{ const out=[]; if (document.documentElement.scrollWidth>w) out.push('hscroll '+document.documentElement.scrollWidth);
       const hid=[...document.querySelectorAll('[data-reveal]')].filter(e=>getComputedStyle(e).opacity<0.9).length; if(hid) out.push('reveal-stuck '+hid);

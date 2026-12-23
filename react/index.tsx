@@ -7,7 +7,7 @@
 //
 // Interaksi (reveal, kursor, sheet, OTP, dll.) tetap dari js/motion.js, js/app.js, js/controls.js.
 import { createContext, useContext } from "react";
-import type { AnchorHTMLAttributes, ButtonHTMLAttributes, HTMLAttributes, ImgHTMLAttributes, ReactNode, SVGProps } from "react";
+import type { AnchorHTMLAttributes, ButtonHTMLAttributes, HTMLAttributes, ImgHTMLAttributes, ReactNode, Ref, SelectHTMLAttributes, SVGProps } from "react";
 import { SEAL_PATH } from "../js/seal.js";
 import { IKON_DATA, SOSMED_DATA } from "./ikon-data";
 import type { NamaIkon, NamaSosmed } from "./ikon-data";
@@ -308,6 +308,12 @@ export function HitungMundur({ tenggat, label = "Sisa waktu" }: { tenggat: strin
       {unit.map(([k, t]) => <span className="cd-unit" key={k}><b data-cd={k}>--</b><small>{t}</small></span>)}
     </div>
   );
+}
+
+/** Pilihan dengan kolom cari. Panggil initControls(ref) dari js/controls.js setelah tampil. Pembungkus <div> wajib ada
+ *  karena controls.js memindahkan <select> ke dalam .combo. Nilai dibaca lewat onChange <select> seperti biasa. */
+export function PilihCari({ children, className, bungkus, ...p }: SelectHTMLAttributes<HTMLSelectElement> & { bungkus?: Ref<HTMLDivElement> }) {
+  return <div ref={bungkus}><select data-cari="" className={cx("select", className)} {...p}>{children}</select></div>;
 }
 
 /** Tombol keyboard, mis. <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd> */

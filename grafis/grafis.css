@@ -4,6 +4,7 @@
    .og 1200x630, .banner-x 1500x500, .banner-in 1584x396.
    Latar: .biru, .kertas, .malam. Buat PNG: node scripts/build-grafis.mjs (lihat grafis/README.md). */
 @import url("../css/tokens.css");
+:root { --u: 1px; } /* kanvas berukuran tetap */
 
 * { box-sizing: border-box; }
 html, body { margin: 0; }

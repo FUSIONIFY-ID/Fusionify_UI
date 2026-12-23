@@ -25,17 +25,17 @@
 <link rel="icon" href="../brand/mark-128.webp">
 <style>
   /* Gaya khusus halaman demo saja (bukan bagian kit) */
-  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
-  .sw { border: 2px solid var(--edge); border-radius: var(--r-m); overflow: hidden; background: var(--card); box-shadow: 0 4px 0 var(--edge-shadow); }
-  .sw i { display: block; height: 70px; }
-  .sw div { padding: 10px 12px; font-size: 14px; } .sw code { font-family: var(--f-num); color: var(--ink-3); font-size: 13px; }
-  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-  .type { display: grid; gap: 18px; }
-  .type div { display: grid; grid-template-columns: 180px 1fr; gap: 20px; align-items: baseline; border-bottom: 2px solid var(--line); padding-bottom: 14px; }
-  .type small { font-family: var(--f-num); font-size: 12.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
-  @media (max-width: 599px) { .type div { grid-template-columns: 1fr; gap: 4px; } }
-  .team { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px 22px; }
-  .team .person { flex: 0 1 200px; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(150 * var(--u)), 1fr)); gap: calc(14 * var(--u)); }
+  .sw { border: calc(2 * var(--u)) solid var(--edge); border-radius: var(--r-m); overflow: hidden; background: var(--card); box-shadow: 0 calc(4 * var(--u)) 0 var(--edge-shadow); }
+  .sw i { display: block; height: calc(70 * var(--u)); }
+  .sw div { padding: calc(10 * var(--u)) calc(12 * var(--u)); font-size: calc(14 * var(--u)); } .sw code { font-family: var(--f-num); color: var(--ink-3); font-size: calc(13 * var(--u)); }
+  .row { display: flex; flex-wrap: wrap; gap: calc(12 * var(--u)); align-items: center; }
+  .type { display: grid; gap: calc(18 * var(--u)); }
+  .type div { display: grid; grid-template-columns: calc(180 * var(--u)) 1fr; gap: calc(20 * var(--u)); align-items: baseline; border-bottom: calc(2 * var(--u)) solid var(--line); padding-bottom: calc(14 * var(--u)); }
+  .type small { font-family: var(--f-num); font-size: calc(12.5 * var(--u)); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
+  @media (max-width: 599px) { .type div { grid-template-columns: 1fr; gap: calc(4 * var(--u)); } }
+  .team { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(30 * var(--u)) calc(22 * var(--u)); }
+  .team .person { flex: 0 1 calc(200 * var(--u)); }
   .demo-cover { position: absolute; inset: 0; display: grid; place-items: center; background: linear-gradient(135deg, var(--surface), #cfe5ff); }
   .work .cover .demo-cover img { width: 30%; height: auto; object-fit: contain; }
 </style>
@@ -129,11 +129,11 @@
         <div class="sw"><i style="background:#f7fbff"></i><div><b>--paper</b><br><code>#F7FBFF</code></div></div>
         <div class="sw"><i style="background:#071022"></i><div><b>--night</b><br><code>#071022</code></div></div>
       </div>
-      <div class="type" style="margin-top:50px" data-reveal>
-        <div><small>Afacad Flux 800</small><p style="font-family:var(--f-head);font-weight:800;font-size:44px;line-height:1">Fuse ideas. Build progress.</p></div>
+      <div class="type" style="margin-top:calc(50 * var(--u))" data-reveal>
+        <div><small>Afacad Flux 800</small><p style="font-family:var(--f-head);font-weight:800;font-size:calc(44 * var(--u));line-height:1">Fuse ideas. Build progress.</p></div>
         <div><small>Sansation</small><p>Teks dan antarmuka. Santai, jelas, manusiawi.</p></div>
-        <div><small>Caveat</small><p class="hand" style="font-size:30px;color:var(--text-blue-deep)">Suara maskot, catatan tangan</p></div>
-        <div><small>Exo 2</small><p class="num" style="font-size:30px;font-weight:700">2022 · <span data-count-to="7">7</span> brand · 24/7</p></div>
+        <div><small>Caveat</small><p class="hand" style="font-size:calc(30 * var(--u));color:var(--text-blue-deep)">Suara maskot, catatan tangan</p></div>
+        <div><small>Exo 2</small><p class="num" style="font-size:calc(30 * var(--u));font-weight:700">2022 · <span data-count-to="7">7</span> brand · 24/7</p></div>
       </div>
     </div>
   </section>
@@ -150,10 +150,10 @@
         <a class="btn sm" href="#komponen">Kecil</a>
         <button class="btn ghost" type="button" data-copy="hello@fusionify.id" data-copied="Email disalin. Tinggal tempel ya!">Salin email</button>
       </div>
-      <div class="row" style="margin-top:26px" data-reveal>
+      <div class="row" style="margin-top:calc(26 * var(--u))" data-reveal>
         <span class="chip go">Aktif</span><span class="chip beta">Beta</span><span class="chip wip">Dalam pengembangan</span><span class="chip plan">Direncanakan</span><span class="chip eos">Layanan berakhir</span>
       </div>
-      <div class="row" style="margin-top:40px" data-reveal>
+      <div class="row" style="margin-top:calc(40 * var(--u))" data-reveal>
         <span class="bubble">Gelembung bicara</span>
         <span class="bubble left">Ekor di kiri</span>
       </div>
@@ -185,7 +185,7 @@
         <div class="stat"><span class="lab">Brand</span><span class="v" data-count-to="7">7</span></div>
         <div class="stat"><span class="lab">Partner</span><span class="v" data-count-to="6">6</span></div>
       </div>
-      <div class="works" style="margin-top:70px">
+      <div class="works" style="margin-top:calc(70 * var(--u))">
         <a class="work" href="#top" data-cursor-label="lihat" data-reveal>
           <div class="cover"><div class="demo-cover"><img src="../mascot/glasses-420.webp" alt="" width="337" height="420"></div><span class="cover-note">Ilustrasi</span></div>
           <div class="meta"><div><span class="chip go">Aktif</span><h3>Produk A</h3><p class="cat">Kategori produk</p></div><span class="arrow" aria-hidden="true">→</span></div>
@@ -224,7 +224,7 @@
   </div>
 
   <section class="sec tint" id="produk">
-    <div class="wrap" style="display:grid;gap:34px">
+    <div class="wrap" style="display:grid;gap:calc(34 * var(--u))">
       <div class="sec-head" style="margin-bottom:0"><span class="kicker">Komponen produk</span><h2 class="h-sec">Catatan, tag, tabel, form.</h2>
         <p class="lead">Komponen dari <code>css/product.css</code>. Contoh halaman utuh: <a href="../templates/landing-produk.html" data-no-veil>landing produk</a>, <a href="../templates/404.html" data-no-veil>404</a>, <a href="../templates/auth/masuk.html" data-no-veil>masuk</a>, <a href="../templates/auth/daftar.html" data-no-veil>daftar</a>, <a href="../templates/dashboard.html" data-no-veil>dashboard</a>, dan <a href="../templates/admin.html" data-no-veil>admin</a>.</p></div>
       <div class="grid-2" data-reveal>
@@ -269,7 +269,7 @@
 <footer class="footer">
   <div class="wrap">
     <div class="fcols">
-      <div><img src="../brand/wordmark-white.svg" alt="FUSIONIFY" width="200" height="24" style="height:24px;width:auto;margin-bottom:14px"><p>Contoh footer sederhana untuk web produk.</p></div>
+      <div><img src="../brand/wordmark-white.svg" alt="FUSIONIFY" width="200" height="24" style="height:calc(24 * var(--u));width:auto;margin-bottom:calc(14 * var(--u))"><p>Contoh footer sederhana untuk web produk.</p></div>
       <div><h2 class="fh">Produk</h2><ul><li><a href="#top">Fitur</a></li><li><a href="#top">Harga</a></li></ul></div>
       <div><h2 class="fh">Perusahaan</h2><ul><li><a href="https://fusionify.id">fusionify.id</a></li><li><a href="https://fusionify.id/privasi/">Kebijakan Privasi</a></li></ul></div>
       <div><h2 class="fh">Kontak</h2><ul><li><a href="mailto:hello@fusionify.id">hello@fusionify.id</a></li></ul></div>

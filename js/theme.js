@@ -38,7 +38,7 @@ function sinkronBilah(t) {
 function sinkron() {
   const t = currentTheme();
   document.querySelectorAll("[data-theme-toggle]").forEach((b) => {
-    b.setAttribute("aria-pressed", String(t === "dark"));
+    if (b.getAttribute("role") !== "option" && !b.closest("dialog[data-palet]")) b.setAttribute("aria-pressed", String(t === "dark"));
     const id = b.dataset.labelDark && b.dataset.labelLight ? (t === "dark" ? b.dataset.labelLight : b.dataset.labelDark) : null;
     if (id) b.setAttribute("aria-label", id);
   });

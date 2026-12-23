@@ -81,7 +81,7 @@ Path ikon ada di `react/ikon-data.ts` (dibuat `npm run build:ikon`), jadi tidak 
 ## Komponen toko dan navigasi (1.13)
 
 ```tsx
-import { Remah, KartuProduk, Rating, Harga, Linimasa, HitungMundur, Kbd, Tombol } from "./fusionify-ui/react";
+import { Remah, KartuProduk, Rating, Harga, Linimasa, HitungMundur, PilihCari, Kbd, Tombol } from "./fusionify-ui/react";
 
 <Remah item={[{ teks: "Beranda", href: "/" }, { teks: "Produk", href: "/produk" }, { teks: "Netflix Premium" }]} />
 <KartuProduk judul="…" href="/produk/x" gambar={{ src: "/x.webp", width: 600, height: 600 }} harga={25000} coret={40000} nilai={4.8}>
@@ -89,6 +89,7 @@ import { Remah, KartuProduk, Rating, Harga, Linimasa, HitungMundur, Kbd, Tombol 
 </KartuProduk>
 <Linimasa langkah={[{ judul: "Dibayar", status: "done" }, { judul: "Diproses", status: "now" }, { judul: "Selesai" }]} />
 <HitungMundur tenggat="2026-11-11T00:00:00+07:00" />   {/* angka diisi initControls() */}
+<PilihCari name="kota" bungkus={(el) => { if (el) initControls(el); }}><option value="bogor">Bogor</option></PilihCari>
 ```
 
 Harga, harga coret, rating, dan jumlah ulasan wajib data asli.

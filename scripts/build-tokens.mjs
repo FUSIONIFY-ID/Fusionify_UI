@@ -72,7 +72,8 @@ for (const k of Object.keys(darkOver)) {
 }
 const keys = Object.keys(colors.light);
 
-const px = (v) => parseFloat(v);
+// "calc(18 * var(--u))" dan "18px" sama-sama 18 (dp/pt di native tidak ikut skala layar besar web)
+const px = (v) => parseFloat(v.replace(/^calc\(/, ""));
 const radius = { s: px(light["r-s"]), m: px(light["r-m"]), l: px(light["r-l"]), pill: 999 };
 const fonts = {
   head: { family: "Afacad Flux", file: "AfacadFlux-ExtraBold.ttf", weight: 800, use: "judul", letterSpacingEm: -0.025, lineHeight: 0.98 },

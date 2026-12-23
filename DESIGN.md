@@ -160,6 +160,9 @@ Satu sistem, lima rasa. Warna, huruf, ikon, logo, dan komponen sama; yang beruba
 - FAB biru bergaya stiker (sudut 22px, bayangan pejal), satu per layar, melayang di atas navigation bar dan mengecil jadi ikon saat digulir.
 - Bottom sheet dengan pegangan di atas, bisa ditarik ke bawah untuk menutup. Picker tanggal/jam muncul dari bawah di HP dan sebagai popover di layar lebar.
 - Loading memakai segel FUSIONIFY yang berputar (`.spinner`), skeleton biru muda untuk isi yang sedang dimuat.
+- Pilihan dengan kolom cari: tampil seperti select biasa; daftar berupa kartu stiker di bawahnya, judul grup Exo 2 kapital, pilihan sekarang biru dengan centang.
+- Palet perintah: kartu stiker di sepertiga atas layar dengan kolom cari besar, isi dikelompokkan (Menu, Aksi), baris aktif berlatar `--surface` bergaris biru muda. Tombol pembukanya kapsul abu dengan "Ctrl K"; di HP hanya ikon.
+- Rentang tanggal: pilihan cepat di kiri (baris kapsul yang bisa digeser di HP), dua bulan berdampingan di layar lebar.
 - Snackbar berlatar gelap (terang di mode gelap) dengan tombol aksi seperti "Batalkan".
 - Kode OTP: kotak per digit bergaya stiker berhuruf Exo 2, dibagi 3-3 dengan tanda pisah; salah = garis merah dan getar pendek (mati saat kurangi gerakan).
 - Upload: area biru muda bergaris putus-putus dengan ikon biru; berubah biru saat file diseret di atasnya. File tampil sebagai kartu stiker dengan pratinjau kecil.
@@ -179,6 +182,7 @@ Satu sistem, lima rasa. Warna, huruf, ikon, logo, dan komponen sama; yang beruba
 - Grid tanpa kartu yatim: 3 kolom di desktop, 2 di tablet (kartu terakhir yang sendirian dibuat lebar penuh), 1 di HP.
 - Hero (`.hero`) sama persis dengan fusionify.id: setinggi layar, judul dua baris (tinta lalu biru) dengan titik bulat biru muda, angka di bawah tombol, maskot papan interaktif di kanan, ajakan "Gulir pelan-pelan" di layar besar. Pola maskot dua kolom mulai 600px (1.2fr/0.8fr dan lebih ringkas sampai 839px, 1.15fr/0.85fr penuh mulai 840px); di bawah 600px maskot di atas teks dan angka tiga sejajar. Pola lain dua kolom mulai 840px.
 - Nav lengkap mulai 1024px (sama dengan fusionify.id), tautannya merapat di 1024-1239px; di bawahnya tombol menu (satu-satunya batas di luar kelas ukuran layar, karena tergantung jumlah tautan).
+- **Layar sangat besar (monitor 2K, 4K, TV)**: seluruh desain membesar sebanding lewat `--u`, sama dengan fusionify.id. Dashboard, admin, dan chat tetap ukuran normal supaya muat lebih banyak isi.
 - Cover karya/produk rasio 1600:848, screenshot asli. Ilustrasi wajib diberi label `.cover-note` "Ilustrasi".
 - Di layar sentuh: magnet, kursor khusus, dan parallax dimatikan.
 
