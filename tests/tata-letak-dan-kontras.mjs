@@ -15,7 +15,8 @@ for (const scheme of skema) for (const pg of pages) {
     const c = await b.newContext({viewport:{width:w,height:h}, colorScheme:scheme}); const p = await c.newPage(); await route(p);
     const bad=[]; p.on('response', r=>{ if(r.status()>=400) bad.push(r.status()+' '+r.url()); }); p.on('pageerror',e=>bad.push('JS '+e.message));
     await p.goto(BASE+''+pg,{waitUntil:'networkidle'}); await p.waitForTimeout(500);
-    for (let y=0;y<12000;y+=900){ await p.evaluate(y=>scrollTo(0,y),y); await p.waitForTimeout(50); }
+    const tinggi = await p.evaluate(()=>document.documentElement.scrollHeight); // di 4K halaman bisa di atas 17.000px
+    for (let y=0;y<tinggi;y+=Math.max(900, h*0.6)){ await p.evaluate(y=>scrollTo(0,y),y); await p.waitForTimeout(50); }
     await p.waitForTimeout(700);
     const r = await p.evaluate((w)=>{ const out=[]; if (document.documentElement.scrollWidth>w) out.push('hscroll '+document.documentElement.scrollWidth);
       const hid=[...document.querySelectorAll('[data-reveal]')].filter(e=>getComputedStyle(e).opacity<0.9).length; if(hid) out.push('reveal-stuck '+hid);
