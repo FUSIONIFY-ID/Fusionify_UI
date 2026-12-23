@@ -152,7 +152,7 @@ for (const rel of halaman) {
 }
 
 // 10. Ikon yang dibuat oleh JavaScript (js/controls.js) ditulis lengkap, tidak bergantung pada sprite halaman.
-const JS_IKON = ["chevron-kiri", "chevron-kanan", "tutup", "dibaca", "cari", "segarkan", "perbesar", "perkecil", "rotasi", "naik", "urut"];
+const JS_IKON = ["chevron-kiri", "chevron-kanan", "tutup", "cek", "dibaca", "cari", "segarkan", "perbesar", "perkecil", "rotasi", "naik", "urut"];
 const isiIkon = (n) => {
   const i = IKON[n], t = titikD(i);
   return `${i.d.map((d) => `<path d="${d}"/>`).join("")}${t ? `<path class="t" d="${t}" style="fill:var(--ikon-titik,${BIRU_MUDA});stroke:none"/>` : ""}`;

@@ -76,6 +76,8 @@ const kpr = html(h(K.KartuProduk, { judul: "A", href: "/a", gambar: { src: "/a.w
 cek(kpr.includes('class="product-card"') && kpr.includes('<span class="pc-diskon">-38%</span>') && kpr.includes('width="600"') && kpr.includes('class="pc-actions"'), "KartuProduk: " + kpr.slice(0, 200));
 const lm = html(h(K.Linimasa, { langkah: [{ judul: "Dibuat", status: "done" }, { judul: "Proses", status: "now" }, { judul: "Selesai" }] }));
 cek(lm.startsWith('<ol class="timeline"><li class="done">') && lm.includes('<li class="now" aria-current="step">'), "Linimasa: " + lm);
+const pc = html(h(K.PilihCari, { name: "kota" }, h("option", { value: "a" }, "A")));
+cek(pc.startsWith("<div><select") && pc.includes("data-cari"), "PilihCari");
 const hm = html(h(K.HitungMundur, { tenggat: "2026-11-11T00:00:00+07:00" }));
 cek(hm.includes('data-tenggat="2026-11-11T00:00:00+07:00"') && (hm.match(/data-cd=/g) || []).length === 4, "HitungMundur");
 cek(html(h(K.Kbd, {}, "K")) === '<kbd class="kbd">K</kbd>', "Kbd");

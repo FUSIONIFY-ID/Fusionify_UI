@@ -12,6 +12,7 @@
    Teks yang wajib diganti ditandai <span class="ganti">…</span>: tampil kuning, dan
    `node scripts/build-dokumen.mjs --final` menolak mencetak selama masih ada (lihat dokumen/README.md). */
 @import url("../../css/tokens.css");
+:root { --u: 1px; } /* ukuran kertas tetap */
 
 @font-face { font-family: "Afacad Flux"; font-weight: 800; src: url(../../tokens/fonts-ttf/AfacadFlux-ExtraBold.ttf) format("truetype"); }
 @font-face { font-family: "Exo 2"; font-weight: 400; src: url(../../tokens/fonts-ttf/Exo2-Regular.ttf) format("truetype"); }

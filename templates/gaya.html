@@ -31,10 +31,10 @@
   /* Hanya untuk katalog ini: tampilkan hero yang cocok dengan gaya aktif */
   .contoh { display: none; }
   html:not([data-gaya]) .contoh[data-untuk="stiker"], html[data-gaya="toko"] .contoh[data-untuk="toko"], html[data-gaya="tenang"] .contoh[data-untuk="tenang"], html[data-gaya="jasa"] .contoh[data-untuk="jasa"], html[data-gaya="teknis"] .contoh[data-untuk="teknis"] { display: block; }
-  html:not([data-gaya]) .gaya-pilih [data-g="stiker"], html[data-gaya="toko"] .gaya-pilih [data-g="toko"], html[data-gaya="tenang"] .gaya-pilih [data-g="tenang"], html[data-gaya="jasa"] .gaya-pilih [data-g="jasa"], html[data-gaya="teknis"] .gaya-pilih [data-g="teknis"] { border-color: var(--blue); outline: 3px solid var(--blue-light); outline-offset: 3px; }
-  .gaya-pilih .card { text-decoration: none; display: grid; gap: 6px; justify-items: start; }
-  .gaya-contoh { display: grid; gap: 28px; margin-top: 40px; }
-  .gaya-contoh .form-grid { max-width: 720px; }
+  html:not([data-gaya]) .gaya-pilih [data-g="stiker"], html[data-gaya="toko"] .gaya-pilih [data-g="toko"], html[data-gaya="tenang"] .gaya-pilih [data-g="tenang"], html[data-gaya="jasa"] .gaya-pilih [data-g="jasa"], html[data-gaya="teknis"] .gaya-pilih [data-g="teknis"] { border-color: var(--blue); outline: calc(3 * var(--u)) solid var(--blue-light); outline-offset: calc(3 * var(--u)); }
+  .gaya-pilih .card { text-decoration: none; display: grid; gap: calc(6 * var(--u)); justify-items: start; }
+  .gaya-contoh { display: grid; gap: calc(28 * var(--u)); margin-top: calc(40 * var(--u)); }
+  .gaya-contoh .form-grid { max-width: calc(720 * var(--u)); }
 </style>
 </head>
 <body>
@@ -54,7 +54,7 @@
 <nav class="nav" data-nav aria-label="Utama">
   <a class="brand" href="#top" aria-label="Nama Produk">
     <img class="brand-mark" src="../brand/mark-128.webp" alt="" width="34" height="34">
-    <span style="font-family:var(--f-head);font-weight:800;font-size:22px">Nama Produk</span>
+    <span style="font-family:var(--f-head);font-weight:800;font-size:calc(22 * var(--u))">Nama Produk</span>
   </a>
   <ul class="nav-links">
     <li><a href="#pilih">Gaya</a></li>
@@ -127,7 +127,7 @@
             </ol>
           </div>
         </div>
-        <p class="sample-note" style="display:block;width:fit-content;margin:14px auto 0">Data contoh</p>
+        <p class="sample-note" style="display:block;width:fit-content;margin:calc(14 * var(--u)) auto 0">Data contoh</p>
       </div>
     </div>
   </section>
@@ -141,17 +141,17 @@
         <p class="lead">Untuk produk yang memegang uang atau data orang. Tanpa maskot di depan: yang ditunjukkan tampilan asli, biaya, dan cara kerjanya.</p>
         <div class="hero-cta"><a class="btn" href="#pilih">Lihat gaya lain</a><a class="btn ghost" href="#komponen">Baca dokumentasi</a></div>
         <div class="hero-meta"><div><b>1%</b><span>potongan per transaksi</span></div><div><b>Rp3.000</b><span>biaya tarik</span></div><div><b>H+1</b><span>dana cair</span></div></div>
-        <span class="sample-note" style="margin-top:16px">Data contoh. Ganti dengan angka asli produkmu.</span>
+        <span class="sample-note" style="margin-top:calc(16 * var(--u))">Data contoh. Ganti dengan angka asli produkmu.</span>
       </div>
       <div class="hero-media">
         <div class="hero-bingkai">
           <div class="hero-bingkai-kepala">bayar.nama-produk.id/INV-0142</div>
           <div class="hero-bingkai-isi">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span class="kicker">Tagihan</span><span class="chip beta">Menunggu bayar</span></div>
-            <p style="font:800 clamp(30px,5vw,40px)/1 var(--f-num);font-variant-numeric:tabular-nums;margin:0">Rp150.000</p>
-            <div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center">
-              <img src="aset/qr-contoh.svg" alt="Kode QR contoh" width="112" height="112" style="border:var(--edge-width) solid var(--edge);border-radius:var(--r-m);background:var(--white);padding:6px">
-              <p style="margin:0;font-size:14.5px;color:var(--ink-2)">Scan dengan aplikasi bank atau dompet digital apa pun. Berlaku 15 menit.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:calc(12 * var(--u));flex-wrap:wrap"><span class="kicker">Tagihan</span><span class="chip beta">Menunggu bayar</span></div>
+            <p style="font:800 clamp(calc(30 * var(--u)),5vw,calc(40 * var(--u)))/1 var(--f-num);font-variant-numeric:tabular-nums;margin:0">Rp150.000</p>
+            <div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:calc(16 * var(--u));align-items:center">
+              <img src="aset/qr-contoh.svg" alt="Kode QR contoh" width="112" height="112" style="border:var(--edge-width) solid var(--edge);border-radius:var(--r-m);background:var(--white);padding:calc(6 * var(--u))">
+              <p style="margin:0;font-size:calc(14.5 * var(--u));color:var(--ink-2)">Scan dengan aplikasi bank atau dompet digital apa pun. Berlaku 15 menit.</p>
             </div>
           </div>
         </div>
@@ -179,7 +179,7 @@
           <article class="card"><span class="tag">Aplikasi</span><h3>Nama proyek</h3><p>Pakai screenshot asli di halaman detailnya.</p></article>
           <article class="card"><span class="tag">Otomasi</span><h3>Nama proyek</h3><p>Hanya proyek yang boleh ditampilkan publik.</p></article>
         </div>
-        <p class="sample-note" style="display:block;width:fit-content;margin:16px auto 0">Contoh karya. Ganti dengan proyek asli.</p>
+        <p class="sample-note" style="display:block;width:fit-content;margin:calc(16 * var(--u)) auto 0">Contoh karya. Ganti dengan proyek asli.</p>
       </div>
     </div>
   </section>

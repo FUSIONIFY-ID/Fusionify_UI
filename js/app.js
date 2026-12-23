@@ -105,7 +105,7 @@ export function initApp() {
       }
       return !m;
     };
-    const fields = () => $$("input, select, textarea", form).filter((f) => f.willValidate && f.type !== "hidden");
+    const fields = () => $$("input, select, textarea", form).filter((f) => f.willValidate && f.type !== "hidden" && !f.hasAttribute("data-fy-bantu"));
     // Pesan error hilang saat pengguna mengetik perbaikannya (bukan saat blur), supaya tata letak
     // tidak bergeser tepat ketika pengguna mengklik tombol lain. Error baru ditambah saat blur, KECUALI
     // kolom yang masih kosong: kolom kosong baru ditandai saat kirim. Alasannya: pengguna sering hanya

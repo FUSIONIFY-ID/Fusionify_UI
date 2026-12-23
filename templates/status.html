@@ -121,7 +121,7 @@
 <nav class="nav" data-nav aria-label="Utama">
   <a class="brand" href="../templates/landing-produk.html" aria-label="Nama Produk">
     <img class="brand-mark" src="../brand/mark-128.webp" alt="" width="34" height="34">
-    <span style="font-family:var(--f-head);font-weight:800;font-size:22px">Nama Produk</span>
+    <span style="font-family:var(--f-head);font-weight:800;font-size:calc(22 * var(--u))">Nama Produk</span>
   </a>
   <ul class="nav-links"><li><a href="#main" aria-current="page">Status</a></li><li><a href="#riwayat">Riwayat</a></li><li><a href="dokumentasi.html">Dokumentasi</a></li></ul>
   <div class="nav-tools">
@@ -147,11 +147,11 @@
   Satu batang = satu hari. data-s="warn" sebagian terganggu, "down" mati, "none" belum ada data.
 -->
 <main id="main">
-  <section class="sec" style="padding-top:clamp(104px,14vw,140px)">
-    <div class="wrap" style="display:grid;gap:28px;max-width:880px">
-      <div style="display:grid;gap:10px">
+  <section class="sec" style="padding-top:clamp(calc(104 * var(--u)),14vw,calc(140 * var(--u)))">
+    <div class="wrap" style="display:grid;gap:calc(28 * var(--u));max-width:calc(880 * var(--u))">
+      <div style="display:grid;gap:calc(10 * var(--u))">
         <p class="kicker">Status layanan</p>
-        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px"><span class="sample-note">Data contoh</span><span style="font-size:14.5px;color:var(--ink-3)">Diperbarui <time datetime="2026-10-26T07:05:00Z">26 Oktober 2026, 14.05 WIB</time></span></div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:calc(10 * var(--u))"><span class="sample-note">Data contoh</span><span style="font-size:calc(14.5 * var(--u));color:var(--ink-3)">Diperbarui <time datetime="2026-10-26T07:05:00Z">26 Oktober 2026, 14.05 WIB</time></span></div>
       </div>
 
       <div class="status-banner" role="status">
@@ -162,8 +162,8 @@
         </div>
       </div>
 
-      <div style="display:grid;gap:14px">
-        <h2 class="h-sec" style="font-size:clamp(28px,4vw,36px)">Layanan</h2>
+      <div style="display:grid;gap:calc(14 * var(--u))">
+        <h2 class="h-sec" style="font-size:clamp(calc(28 * var(--u)),4vw,calc(36 * var(--u)))">Layanan</h2>
         <ul class="uptime">
         <li>
           <div class="head">
@@ -198,11 +198,11 @@
           <div class="scale"><span class="wide">90 hari lalu</span><span class="narrow">30 hari lalu</span><span>Uptime 90 hari <b>99,95%</b></span><span>Hari ini</span></div>
         </li>
         </ul>
-        <p style="margin:0;font-size:14px;color:var(--ink-3)">Satu batang = satu hari. Hijau normal, kuning terganggu sebagian, merah tidak bisa diakses.</p>
+        <p style="margin:0;font-size:calc(14 * var(--u));color:var(--ink-3)">Satu batang = satu hari. Hijau normal, kuning terganggu sebagian, merah tidak bisa diakses.</p>
       </div>
 
-      <div id="riwayat" style="display:grid;gap:14px;scroll-margin-top:96px">
-        <h2 class="h-sec" style="font-size:clamp(28px,4vw,36px)">Riwayat gangguan</h2>
+      <div id="riwayat" style="display:grid;gap:calc(14 * var(--u));scroll-margin-top:calc(96 * var(--u))">
+        <h2 class="h-sec" style="font-size:clamp(calc(28 * var(--u)),4vw,calc(36 * var(--u)))">Riwayat gangguan</h2>
         <ol class="incidents">
           <li class="incident">
             <div class="head"><h3>Email bukti bayar terlambat</h3><span class="chip go">Selesai</span></div>

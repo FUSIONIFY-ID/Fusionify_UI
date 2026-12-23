@@ -16,7 +16,8 @@
 // - Carousel ([data-carousel]), slider (.slider), slider dua ujung ([data-range2])
 // - Tooltip (.tip-wrap): Esc menyembunyikan, tekan lama di layar sentuh, tidak keluar layar
 // - Search dengan saran ([data-suggest])
-// - Date picker ([data-datepicker]) dan time picker ([data-timepicker])
+// - Pilihan dengan kolom cari (select[data-cari]) dan palet perintah (dialog[data-palet], Ctrl/⌘ + K)
+// - Date picker ([data-datepicker], rentang + pilihan cepat + dua bulan) dan time picker ([data-timepicker])
 // - OTP ([data-otp]) + otpError(), hitung mundur kirim ulang ([data-countdown]), upload file ([data-upload])
 // - Tambah ke kalender ([data-ics], unduh .ics) dan bagikan ([data-share])
 // - Chat ([data-chat]): buka/tutup obrolan di HP (ikut tombol back), kolom tulis yang tumbuh, event fy:send
@@ -27,7 +28,7 @@
 //   persetujuan cookie ([data-consent], event fy:consent di window, pilihanCookie()), hitung mundur ke tanggal ([data-tenggat])
 //
 // Setiap komponen mengirim event: fy:change (button group, chip, slider, picker), fy:remove (chip input),
-// fy:select (saran pencarian), fy:step (stepper), fy:sort (tabel), fy:read (notifikasi), fy:complete (OTP, hitung mundur),
+// fy:select (saran pencarian), fy:palet (palet perintah), fy:step (stepper), fy:sort (tabel), fy:read (notifikasi), fy:complete (OTP, hitung mundur),
 // fy:files (upload), fy:send dan fy:thread (chat), fy:resend (kirim ulang), fy:crop (foto profil), fy:close (pengumuman),
 // fy:ics (file kalender dibuat), fy:snackbar-action (tombol aksi snackbar). Di window: fy:online, fy:offline, fy:consent.
 // theme.js mengirim fy:theme di <html>. Contoh: el.addEventListener("fy:change", (e) => console.log(e.detail)).
@@ -62,6 +63,8 @@ const TEKS = {
     remaining: (h, j, m) => `Sisa ${h} hari ${j} jam ${m} menit`, timeUp: "Waktu habis",
     prevMonth: "Bulan sebelumnya", nextMonth: "Bulan berikutnya", clear: "Hapus", today: "Hari ini",
     pickStart: "Pilih tanggal mulai", pickEnd: "Pilih tanggal selesai", pickDate: "Pilih tanggal", pickRange: "Pilih rentang tanggal", to: "s.d.",
+    pickQuick: "Pilihan cepat", yesterday: "Kemarin", lastDays: (n) => `${n} hari terakhir`, thisMonth: "Bulan ini", lastMonth: "Bulan lalu", thisYear: "Tahun ini",
+    search: "Cari…", noMatch: "Tidak ada yang cocok", results: (n) => `${n} pilihan`,
     pickTime: "Pilih jam", hour: "Jam", minute: "Menit", cancel: "Batal", ok: "Pilih",
   },
   en: {
@@ -70,6 +73,8 @@ const TEKS = {
     remaining: (h, j, m) => `${h} days ${j} hours ${m} minutes left`, timeUp: "Time is up",
     prevMonth: "Previous month", nextMonth: "Next month", clear: "Clear", today: "Today",
     pickStart: "Pick a start date", pickEnd: "Pick an end date", pickDate: "Pick a date", pickRange: "Pick a date range", to: "to",
+    pickQuick: "Quick picks", yesterday: "Yesterday", lastDays: (n) => `Last ${n} days`, thisMonth: "This month", lastMonth: "Last month", thisYear: "This year",
+    search: "Search…", noMatch: "No matches", results: (n) => `${n} ${n === 1 ? "option" : "options"}`,
     pickTime: "Pick a time", hour: "Hour", minute: "Minute", cancel: "Cancel", ok: "Done",
   },
 };
@@ -185,7 +190,7 @@ const tutupPopDiLuar = (e) => {
    ========================================================= */
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const parse = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
-const sameDay = (a, b) => a && b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+const sameDay = (a, b) => !!a && !!b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 
 function initDatepicker(host) {
   if (!once(host, "_fyDp")) return;
@@ -210,6 +215,26 @@ function initDatepicker(host) {
   const fmtLong = new Intl.DateTimeFormat(loc, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   const fmtMonth = new Intl.DateTimeFormat(loc, { month: "long", year: "numeric" });
   const wdName = new Intl.DateTimeFormat(loc, { weekday: "short" });
+  // Dua bulan berdampingan (data-dua-bulan) hanya mulai kelas lebar; di bawahnya satu bulan seperti biasa.
+  const jumlahBulan = () => (host.hasAttribute("data-dua-bulan") && matchMedia("(min-width: 840px)").matches ? 2 : 1);
+  // Pilihan cepat untuk rentang: data-preset="hari-ini,7,30,bulan-ini,bulan-lalu" (angka = N hari terakhir, termasuk hari ini)
+  const preset = range ? (host.dataset.preset || "").split(",").map((x) => x.trim()).filter(Boolean).map((k) => {
+    const hari = (y, m, d) => new Date(y, m, d);
+    return { k, hitung: () => {
+      const n = new Date(), y = n.getFullYear(), m = n.getMonth(), d = n.getDate();
+      let r = null;
+      if (/^\d+$/.test(k) && +k > 0) r = [hari(y, m, d - +k + 1), hari(y, m, d)];
+      if (k === "hari-ini") r = [hari(y, m, d), hari(y, m, d)];
+      if (k === "kemarin") r = [hari(y, m, d - 1), hari(y, m, d - 1)];
+      if (k === "bulan-ini") r = [hari(y, m, 1), hari(y, m, d)];
+      if (k === "bulan-lalu") r = [hari(y, m - 1, 1), hari(y, m, 0)];
+      if (k === "tahun-ini") r = [hari(y, 0, 1), hari(y, m, d)];
+      if (!r) return null;
+      if (min && r[0] < min) r[0] = min;
+      if (max && r[1] > max) r[1] = max;
+      return r[0] <= r[1] ? r : null; // seluruhnya di luar batas min/max: tombolnya dimatikan
+    }, label: /^\d+$/.test(k) ? teks("lastDays", host)(+k) : { "hari-ini": teks("today", host), kemarin: teks("yesterday", host), "bulan-ini": teks("thisMonth", host), "bulan-lalu": teks("lastMonth", host), "tahun-ini": teks("thisYear", host) }[k] };
+  }).filter((p) => p.label) : [];
 
   let [a, b] = (hidden?.value || "").split("/").map(parse);
   let view, focusDay, pickingEnd = false;
@@ -222,27 +247,49 @@ function initDatepicker(host) {
   };
   if (a) input.value = range ? `${fmt.format(a)}${b ? ` ${L.to} ${fmt.format(b)}` : ""}` : fmt.format(a);
 
-  const render = (pop) => {
-    const y = view.getFullYear(), m = view.getMonth();
-    const first = new Date(y, m, 1);
+  const bulanHtml = (geser, n) => {
+    const first = new Date(view.getFullYear(), view.getMonth() + geser, 1);
+    const y = first.getFullYear(), m = first.getMonth();
     const offset = (first.getDay() - weekStart + 7) % 7;
     const start = new Date(y, m, 1 - offset);
     const today = new Date();
-    let html = `<div class="dp-head"><button type="button" data-nav="-1" aria-label="${esc(L.prev)}">${ICON.left}</button><div class="dp-title" aria-live="polite">${fmtMonth.format(first)}</div><button type="button" data-nav="1" aria-label="${esc(L.next)}">${ICON.right}</button></div><div class="dp-grid" role="group" aria-label="${fmtMonth.format(first)}">`;
+    const kosong = '<span class="dp-ruang"></span>';
+    let html = `<div class="dp-bulan"><div class="dp-head">${geser === 0 ? `<button type="button" data-nav="-1" aria-label="${esc(L.prev)}">${ICON.left}</button>` : kosong}<div class="dp-title" aria-live="polite">${fmtMonth.format(first)}</div>${geser === n - 1 ? `<button type="button" data-nav="1" aria-label="${esc(L.next)}">${ICON.right}</button>` : kosong}</div><div class="dp-grid" role="group" aria-label="${fmtMonth.format(first)}">`;
     for (let i = 0; i < 7; i++) {
       const d = new Date(2023, 0, 1 + ((weekStart + i) % 7)); // 1 Jan 2023 = Minggu
       html += `<span class="dp-wd" aria-hidden="true">${wdName.format(d).replace(".", "").slice(0, 3)}</span>`;
     }
     for (let i = 0; i < 42; i++) {
       const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+      // Dua bulan: tanggal bulan tetangga dikosongkan supaya satu tanggal tidak muncul dua kali
+      if (n > 1 && d.getMonth() !== m) { html += "<span></span>"; continue; }
       const sel = sameDay(d, a) || sameDay(d, b);
       const inR = range && a && b && d > a && d < b;
       const cls = ["dp-day", d.getMonth() !== m ? "out" : "", inR ? "in-range" : ""].filter(Boolean).join(" ");
       html += `<button type="button" class="${cls}" data-d="${iso(d)}" tabindex="${sameDay(d, focusDay) ? 0 : -1}" aria-label="${fmtLong.format(d)}" aria-pressed="${sel}"${sameDay(d, today) ? ' aria-current="date"' : ""}${disabled(d) ? " disabled" : ""}>${d.getDate()}</button>`;
     }
-    html += `</div><div class="dp-foot"><button type="button" class="txt-btn" data-act="clear">${esc(L.clear)}</button><span class="hint">${range ? esc(pickingEnd ? L.end : L.start) : ""}</span><button type="button" class="txt-btn" data-act="today">${esc(L.today)}</button></div>`;
+    return html + "</div></div>";
+  };
+  const render = (pop) => {
+    const n = jumlahBulan();
+    let html = "";
+    if (preset.length) {
+      html += `<div class="dp-preset" role="group" aria-label="${esc(teks("pickQuick", host))}">`;
+      preset.forEach((p, i) => { const r = p.hitung(); html += `<button type="button" data-preset-i="${i}" aria-pressed="${!!r && sameDay(r[0], a) && sameDay(r[1], b)}"${r ? "" : " disabled"}>${esc(p.label)}</button>`; });
+      html += "</div>";
+    }
+    html += `<div class="dp-isi"><div class="dp-kalender">`;
+    for (let g = 0; g < n; g++) html += bulanHtml(g, n);
+    pop.classList.toggle("dua", n > 1);
+    html += `</div><div class="dp-foot"><button type="button" class="txt-btn" data-act="clear">${esc(L.clear)}</button><span class="hint">${range ? esc(pickingEnd ? L.end : L.start) : ""}</span><button type="button" class="txt-btn" data-act="today">${esc(L.today)}</button></div></div>`;
     pop.innerHTML = html;
   };
+  // Saat memilih tanggal selesai, hari di antaranya langsung diwarnai mengikuti kursor atau fokus
+  const pratinjau = (pop, sampai) => {
+    if (!range || !pickingEnd || !a) return;
+    $$("[data-d]", pop).forEach((x) => { const d = parse(x.dataset.d); x.classList.toggle("in-range", d > a && d < sampai); });
+  };
+  const terlihat = (d) => { const s = (d.getFullYear() - view.getFullYear()) * 12 + d.getMonth() - view.getMonth(); return s >= 0 && s < jumlahBulan(); };
 
   const focusOn = (pop) => $(`[data-d="${iso(focusDay)}"]`, pop)?.focus();
 
@@ -257,7 +304,11 @@ function initDatepicker(host) {
     showPop(host, btn, pop, L.title);
     focusOn(pop);
 
+    pop.addEventListener("pointerover", (e) => { const d = e.target.closest("[data-d]"); if (d) pratinjau(pop, parse(d.dataset.d)); });
+    pop.addEventListener("focusin", (e) => { const d = e.target.closest("[data-d]"); if (d) pratinjau(pop, parse(d.dataset.d)); });
     pop.addEventListener("click", (e) => {
+      const cepat = e.target.closest("[data-preset-i]");
+      if (cepat) { const r = preset[+cepat.dataset.presetI].hitung(); if (!r) return; [a, b] = r; pickingEnd = false; write(); closePop(); return; }
       const nav = e.target.closest("[data-nav]");
       if (nav) { view = new Date(view.getFullYear(), view.getMonth() + +nav.dataset.nav, 1); focusDay = new Date(view); render(pop); $(`[data-nav="${nav.dataset.nav}"]`, pop).focus(); return; }
       const act = e.target.closest("[data-act]")?.dataset.act;
@@ -282,7 +333,7 @@ function initDatepicker(host) {
       if (!nd) return;
       e.preventDefault();
       focusDay = nd;
-      if (nd.getMonth() !== view.getMonth() || nd.getFullYear() !== view.getFullYear()) { view = new Date(nd.getFullYear(), nd.getMonth(), 1); render(pop); }
+      if (!terlihat(nd)) { view = new Date(nd.getFullYear(), nd.getMonth() - (nd > view ? jumlahBulan() - 1 : 0), 1); render(pop); }
       else $$("[data-d]", pop).forEach((x) => (x.tabIndex = x.dataset.d === iso(nd) ? 0 : -1));
       focusOn(pop);
     });
@@ -429,9 +480,207 @@ function openDialog(d, opener) {
   if (!d?.showModal) return;
   initDialog(d);
   d.showModal();
-  d._opener = opener;
+  // Dibuka dari palet perintah: fokus kembali ke pembuka paletnya, karena tombol di dalam palet sudah tersembunyi
+  d._opener = opener?.closest?.("dialog[data-palet]")?._opener || opener;
   if (d.matches(".sheet, .side-sheet")) document.documentElement.classList.add("sheet-open");
 }
+
+/* =========================================================
+   PILIHAN DENGAN KOLOM CARI
+   <select class="select" data-cari name="kota"> … </select>
+   <select> aslinya tetap ada di form dan tetap jadi sumber nilainya, jadi tanpa JavaScript pun form jalan.
+   Ganti nilai dari kode: select.value = "x"; select.dispatchEvent(new Event("change", { bubbles: true })).
+   Kata kunci tambahan dan keterangan per <option>: data-kata="…" dan data-ket="…".
+   ========================================================= */
+const ratakan = (v) => String(v || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const cocok = (isiTeks, q) => { const t = ratakan(isiTeks); return ratakan(q).split(/\s+/).filter(Boolean).every((k) => t.includes(k)); };
+
+function initCari(sel) {
+  if (sel.multiple || !once(sel, "_fyCari")) return;
+  const lid = id("combo");
+  const box = document.createElement("div");
+  box.className = "combo" + (sel.classList.contains("sm") ? " sm" : "");
+  const input = document.createElement("input");
+  Object.assign(input, { type: "text", autocomplete: "off", spellcheck: false, className: sel.className.replace(/\bselect\b/, "input select") });
+  input.setAttribute("autocapitalize", "off");
+  input.setAttribute("data-fy-bantu", "");
+  input.setAttribute("role", "combobox");
+  input.setAttribute("aria-autocomplete", "list");
+  input.setAttribute("aria-expanded", "false");
+  input.setAttribute("aria-controls", lid);
+  const label = sel.labels?.[0];
+  const nama = sel.getAttribute("aria-label") || (label && ($(":scope > span", label)?.textContent || [...label.childNodes].filter((n) => !n.contains(sel)).map((n) => n.textContent).join(" ")).trim());
+  const list = document.createElement("div");
+  list.className = "combo-list"; list.id = lid; list.hidden = true;
+  list.setAttribute("role", "listbox");
+  list.setAttribute("data-lenis-prevent", "");
+  if (nama) { input.setAttribute("aria-label", nama); list.setAttribute("aria-label", nama); }
+  const kabar = document.createElement("span");
+  kabar.className = "sr-only"; kabar.setAttribute("role", "status");
+  sel.before(box);
+  box.append(input, list, kabar, sel);
+  sel.classList.add("combo-asli");
+  sel.tabIndex = -1;
+  sel.setAttribute("aria-hidden", "true");
+
+  const hint = sel.dataset.labelCari || teks("search", sel);
+  const terpilih = () => sel.selectedOptions[0];
+  // Pilihan bernilai kosong ("Pilih kota") tampil sebagai placeholder, bukan sebagai isi
+  const tulis = () => { const o = terpilih(); input.value = o && o.value !== "" ? o.textContent.trim() : ""; input.placeholder = o && o.value === "" ? o.textContent.trim() || hint : hint; };
+  const samakan = () => {
+    input.disabled = sel.disabled;
+    if (sel.required) input.setAttribute("aria-required", "true");
+    for (const k of ["aria-invalid", "aria-describedby"]) sel.hasAttribute(k) ? input.setAttribute(k, sel.getAttribute(k)) : input.removeAttribute(k);
+  };
+  let aktif = -1, item = [];
+  const tandai = (i) => {
+    aktif = item.length ? (i + item.length) % item.length : -1;
+    item.forEach((x, n) => x.el.classList.toggle("aktif", n === aktif));
+    if (aktif < 0) { input.removeAttribute("aria-activedescendant"); return; }
+    input.setAttribute("aria-activedescendant", item[aktif].el.id);
+    item[aktif].el.scrollIntoView({ block: "nearest" });
+  };
+  const isiDaftar = (q) => {
+    list.textContent = ""; item = [];
+    let grup = null, wadah = list;
+    for (const o of sel.options) {
+      const induk = o.parentElement.tagName === "OPTGROUP" ? o.parentElement : null;
+      if (o.hidden || (o.value === "" && !o.textContent.trim()) || (q && (o.value === "" || !cocok(`${o.textContent} ${o.dataset.kata || ""} ${o.dataset.ket || ""} ${induk?.label || ""}`, q)))) continue;
+      if (induk !== grup) {
+        grup = induk; wadah = list;
+        if (induk) {
+          wadah = document.createElement("div"); wadah.setAttribute("role", "group"); wadah.setAttribute("aria-label", induk.label);
+          const j = document.createElement("span"); j.className = "judul"; j.setAttribute("aria-hidden", "true"); j.textContent = induk.label;
+          wadah.append(j); list.append(wadah);
+        }
+      }
+      const el = document.createElement("div");
+      el.id = id("combo-opt"); el.setAttribute("role", "option"); el.setAttribute("aria-selected", String(o.selected));
+      const t = document.createElement("span"); t.className = "nama"; t.textContent = o.textContent.trim(); el.append(t);
+      if (o.dataset.ket) { const k = document.createElement("small"); k.textContent = o.dataset.ket; el.append(k); }
+      if (o.value !== "") el.insertAdjacentHTML("beforeend", ikon("cek"));
+      wadah.append(el);
+      if (o.disabled || induk?.disabled) el.setAttribute("aria-disabled", "true"); else item.push({ el, o });
+    }
+    if (!list.childElementCount) { const n = document.createElement("div"); n.className = "kosong"; n.textContent = sel.dataset.labelKosong || teks("noMatch", sel); list.append(n); }
+    kabar.textContent = q ? (item.length ? teks("results", sel)(item.length) : sel.dataset.labelKosong || teks("noMatch", sel)) : "";
+  };
+  const buka = (q = "") => {
+    if (input.disabled) return;
+    isiDaftar(q);
+    if (list.hidden) {
+      list.hidden = false; box.classList.add("open"); input.setAttribute("aria-expanded", "true");
+      list.classList.remove("up");
+      const r = list.getBoundingClientRect(), t = input.getBoundingClientRect();
+      if (r.bottom > innerHeight - 8 && t.top > r.height + 16) list.classList.add("up");
+    }
+    tandai(q ? 0 : item.findIndex((x) => x.o.selected));
+  };
+  const tutup = () => { if (list.hidden) return; list.hidden = true; box.classList.remove("open"); input.setAttribute("aria-expanded", "false"); tandai(-1); input.removeAttribute("aria-activedescendant"); kabar.textContent = ""; tulis(); };
+  const pilih = (x) => {
+    const ganti = sel.selectedIndex !== x.o.index;
+    sel.selectedIndex = x.o.index;
+    tutup(); tulis();
+    if (ganti) { sel.dispatchEvent(new Event("input", { bubbles: true })); sel.dispatchEvent(new Event("change", { bubbles: true })); }
+  };
+  // Ketikan di kolom cari bukan nilai form: jangan sampai terbaca listener input/change milik form
+  for (const ev of ["input", "change"]) input.addEventListener(ev, (e) => e.stopPropagation());
+  input.addEventListener("input", () => buka(input.value.trim()));
+  input.addEventListener("focus", () => input.select());
+  input.addEventListener("click", () => { if (list.hidden) buka(); });
+  input.addEventListener("blur", tutup);
+  input.addEventListener("keydown", (e) => {
+    if (e.isComposing) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); list.hidden ? buka() : tandai(aktif < 0 && e.key === "ArrowUp" ? item.length - 1 : aktif + (e.key === "ArrowDown" ? 1 : -1)); }
+    else if (e.key === "Enter" && !list.hidden) { e.preventDefault(); if (aktif >= 0) pilih(item[aktif]); }
+    else if (e.key === "Escape" && !list.hidden) { e.preventDefault(); e.stopPropagation(); tutup(); input.select(); }
+  });
+  list.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse") e.preventDefault(); });
+  list.addEventListener("mousedown", (e) => e.preventDefault()); // fokus tetap di kolom
+  list.addEventListener("click", (e) => { e.preventDefault(); const x = item.find((y) => y.el.contains(e.target)); if (x) pilih(x); });
+  sel.addEventListener("focus", () => input.focus()); // klik label dan fokus ke kolom yang salah isi
+  sel.addEventListener("change", tulis);
+  sel.form?.addEventListener("reset", () => setTimeout(tulis));
+  new MutationObserver(() => { samakan(); if (list.hidden) tulis(); }).observe(sel, { attributes: true, childList: true, subtree: true });
+  samakan(); tulis();
+}
+
+/* =========================================================
+   PALET PERINTAH
+   <dialog class="palet" id="palet" data-palet aria-label="Cari menu dan aksi"> … lihat templates/dashboard.html
+   Isi berupa <a> atau <button> biasa di dalam .palet-grup[data-judul]; yang dipilih benar-benar diklik,
+   jadi tautan, [data-open-modal], [data-theme-toggle], dan listener sendiri tetap jalan.
+   Dibuka dengan Ctrl/⌘ + K atau [data-open-palet="palet"]. Event: fy:palet { item, teks } (bisa dibatalkan).
+   ========================================================= */
+function initPalet(d) {
+  if (!once(d, "_fyPalet")) return;
+  const input = $("input", d), list = $(".palet-list", d);
+  if (!input || !list) return;
+  if (!list.id) list.id = id("palet");
+  list.setAttribute("role", "listbox");
+  list.setAttribute("aria-label", d.getAttribute("aria-label") || input.placeholder);
+  list.setAttribute("data-lenis-prevent", "");
+  const atur = { role: "combobox", "aria-expanded": "true", "aria-controls": list.id, "aria-autocomplete": "list", autocomplete: "off", spellcheck: "false" };
+  for (const k in atur) input.setAttribute(k, atur[k]);
+  if (!input.getAttribute("aria-label")) input.setAttribute("aria-label", input.placeholder);
+  const kosong = document.createElement("p");
+  kosong.className = "palet-kosong"; kosong.hidden = true; kosong.setAttribute("role", "status");
+  list.after(kosong);
+  let v = [], aktif = -1;
+  const siapkan = () => { // dibaca setiap dibuka, jadi isinya boleh ditambah belakangan
+    $$(".palet-grup", list).forEach((g) => {
+      g.setAttribute("role", "group");
+      if (g.dataset.judul && once(g, "_fyJudul")) { g.setAttribute("aria-label", g.dataset.judul); const j = document.createElement("span"); j.className = "judul"; j.setAttribute("aria-hidden", "true"); j.textContent = g.dataset.judul; g.prepend(j); }
+    });
+    $$("a, button", list).forEach((x) => { if (!x.id) x.id = id("palet-item"); x.setAttribute("role", "option"); x.tabIndex = -1; });
+  };
+  const tandai = (i) => {
+    aktif = v.length ? (i + v.length) % v.length : -1;
+    v.forEach((x, n) => x.setAttribute("aria-selected", String(n === aktif)));
+    if (aktif >= 0) { input.setAttribute("aria-activedescendant", v[aktif].id); v[aktif].scrollIntoView({ block: "nearest" }); }
+    else input.removeAttribute("aria-activedescendant");
+  };
+  const saring = () => {
+    const q = input.value.trim();
+    v = $$("a, button", list).filter((x) => {
+      x.hidden = !!q && !cocok(`${x.textContent} ${x.dataset.kata || ""} ${x.closest(".palet-grup")?.dataset.judul || ""}`, q);
+      x.setAttribute("aria-selected", "false");
+      return !x.hidden && !x.disabled;
+    });
+    $$(".palet-grup", list).forEach((g) => (g.hidden = !$("a:not([hidden]), button:not([hidden])", g)));
+    kosong.hidden = v.length > 0;
+    list.hidden = !v.length;
+    kosong.textContent = v.length ? "" : d.dataset.labelKosong || teks("noMatch", d);
+    list.scrollTop = 0;
+    tandai(0);
+  };
+  input.addEventListener("input", saring);
+  input.addEventListener("keydown", (e) => {
+    if (e.isComposing) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); tandai(aktif + (e.key === "ArrowDown" ? 1 : -1)); }
+    else if (e.key === "Enter") { e.preventDefault(); v[aktif]?.click(); }
+    else if (e.key === "Tab" && !e.shiftKey && !$("[data-close]", d)) e.preventDefault();
+  });
+  list.addEventListener("pointermove", (e) => { const n = v.indexOf(e.target.closest("a, button")); if (n >= 0 && n !== aktif) tandai(n); });
+  list.addEventListener("click", (e) => {
+    const x = e.target.closest("a, button");
+    if (!x) return;
+    const ev = new CustomEvent("fy:palet", { bubbles: true, cancelable: true, detail: { item: x, teks: x.textContent.trim() } });
+    if (!d.dispatchEvent(ev)) e.preventDefault();
+    closeDialog(d);
+  }, true);
+  d._fyBuka = () => { siapkan(); input.value = ""; saring(); };
+  siapkan();
+}
+const bukaPalet = (d, opener) => { if (!d || d.open) return; initPalet(d); d._fyBuka?.(); openDialog(d, opener); $("input", d)?.focus(); };
+const tombolPalet = (e) => {
+  if (e.key?.toLowerCase() !== "k" || !(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey) return;
+  const d = $("dialog[data-palet]");
+  if (!d) return;
+  e.preventDefault();
+  if (d.open) closeDialog(d);
+  else if (!$("dialog[open]")) bukaPalet(d, document.activeElement);
+};
 
 /* =========================================================
    OTP
@@ -887,7 +1136,7 @@ function initWizard(form) {
     emit(form, "fy:step", { index: cur, total });
   };
   const valid = () => {
-    const bad = $$("input, select, textarea", steps[cur]).filter((f) => f.willValidate && f.type !== "hidden" && !markField(f));
+    const bad = $$("input, select, textarea", steps[cur]).filter((f) => f.willValidate && f.type !== "hidden" && !f.hasAttribute("data-fy-bantu") && !markField(f));
     if (bad.length) bad[0].focus();
     return !bad.length;
   };
@@ -1389,6 +1638,16 @@ export function initControls(root = document) {
     b.addEventListener("click", () => openDialog(document.getElementById(b.dataset.openModal || b.dataset.openSheet), b));
   });
 
+  /* ---------- Palet perintah ---------- */
+  $$("dialog[data-palet]", root).forEach((d) => { initDialog(d); initPalet(d); });
+  $$("[data-open-palet]", root).forEach((b) => {
+    if (!once(b, "_fyOpenPalet")) return;
+    const mac = /mac|iphone|ipad/i.test(navigator.platform || navigator.userAgent);
+    $$(".kbd", b).forEach((k) => (k.textContent = mac ? "⌘ K" : "Ctrl K"));
+    b.addEventListener("click", () => bukaPalet(document.getElementById(b.dataset.openPalet) || $("dialog[data-palet]"), b));
+  });
+  if (root === document) document.addEventListener("keydown", tombolPalet);
+
   /* ---------- Tab ---------- */
   $$("[data-tabs]", root).forEach((wrap) => {
     if (!once(wrap, "_fyTabs")) return;
@@ -1531,8 +1790,8 @@ export function initControls(root = document) {
     const min = +inp.min || 0, max = inp.max === "" ? 100 : +inp.max;
     return (inp.value - min) / ((max - min) || 1);
   };
-  // Posisi isian mengikuti tengah kenop (kenop 26px), bukan tepi kotak
-  const pos = (f) => `calc(13px + (100% - 26px) * ${f.toFixed(4)})`;
+  // Posisi isian mengikuti tengah kenop (kenop 26 satuan --u), bukan tepi kotak
+  const pos = (f) => `calc(13 * var(--u) + (100% - 26 * var(--u)) * ${f.toFixed(4)})`;
   const output = (inp) => {
     const out = inp.id && document.querySelector(`output[for~="${inp.id}"]`);
     if (!out) return;
@@ -1626,7 +1885,8 @@ export function initControls(root = document) {
     document.addEventListener("pointerdown", (e) => { if (!w.contains(e.target)) show(false); });
   });
 
-  /* ---------- Date & time picker ---------- */
+  /* ---------- Pilihan dengan kolom cari, date & time picker ---------- */
+  $$("select[data-cari]", root).forEach(initCari);
   $$("[data-datepicker]", root).forEach(initDatepicker);
   $$("[data-timepicker]", root).forEach(initTimepicker);
 
@@ -1663,6 +1923,6 @@ export function initControls(root = document) {
   return api;
 }
 
-const api = { snackbar, openDialog, closeDialog, otpError, closePopup: closePop, init: initControls };
+const api = { snackbar, openDialog, closeDialog, otpError, closePopup: closePop, init: initControls, bukaPalet };
 export { openDialog, closeDialog };
 // otpError(el, pesan) diekspor di atas

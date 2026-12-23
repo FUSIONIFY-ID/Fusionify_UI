@@ -310,7 +310,9 @@ Helper: `emit()` (`:37`, CustomEvent bubbles), `once(el,key)` (`:40`, semua `ini
 | --- | --- | --- |
 | 49-109 | Snackbar (antrean, aksi, jeda saat disorot) | `opts.action/onAction/onClose/duration/close`; label tutup tetap "Tutup" (`:52`) |
 | 111-151 | `closePop` / `showPop` (popup picker, jebakan fokus) | |
-| 157-265 | `initDatepicker` | `data-datepicker`, `data-range`, `data-locale`, `data-week-start`, `data-min`, `data-max`, `data-label-prev/next/clear/today/start/end/title/to` · `fy:change {start,end,value}` |
+| 157-265 | `initDatepicker` | `data-datepicker`, `data-range`, `data-locale`, `data-week-start`, `data-min`, `data-max`, `data-label-prev/next/clear/today/start/end/title/to`, `data-preset`, `data-dua-bulan` · `fy:change {start,end,value}` |
+| (1.18) | `initCari` | `select[data-cari]`, `<option data-kata data-ket>`, `data-label-cari/kosong` · `input` dan `change` di `<select>` asli |
+| (1.18) | `initPalet`, `bukaPalet`, `tombolPalet` | `dialog[data-palet]`, `[data-open-palet]`, `.palet-grup[data-judul]`, `data-kata`, `data-label-kosong` · `fy:palet {item,teks}` |
 | 267-345 | `initTimepicker` | `data-timepicker`, `data-step`, `data-sep`, `data-label-title/hour/minute/cancel/ok` · `fy:change` |
 | 347-406 | `closeDialog`, `initDialog`, `openDialog` | `data-close`, tarik `.sheet-handle` (tutup bila >90px atau v>0,6), `data-lenis-prevent` |
 | 408-473 | `initOtp` | `data-otp` · `fy:change`, `fy:complete` |
@@ -428,6 +430,7 @@ Runner `tests/run.mjs`: server statis di port acak, jalankan tiap `tests/*.mjs` 
 | `interaksi-stepper-tabel-notif.mjs` | wizard, tabel urut, pusat notifikasi |
 | `interaksi-crop-keadaan.mjs` | pemotong foto, `.state`, halaman status |
 | `interaksi-halaman-produk.mjs` | bayar QRIS (`?status=`), dokumentasi, legal |
+| `interaksi-pilih-palet-rentang.mjs` | komponen 1.18: pilihan dengan kolom cari, palet perintah, rentang tanggal, skala `--u` (88 pemeriksaan) |
 | `interaksi-toko-dan-navigasi.mjs` | komponen 1.13 (33 pemeriksaan) |
 | `interaksi-lisensi-domain.mjs` | domain resmi + subdomain jalan, domain lain tidak menjalankan interaksi tapi konten terbaca |
 | `ikon.mjs` | turunan sinkron dengan sumber, kisi aman, titik i, sosmed lengkap, PNG email, katalog ikon |

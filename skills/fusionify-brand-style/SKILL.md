@@ -74,7 +74,8 @@ Kalau salah satu repo tersedia di sesi, baca `AGENTS.md` dan `DESIGN.md`-nya dul
 - Tombol: `.btn-group` (`data-btn-group="single|multi"`), `.split-btn`, `.fab` (+ extended), `.fab-dock`, `.fab-menu` (`data-fab-menu`), `[data-fab-shrink]`
 - Navigasi HP: `.appbar` (`data-appbar`, `.appbar-title`), `.navbar` + `.with-navbar`, `.rail` + `.with-rail`, `.m-app` (bar bawah jadi rail mulai 600px, kelas sedang)
 - Isi: `.carousel` (`data-carousel`, tidak berputar sendiri), `.list`/`.li`, `.chip-btn` (filter/aksi, `aria-pressed`), `.chip-input`, `.badge`/`.has-badge`, `.tip-wrap` + `.tip` (tooltip)
-- Input: `.slider`, `.range2` (`data-range2`), `.search-bar` + `[data-suggest]`, `.picker` (`data-datepicker`, `data-timepicker`)
+- Input: `.slider`, `.range2` (`data-range2`), `.search-bar` + `[data-suggest]`, `.picker` (`data-datepicker`, `data-timepicker`; rentang: `data-range`, `data-preset="hari-ini,7,30,bulan-ini,bulan-lalu"`, `data-dua-bulan`), pilihan dengan kolom cari `<select class="select" data-cari>` (opsi: `data-kata`, `data-ket`), palet perintah `<dialog class="palet" data-palet>` + `[data-open-palet]` (Ctrl/⌘ + K)
+- Ukuran ditulis `calc(N * var(--u))`, bukan px: membesar di 2K/4K, kecuali layar kerja (`.app`, `.m-app`, `.chat`) dan `<html data-ukuran="tetap">`
 - Status: `.spinner` (segel), `.ring`, `.progress.indeterminate`, `.skel`, `.snackbar` (`snackbar(teks, { action, onAction })`), `.float-bar`
 - Verifikasi dan file: `.otp` (`[data-otp]`, `otpError()`), `[data-countdown]` (kirim ulang), `.upload` + `.drop` + `.upload-list` (`[data-upload]`, `data-max-mb`)
 - Foto profil: `.avatar-crop[data-avatar-crop]` (+ `.ac-preview` > `.ac-initial`, input file `.sr-only`) membuka pemotong bulat (`.crop-modal`: geser, zoom slider/roda/cubit/+-, putar 90°); hasil 512px WebP menggantikan file di form; batal mengembalikan foto sebelumnya

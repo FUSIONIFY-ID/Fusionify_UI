@@ -60,3 +60,6 @@ jobs:
         run: npm test -- ${{ matrix.saring }}
         env:
           FY_SKEMA: ${{ matrix.skema }}
+      - name: Pilihan, palet, dan rentang tanggal di Safari dan Firefox
+        if: matrix.peramban
+        run: for m in ${{ matrix.peramban }}; do FY_MESIN=$m npm test -- pilih-palet || exit 1; done

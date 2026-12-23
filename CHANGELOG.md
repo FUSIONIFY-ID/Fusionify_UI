@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.18.0 · 23 Desember 2026
+
+Komponen baru dan tampilan layar besar. Tidak ada kelas yang dihapus atau diganti nama. Di lebar sampai 1920px tampilannya sama persis dengan 1.17.1 (posisi dan gaya 30 ribuan elemen di 22 halaman dibandingkan di 4 lebar layar), kecuali kartu testimoni dan isi obrolan di layar sangat lebar (lihat bawah).
+
+- **Layar 2K, 4K, dan TV**: seluruh desain ikut membesar sebanding mulai di atas 1920px, sama dengan fusionify.id. Token baru `--u` (1px, lalu `100vw / 1920`), dan semua ukuran di CSS kit ditulis `calc(N * var(--u))`. Dashboard, admin, chat, dan aplikasi HP (`.app`, `.m-app`, `.chat`) sengaja tidak ikut: ruang lebihnya untuk isi. Mau mematikannya di satu web: `<html data-ukuran="tetap">`.
+- **Perlu dicek produk**: CSS tambahan milik produk yang masih px langsung tidak ikut membesar. Tulis dengan pola yang sama, atau pasang `data-ukuran="tetap"` dulu.
+- **Pilihan dengan kolom cari**: `<select class="select" data-cari>`. Pencarian mengabaikan aksen, mendukung grup, keterangan (`data-ket`), dan kata kunci (`data-kata`). `<select>` aslinya tetap sumber nilai, jadi validasi, reset, dan mode tanpa JavaScript tetap jalan. React: `<PilihCari>`.
+- **Palet perintah**: `<dialog class="palet" data-palet>`, dibuka dengan Ctrl/⌘ + K atau `[data-open-palet]`. Isinya tautan dan tombol biasa. Event `fy:palet`. Terpasang di template dashboard dan admin, menggantikan kolom cari di topbar yang sebelumnya hanya hiasan dan hilang di HP.
+- **Rentang tanggal** (`data-range` sudah ada sebelumnya) kini punya pilihan cepat `data-preset="hari-ini,7,30,bulan-ini,bulan-lalu"`, dua bulan berdampingan `data-dua-bulan` mulai 840px, dan pratinjau hari di antaranya saat memilih tanggal selesai.
+- **Perbaikan**: kartu testimoni `.quote` tidak lagi menjorok 40px dari grid (margin bawaan `<figure>`), `aria-pressed` kosong di kalender, `.select` yang salah isi kini bergaris merah, isi obrolan tidak melebar tanpa batas di monitor besar.
+- Preset Tailwind: `border-edge` dan `max-w-wrap` membaca token. Token aplikasi native tidak berubah.
+- Uji baru `tests/interaksi-pilih-palet-rentang.mjs`, uji tata letak ditambah 2560×1440 dan 3840×2160, dan `tests/token.mjs` menolak px langsung.
+
 ## 1.17.1 · 22 Desember 2026
 
 Perbaikan aman. Tidak ada kelas, markup, atau token yang berubah.
