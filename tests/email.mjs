@@ -41,6 +41,15 @@ cek(!h.includes("<img src=x") && h.includes("&lt;img src=x"), `${nama}: isian ti
 }
 cek(semua.statusPenarikan.html.includes("•••• 7890") && !semua.statusPenarikan.html.includes("1234567890"), "rekening tidak disamarkan");
 
+// Alamat yang tampak seperti path tetapi dibaca browser sebagai domain lain harus jadi "#"
+for (const url of ["//jahat.example", "/\\jahat.example", "/\t/jahat.example", " //jahat.example", "\\\\jahat.example", "java\nscript:alert(1)", "data:text/html,x"]) {
+  const h = renderEmail({ judul: "x", isi: [{ tombol: { teks: "Buka", url } }] }).html;
+  cek(!/jahat\.example|alert\(1\)|data:text/.test(h) && h.includes('href="#"'), `tautan ${JSON.stringify(url)} lolos`);
+}
+for (const url of ["https://fusionify.id/a?b=1", "mailto:hello@fusionify.id", "./a.html", "../a.html", "/masuk"]) {
+  cek(renderEmail({ judul: "x", isi: [{ tombol: { teks: "Buka", url } }] }).html.includes(`href="${url}"`), `tautan ${url} harus boleh`);
+}
+
 let galat = "";
 try { renderEmail({ judul: "x", maskot: "happy" }); } catch (e) { galat = e.message; }
 cek(galat.includes("aset"), "maskot tanpa aset harus ditolak");

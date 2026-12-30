@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.18.1 · 30 Desember 2026
+
+Persiapan memindahkan FTVPay ke kit. Aman dinaikkan dari 1.18.0, tidak ada yang berubah tampilannya.
+
+- **15 ikon baru** (total 151): `chevron-awal`, `chevron-akhir`, `lainnya-tegak`, `sakelar`, `jadwal`, `grafik-turun`, `persen`, `tabungan`, `speedometer`, `pengguna-aktif`, `lapisan`, `buku`, `dokumen-kode`, `lembar-kerja`, `server-putus`. Sudah lolos `npm run cek:ikon`.
+- **`react/lucide.tsx`**: 33 nama lagi dipetakan (`Wallet`, `Store`, `Upload`, `Gauge`, `BookOpen`, dan lainnya), jadi semua ikon yang dipakai FTVPay punya padanan.
+- **Keamanan email**: alamat seperti `//situs-lain`, `/\situs-lain`, atau yang disisipi tab kini ditolak di `email/fy-email.js`. Sebelumnya lolos karena tampak seperti path biasa, padahal browser membukanya sebagai domain lain. Produk yang menyalin file email perlu menyalin ulang.
+
 ## 1.18.0 · 23 Desember 2026
 
 Komponen baru dan tampilan layar besar. Tidak ada kelas yang dihapus atau diganti nama. Di lebar sampai 1920px tampilannya sama persis dengan 1.17.1 (posisi dan gaya 30 ribuan elemen di 22 halaman dibandingkan di 4 lebar layar), kecuali kartu testimoni dan isi obrolan di layar sangat lebar (lihat bawah).

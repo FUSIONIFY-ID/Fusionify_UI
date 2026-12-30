@@ -1,5 +1,5 @@
 {
-  "versi": "1.18.0",
+  "versi": "1.18.1",
   "ikon": [
     {
       "nama": "aktivitas",
@@ -80,6 +80,12 @@
       "titik": true
     },
     {
+      "nama": "buku",
+      "kategori": "data",
+      "kata": "book dokumentasi panduan baca",
+      "titik": true
+    },
+    {
       "nama": "bulat",
       "kategori": "status",
       "kata": "circle radio titik pilihan",
@@ -104,9 +110,21 @@
       "titik": true
     },
     {
+      "nama": "chevron-akhir",
+      "kategori": "navigasi",
+      "kata": "halaman terakhir akhir paling kanan",
+      "titik": false
+    },
+    {
       "nama": "chevron-atas",
       "kategori": "navigasi",
       "kata": "tutup lipat ke atas",
+      "titik": false
+    },
+    {
+      "nama": "chevron-awal",
+      "kategori": "navigasi",
+      "kata": "halaman pertama awal paling kiri",
       "titik": false
     },
     {
@@ -167,6 +185,12 @@
       "nama": "dokumen",
       "kategori": "data",
       "kata": "file berkas halaman",
+      "titik": true
+    },
+    {
+      "nama": "dokumen-kode",
+      "kategori": "data",
+      "kata": "file code berkas program sdk",
       "titik": true
     },
     {
@@ -242,6 +266,12 @@
       "titik": true
     },
     {
+      "nama": "grafik-turun",
+      "kategori": "dasbor",
+      "kata": "chart line turun rugi penurunan",
+      "titik": true
+    },
+    {
       "nama": "gudang",
       "kategori": "dasbor",
       "kata": "warehouse stok inventaris",
@@ -263,6 +293,12 @@
       "nama": "info",
       "kategori": "status",
       "kata": "informasi i",
+      "titik": true
+    },
+    {
+      "nama": "jadwal",
+      "kategori": "status",
+      "kata": "kalender jam terjadwal otomatis calendar clock",
       "titik": true
     },
     {
@@ -386,10 +422,22 @@
       "titik": true
     },
     {
+      "nama": "lainnya-tegak",
+      "kategori": "navigasi",
+      "kata": "more opsi titik tiga vertikal",
+      "titik": true
+    },
+    {
       "nama": "lampiran",
       "kategori": "komunikasi",
       "kata": "attach klip lampirkan file",
       "titik": false
+    },
+    {
+      "nama": "lapisan",
+      "kategori": "data",
+      "kata": "layers tumpukan paket tingkat",
+      "titik": true
     },
     {
       "nama": "laporan",
@@ -413,6 +461,12 @@
       "nama": "layar-penuh",
       "kategori": "navigasi",
       "kata": "maximize perbesar penuh fullscreen",
+      "titik": true
+    },
+    {
+      "nama": "lembar-kerja",
+      "kategori": "data",
+      "kata": "spreadsheet excel csv tabel ekspor",
       "titik": true
     },
     {
@@ -500,6 +554,12 @@
       "titik": false
     },
     {
+      "nama": "pengguna-aktif",
+      "kategori": "dasbor",
+      "kata": "user check disetujui terverifikasi",
+      "titik": false
+    },
+    {
       "nama": "pengumuman",
       "kategori": "komunikasi",
       "kata": "megaphone broadcast siaran promosi",
@@ -539,6 +599,12 @@
       "nama": "perkecil",
       "kategori": "navigasi",
       "kata": "zoom out perkecil kurang",
+      "titik": true
+    },
+    {
+      "nama": "persen",
+      "kategori": "dasbor",
+      "kata": "percent potongan biaya diskon",
       "titik": true
     },
     {
@@ -590,6 +656,12 @@
       "titik": true
     },
     {
+      "nama": "sakelar",
+      "kategori": "aksi",
+      "kata": "toggle switch nyala mati aktifkan",
+      "titik": true
+    },
+    {
       "nama": "salin",
       "kategori": "aksi",
       "kata": "copy duplikat",
@@ -626,6 +698,12 @@
       "titik": true
     },
     {
+      "nama": "server-putus",
+      "kategori": "data",
+      "kata": "server crash mati gangguan down",
+      "titik": true
+    },
+    {
       "nama": "setelan",
       "kategori": "aksi",
       "kata": "settings pengaturan gear",
@@ -650,6 +728,12 @@
       "titik": true
     },
     {
+      "nama": "speedometer",
+      "kategori": "dasbor",
+      "kata": "gauge batas kecepatan limit rate performa",
+      "titik": true
+    },
+    {
       "nama": "struk",
       "kategori": "dasbor",
       "kata": "invoice nota tagihan receipt",
@@ -666,6 +750,12 @@
       "kategori": "status",
       "kata": "hati like love",
       "titik": false
+    },
+    {
+      "nama": "tabungan",
+      "kategori": "dasbor",
+      "kata": "piggy bank celengan simpanan keuntungan",
+      "titik": true
     },
     {
       "nama": "tambah",

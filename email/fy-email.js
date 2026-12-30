@@ -59,7 +59,12 @@ export function esc(v) {
 }
 
 // Hanya http(s), mailto, tel, atau path relatif (untuk pratinjau lokal). javascript: dan sejenisnya jadi "#".
-const amanUrl = (u) => (/^(https?:|mailto:|tel:|\.{0,2}\/)/i.test(String(u || "")) ? esc(u) : "#");
+// "//situs-lain" dan "/\situs-lain" juga ditolak: browser membacanya sebagai alamat domain lain, bukan path.
+// Tab dan baris baru dibuang dulu karena browser juga mengabaikannya ("/<tab>/situs-lain").
+const amanUrl = (u) => {
+  const s = String(u || "").replace(/[\t\n\r]/g, "").trim();
+  return /^(https?:|mailto:|tel:)|^\.{0,2}\/(?![/\\])/i.test(s) ? esc(s) : "#";
+};
 
 function teks(t) {
   if (Array.isArray(t)) return t.map(teks).join("");
