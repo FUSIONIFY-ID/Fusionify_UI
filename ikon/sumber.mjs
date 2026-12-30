@@ -187,6 +187,23 @@ export const IKON = {
   daftar: { kat: "aksi", kata: "list poin bullet editor", d: ["M4.5 6.5h.01", "M4.5 17.5h.01", "M9 6.5h11", "M9 12h11", "M9 17.5h11"], t: [4.5, 12, 1.4] },
   "daftar-angka": { kat: "aksi", kata: "ordered list nomor urut editor", d: ["M3.5 4.5h1.5v5", "M3.5 9.5h3", "M3.5 14.5c.4-.6 1-1 1.7-1 .9 0 1.6.6 1.6 1.4 0 1.3-3.3 2.6-3.3 4.1h3.3", "M10.5 6.5h10", "M10.5 12h10", "M10.5 17.5h10"] },
 
+  // ---------- Tambahan 1.18.1 (kebutuhan dasbor FTVPay) ----------
+  "chevron-awal": { kat: "navigasi", kata: "halaman pertama awal paling kiri", d: ["M18.5 6 12.5 12l6 6", "M11 6 5 12l6 6"] },
+  "chevron-akhir": { kat: "navigasi", kata: "halaman terakhir akhir paling kanan", d: ["M5.5 6 11.5 12l-6 6", "M13 6l6 6-6 6"] },
+  "lainnya-tegak": { kat: "navigasi", kata: "more opsi titik tiga vertikal", d: [c(12, 5, 1), c(12, 12, 1)], t: [12, 19, 2] },
+  sakelar: { kat: "aksi", kata: "toggle switch nyala mati aktifkan", d: [k(2.5, 6.5, 19, 11, 5.5), c(8, 12, 2.2)], t: [16.6, 12, 1.3] },
+  jadwal: { kat: "status", kata: "kalender jam terjadwal otomatis calendar clock", d: ["M20.5 10V7.5A2.5 2.5 0 0 0 18 5H6a2.5 2.5 0 0 0-2.5 2.5v11A2.5 2.5 0 0 0 6 21h4", "M3.5 10h9", "M8 3v4", "M16 3v4", segel(16.8, 16.8, 4.7, 0.04), "M16.8 15v1.8l1.3.8"], t: [7.8, 14.4, 1.4] },
+  "grafik-turun": { kat: "dasbor", kata: "chart line turun rugi penurunan", d: ["M3.5 5.5l5 5.5 4-3 6 6", "M3.5 20.5h17"], t: [20, 15.6, 1.8] },
+  persen: { kat: "dasbor", kata: "percent potongan biaya diskon", d: ["M18 5.5 6 18.5", c(7.2, 7, 2.8), c(16.8, 17, 2.8)], t: [16.8, 17, 1.1] },
+  tabungan: { kat: "dasbor", kata: "piggy bank celengan simpanan keuntungan", d: ["M4 12.5C4 9 7.3 6.5 11.5 6.5c1 0 2 .1 2.9.4L17.5 5v3.6c1 .8 1.7 1.7 2.1 2.9H21.5v4h-2.2c-.5.8-1.2 1.5-2 2V20.5h-3v-1.6c-1.6.3-3.6.3-5.2 0v1.6H6v-3.2c-1.3-1.2-2-2.8-2-4.8z", "M9.5 10c1.2-.4 2.5-.5 3.8-.2"], t: [16, 11.8, 1.2] },
+  speedometer: { kat: "dasbor", kata: "gauge batas kecepatan limit rate performa", d: ["M5.8 19a9 9 0 1 1 12.4 0", "M12 13.5l4-4.6", "M6.5 13h.01", "M8.2 8.8h.01", "M17.5 13h.01"], t: [12, 13.5, 1.8] },
+  "pengguna-aktif": { kat: "dasbor", kata: "user check disetujui terverifikasi", d: [c(10, 8, 3.8), "M3.5 20.5a6.5 6.5 0 0 1 11-4.7", "M14.5 18.2l2.2 2.2 4.3-4.8"] },
+  lapisan: { kat: "data", kata: "layers tumpukan paket tingkat", d: ["M12 3.5 3.5 8 12 12.5 20.5 8z", "M3.5 12.2 12 16.7l8.5-4.5", "M3.5 16.3l6 3.2"], t: [12.6, 20.4, 1.5] },
+  buku: { kat: "data", kata: "book dokumentasi panduan baca", d: ["M12 6.5C10 4.9 7.2 4.3 3.5 4.5v13.2c3.7-.2 6.5.5 8.5 2.1 2-1.6 4.8-2.3 8.5-2.1V4.5c-3.7-.2-6.5.4-8.5 2z", "M12 10.5v9.3", "M6.5 8.6c1 0 1.9.2 2.7.5", "M6.5 12.2c1 0 1.9.2 2.7.5"], t: [16.2, 10, 1.3] },
+  "dokumen-kode": { kat: "data", kata: "file code berkas program sdk", d: ["M19 14.5V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7.5z", "M19 14.5h-3.5a1.5 1.5 0 0 0-1.5 1.5v5", "M10 7.5 7.8 9.8 10 12", "M14 7.5l2.2 2.3L14 12"], t: [9, 16.6, 1.3] },
+  "lembar-kerja": { kat: "data", kata: "spreadsheet excel csv tabel ekspor", d: ["M19 14.5V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7.5z", "M19 14.5h-3.5a1.5 1.5 0 0 0-1.5 1.5v5", "M5 8h14", "M10.5 8v13", "M5 13h9"], t: [14.8, 10.6, 1.2] },
+  "server-putus": { kat: "data", kata: "server crash mati gangguan down", d: ["M8.5 11h-3A2.5 2.5 0 0 1 3 8.5V6a2.5 2.5 0 0 1 2.5-2.5h13A2.5 2.5 0 0 1 21 6v2.5a2.5 2.5 0 0 1-2.5 2.5h-1", "M7.5 20.5h-2A2.5 2.5 0 0 1 3 18v-2.5A2.5 2.5 0 0 1 5.5 13", "M17 20.5h1.5A2.5 2.5 0 0 0 21 18v-2.5a2.5 2.5 0 0 0-2.5-2.5", "M13.5 7.5l-3 5h3.5l-3 5.5"], t: [7, 7.25, 1.3] },
+
   // ---------- Khas FUSIONIFY ----------
   segel: { kat: "khas", kata: "fusionify logo lencana badge", d: [segel(12, 12, 8.6, 0.1)], t: [12, 12, 2] },
   "titik-i": { kat: "khas", kata: "fusionify i huruf", d: ["M12 10.5v9"], t: [12, 5.2, 2.2] },
