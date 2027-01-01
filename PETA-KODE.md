@@ -32,7 +32,7 @@ Folder aset biner (hanya dihitung):
 | `brand/` | 9 file + `brand/kit/` 12 + `brand/app-icons/` 5 |
 | `mascot/` | 53 file (badan penuh `.webp` + `-420.webp`, kepala `head-*.webp` + `-120.webp`, `sign`, 4 stiker bot, `POSE-BARU.md`) |
 | `badge/` | 4 PNG (id/en × light/dark) |
-| `ikon/` | `svg/` 235, `sosmed/` 13, `png/` 17, `ikon.svg`, `ikon.json`, `sumber.mjs`, `README.md` |
+| `ikon/` | `svg/` 324, `sosmed/` 13, `png/` 17, `ikon.svg`, `ikon.json`, `sumber.mjs`, `README.md` |
 | `tokens/` | json, Dart, Swift, Kotlin, RN, `fonts-ttf/` 8, `android/res/` (drawable 153, font 12, values 3, values-night 1) |
 | `dokumen/` | `cetak/` 13, `contoh/` 10 PDF, `office/` 5 + `office/aset/` 11 PNG |
 | `email/` | `aset/` 13 PNG, `contoh/` 20 (10 html + 10 txt) |
@@ -397,7 +397,7 @@ Gaya inline per halaman: `demo/index.html` (`.hero-demo`), `landing-produk.html`
 
 | Pipeline | Input | Output | Catatan |
 | --- | --- | --- | --- |
-| **Ikon** `build-ikon.mjs` | `ikon/sumber.mjs` (`IKON`, `SOSMED`, `KATEGORI`, helper `c`, `k`, `segel`) + paket `simple-icons` | `ikon/svg/*.svg` (235), `ikon/sosmed/*.svg` (13), `ikon/ikon.svg` (sprite `#ikon-*`, `#sosmed-*`), `ikon/ikon.json`, `ikon/png/*.png` (17, 64px), `react/ikon-data.ts`, `js/ikon-inline.js`, `tokens/android/res/drawable/fy_ikon_*`, `fy_sosmed_*`, sprite di `templates/ikon.html` dan sprite per halaman di setiap template/demo | Menolak nama tidak valid dan ikon yang tidak ada (`:146`). Hapus hasil lama dulu (`:29-30`) |
+| **Ikon** `build-ikon.mjs` | `ikon/sumber.mjs` (`IKON`, `SOSMED`, `KATEGORI`, helper `c`, `k`, `segel`) + paket `simple-icons` | `ikon/svg/*.svg` (324), `ikon/sosmed/*.svg` (13), `ikon/ikon.svg` (sprite `#ikon-*`, `#sosmed-*`), `ikon/ikon.json`, `ikon/png/*.png` (17, 64px), `react/ikon-data.ts`, `js/ikon-inline.js`, `tokens/android/res/drawable/fy_ikon_*`, `fy_sosmed_*`, sprite di `templates/ikon.html` dan sprite per halaman di setiap template/demo | Menolak nama tidak valid dan ikon yang tidak ada (`:146`). Hapus hasil lama dulu (`:29-30`) |
 | **Cek keaslian ikon** `cek-orisinal-ikon.mjs` | `IKON` + Lucide 0.460, Tabler 3.22, Heroicons 2.1.5, Feather (diunduh ke `.cache/`) | laporan | Gagal bila path identik atau IoU ≥ 0,85 (kecuali `tambah`, `kurang`, `tutup`) |
 | **Token native** `build-tokens.mjs` | `css/tokens.css` (blok `:root` + `[data-theme=dark]`) | `tokens/tokens.json`, `flutter/fusionify_tokens.dart`, `swift/FusionifyTokens.swift`, `android/FusionifyTokens.kt`, `react-native/fusionify-tokens.ts`, `android/res/values(-night)/fy_colors.xml`, `fy_dimens.xml`, `font/*.xml`, drawable stiker, `fy_themes.xml` | Dicek di CI (`git diff --exit-code`) |
 | **Dokumen PDF** `build-dokumen.mjs` | `dokumen/cetak/*.html` (+ `cetak.css` yang mengimpor tokens, `dokumen.js`: `terbilang`, `kalimatRupiah`, `rupiah`, `tanggalIndonesia`, `pasangSegel`, `hitung`) | `dokumen/contoh/*.pdf` atau `--keluar` | Selalu gagal kalau isi keluar `.halaman`/`.slide`; `--final` juga menolak `.ganti` |
@@ -406,17 +406,21 @@ Gaya inline per halaman: `demo/index.html` (`.hero-demo`), `landing-produk.html`
 | **Email** `build-email.mjs` | `email/fy-email.js` (`renderEmail`, `tandaTangan`, `esc`, `FUSIONIFY`) + `email/templates.js` (`kodeVerifikasi`, `aturUlangPassword`, `selamatDatang`, `pengajuanDisetujui`, `pengajuanDitolak`, `pembayaranBerhasil`, `pembayaranGagal`, `statusPenarikan`, `pemberitahuan`) | `email/contoh/*.html` + `*.txt` (10 pasang) | Warna email ditulis ulang manual di `fy-email.js:28-33` (bukan dari tokens.css) |
 | **Konteks AI** `build-konteks.mjs` | AGENTS.md, DESIGN.md, 6 CSS, seal.js, theme.js, app.js, 3 snippet | `FUSIONIFY-UI-KONTEKS.md` (±267 KB) | motion.js dan controls.js tidak disalin, hanya catatan. Dicek di CI. Sekarang identik dengan hasil regenerate |
 
-Daftar 235 ikon per kategori (dari `ikon/ikon.json`):
-- **tema (16)**: acak, berhenti, galeri, gelap, jeda, kamera, kuas, lewati-maju, lewati-mundur, musik, palet-warna, putar, putar-ulang, senyap, suara, terang
+Daftar 324 ikon per kategori (dari `ikon/ikon.json`):
+
+- **tema (23)**: acak, berhenti, dadu, film, galeri, gambar-dalam-gambar, gelap, jeda, kamera, kuas, lewati-maju, lewati-mundur, musik, palet-warna, permainan, putar, putar-ulang, rekam, senyap, siaran, suara, takarir, terang
 - **dasbor (28)**: aktivitas, dasbor, dompet, grafik-batang, grafik-donat, grafik-tren, grafik-turun, gudang, kartu, keranjang, kerja, label, laporan, paket, pengguna, pengguna-aktif, persen, qr, speedometer, struk, tabungan, tambah-pengguna, target, tiket, tim, toko, truk, uang
-- **acara (14)**: api, buku-terbuka, catatan, kalender-cek, kalender-tambah, kopi, medali, papan-tulis, peta, piala, roket, rute, tugas, wisuda
-- **aksi (41)**: arsip, atur, bagikan, cetak, coret, daftar, daftar-angka, dokumen-tambah, edit, filter, folder-tambah, garis-bawah, gunting, hapus, judul, keluar, kilau, kurang, masuk, miring, perbaiki, potong, rata-kanan, rata-kiri, rata-tengah, rotasi, sakelar, salin, segarkan, setelan, simpan, tabel, tambah, tebal, tempel, tukar, ulangi, unduh, unggah, urungkan, urut
-- **data (32)**: awan, bot, buku, cabang, database, dokumen, dokumen-kode, folder, gabung, gambar, ide, kode, kunci-api, kutu, lapisan, layar, lembar-kerja, memori, penyimpanan, perisai, petir, prosesor, server, server-putus, sidik-jari, sinyal, sinyal-putus, terminal, uji, vpn, wajah, webhook
-- **status (23)**: awas, bantuan, bendera, berhasil, bintang, buka-kunci, bulat, cek, dibaca, galat, info, jadwal, jam, kalender, kunci, larang, lihat, lonceng, lonceng-mati, memuat, peringatan, sembunyi, suka
-- **komunikasi (27)**: balas, diskusi, email, jempol, jempol-turun, kirim, kotak-masuk, kutipan, lampiran, lokasi, mikrofon, mikrofon-mati, pengumuman, pesan, ponsel, sebut, sematkan, senyum, tagar, tanda-tangan, tautan, telepon, teruskan, tutup-telepon, video, video-mati, web
-- **toko (10)**: bank, barcode, hadiah, koin, kupon, langganan, mahkota, pengembalian, pindai, tas
+- **status (27)**: alarm, awas, bantuan, bendera, berhasil, bintang, buka-kunci, bulat, cek, dibaca, galat, info, jadwal, jam, jam-pasir, kalender, kotak-cek, kunci, larang, lihat, lonceng, lonceng-mati, memuat, penghitung-waktu, peringatan, sembunyi, suka
+- **alam (9)**: angin, badai, berawan, daun, hujan, payung, salju, suhu, tetes
+- **acara (15)**: api, buku-terbuka, catatan, kalender-cek, kalender-tambah, kopi, medali, papan-tulis, peta, piala, podium, roket, rute, tugas, wisuda
+- **aksi (50)**: arsip, atur, bagikan, bahasa, cetak, coret, daftar, daftar-angka, dokumen-tambah, edit, filter, folder-tambah, garis-bawah, gunting, hapus, huruf, judul, keluar, kilau, kisi, klik, kolom, kurang, masuk, miring, penggaris, penghapus, perbaiki, pipet, potong, rata-kanan, rata-kiri, rata-tengah, rotasi, sakelar, salin, segarkan, setelan, simpan, tabel, tambah, tebal, tempel, tongkat-sihir, tukar, ulangi, unduh, unggah, urungkan, urut
+- **data (48)**: awan, awan-putus, awan-unduh, awan-unggah, bot, buku, cabang, cookie, database, dokumen, dokumen-cari, dokumen-cek, dokumen-kode, folder, folder-buka, gabung, gambar, ide, jaringan, json, kata-sandi, kode, komit, kunci-api, kutu, lapisan, layar, lembar-kerja, memori, otomatis, penyimpanan, perisai, petir, plugin, prosesor, rss, server, server-putus, sidik-jari, sinyal, sinyal-putus, terminal, uji, vpn, wadah, wajah, webhook, zip
+- **komunikasi (39)**: balas, datar, diskusi, email, jempol, jempol-turun, kaget, kartu-identitas, kirim, kontak, koran, kotak-masuk, kutipan, lampiran, lokasi, marah, mikrofon, mikrofon-mati, pengguna-hapus, pengumuman, penyamaran, pesan, ponsel, sebut, sedih, sematkan, senyum, surat-terbuka, tagar, tanda-tangan, tangan, tautan, telepon, tertawa, teruskan, tutup-telepon, video, video-mati, web
+- **toko (16)**: bank, barcode, brankas, hadiah, kalkulator, koin, kupon, langganan, mahkota, pengembalian, pindai, rupiah, setor, tarik-dana, tas, timbangan
 - **perangkat (16)**: baterai, baterai-isi, bilah-samping, jam-tangan, jendela, jendela-besarkan, jendela-kecilkan, jendela-pulihkan, keluar-layar-penuh, laptop, papan-ketik, pasang, pelantang-kepala, tablet, tetikus, tv
-- **navigasi (22)**: beranda, cari, chevron-akhir, chevron-atas, chevron-awal, chevron-bawah, chevron-kanan, chevron-kiri, jelajah, kembali, lainnya, lainnya-tegak, layar-penuh, maju, menu, naik, pegangan, perbesar, perkecil, tautan-luar, turun, tutup
+- **navigasi (29)**: belok-kanan, belok-kiri, beranda, cari, chevron-akhir, chevron-atas, chevron-awal, chevron-bawah, chevron-kanan, chevron-kiri, jelajah, kembali, lainnya, lainnya-tegak, layar-penuh, maju, menu, naik, naik-kanan, naik-kiri, pegangan, perbesar, perkecil, pindah, tautan-luar, turun, turun-kanan, turun-kiri, tutup
+- **sehat (7)**: bola, detak, gelas, kue, makan, obat, olahraga
+- **tempat (11)**: bus, gedung, kasur, kereta, masjid, mobil, parkir, pesawat, pintu, sekolah, sepeda
 - **khas (6)**: fusi, maskot, progres, segel, stiker, titik-i
 - **sosmed (13)**: discord, facebook, github, google-play, instagram, linkedin, shopee, telegram, threads, tiktok, whatsapp, x, youtube
 
