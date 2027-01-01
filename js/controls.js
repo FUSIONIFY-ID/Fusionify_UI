@@ -24,6 +24,7 @@
 // - Snackbar (snackbar() dan [data-snackbar])
 // - Stepper / form bertahap ([data-wizard]), tabel bisa diurutkan (table[data-sort]), pusat notifikasi ([data-notif])
 // - Pemotong foto profil bulat ([data-avatar-crop]), bilah offline ([data-offline-bar])
+// - Stiker Hidup ([data-titik], [data-segel], [data-lepas], <html data-hidup>): lihat js/hidup.js
 // - Jumlah ([data-qty]), galeri + lightbox ([data-gallery]), pengumuman yang bisa ditutup ([data-announce]),
 //   persetujuan cookie ([data-consent], event fy:consent di window, pilihanCookie()), hitung mundur ke tanggal ([data-tenggat])
 //
@@ -36,6 +37,7 @@
 // Teks antarmuka mengikuti <html lang> (id/en) dan bisa ditimpa lewat data-label-* (lihat TEKS di bawah).
 
 import { cekLisensi } from "./lisensi.js";
+import { initHidup } from "./hidup.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -1595,6 +1597,9 @@ export function initControls(root = document) {
   if (!cekLisensi()) return api;
   if (root === document && !once(document, "_fyControls")) return api;
   if (root === document) document.addEventListener("pointerdown", tutupPopDiLuar);
+
+  /* ---------- Stiker Hidup: segel, titik, lepas dan tempel (js/hidup.js) ---------- */
+  initHidup(root);
 
   /* ---------- Dropdown / split button ---------- */
   const closeMenus = (except) => $$("[data-dropdown][aria-expanded='true']").forEach((b) => {

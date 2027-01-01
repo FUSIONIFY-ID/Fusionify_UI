@@ -129,6 +129,22 @@ Karakter chibi rambut putih-biru, hoodie hitam. File di `mascot/`: badan penuh `
 - Suara disintesis Web Audio, **mati secara bawaan**, dinyalakan lewat tombol speaker.
 - Tombol dan kartu stiker saat disorot: hanya naik-turun (transform) yang beranimasi; bayangan pejal berubah seketika, seperti stiker yang ditekan.
 
+## Stiker Hidup
+
+Bahasa gerak FUSIONIFY. Keadaan dibaca dari cara stikernya menempel, jadi tetap terbaca tanpa warna. Tiga aturan, sama di web, HP, dan desktop:
+
+| Aturan | Arti | Contoh |
+| --- | --- | --- |
+| **Tempel** | melayang (ada bayangan) = bisa ditekan; rata = sedang dipakai; sudut terkelupas = bisa dilepas; garis putus-putus = tempat kosong atau bekas | tab aktif rata dan meninggalkan bekas, sakelar dengan dua lubang, baris yang dibuang meninggalkan "Tempel lagi" |
+| **Titik** | tempat yang perlu dilihat sekarang. Diam di akhir judul, pergi ke tempat kejadian, merah kalau ada yang salah, lalu pulang | kolom yang sedang diisi, tombol yang bekerja, baris yang baru masuk |
+| **Segel** | hitungan dua belas kelopak, mulai dari arah jam 12 | langkah, kuota, sisa waktu, bulan |
+
+- Satu titik per layar. Kalau dua hal minta perhatian bersamaan, yang salah didahulukan.
+- Kelopak pertama terisi begitu ada kemajuan, kelopak ke-12 hanya kalau benar-benar selesai.
+- Stiker yang berpindah terangkat sedikit (skala 1,08 dan miring 3 derajat), selesai dalam 0,4 detik. Bekasnya hilang dalam 0,6 detik.
+- Mode kurangi gerakan: semua langsung di posisi akhir, artinya tetap sama.
+- Gaya `tenang` dan `teknis` boleh memakai Stiker Hidup; garis dan bayangannya ikut token gaya itu.
+
 ## Gaya per kategori
 
 Satu sistem, lima rasa. Warna, huruf, ikon, logo, dan komponen sama; yang berubah tebal garis, kedalaman bayangan pejal, sudut, besar judul, jarak antarseksi, dan pola pembuka. Pasang `data-gaya` di `<html>` (`css/gaya.css`). Contoh hidup: `templates/gaya.html`.

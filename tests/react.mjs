@@ -22,6 +22,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "fy-react-"));
 fs.mkdirSync(path.join(tmp, "react"));
 fs.mkdirSync(path.join(tmp, "js"));
 fs.copyFileSync(path.join(ROOT, "js/seal.js"), path.join(tmp, "js/seal.js"));
+for (const f of ["hidup.js", "lisensi.js"]) fs.copyFileSync(path.join(ROOT, "js", f), path.join(tmp, "js", f));
 const src = fs.readFileSync(path.join(ROOT, "react/index.tsx"), "utf8");
 const out = ts.transpileModule(src, { compilerOptions: { jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2020 } }).outputText;
 fs.writeFileSync(path.join(tmp, "react/index.mjs"), out.replace(/"\.\/ikon-data"/g, '"./ikon-data.mjs"'));
@@ -35,6 +36,11 @@ const React = require("react");
 const { renderToStaticMarkup } = require("react-dom/server");
 const h = React.createElement;
 const html = (el) => renderToStaticMarkup(h(K.FyAset, { base: "/kit/" }, el));
+
+// Segel penghitung (Stiker Hidup)
+const sg = html(h(K.SegelHitung, { nilai: 199, dari: 200, label: "Kuota" }));
+cek((sg.match(/class="k isi"/g) || []).length === 11 && sg.includes('aria-valuenow="199"'), "SegelHitung: 199 dari 200 harus 11 kelopak: " + sg.slice(0, 200));
+cek(html(h(K.SegelHitung, { nilai: 3 })).includes('aria-hidden="true"'), "SegelHitung tanpa label harus aria-hidden");
 
 // Ikon
 const i1 = html(h(K.Ikon, { nama: "cari" }));
