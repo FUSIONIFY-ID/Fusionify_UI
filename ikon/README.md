@@ -76,7 +76,7 @@ Semua ikon digambar sendiri, koordinat demi koordinat, di `sumber.mjs`. Tidak ad
 - tidak boleh ada path yang identik, dan
 - kemiripan gambar tanpa titik i harus di bawah 85%. Pengecualiannya hanya bentuk dasar `tambah`, `kurang`, dan `tutup`, karena tanda plus, minus, dan silang memang sama di mana pun.
 
-Hasil terakhir (30 Desember 2026): tidak ada path identik, kemiripan tertinggi 84% (`database`). Jalankan lagi setiap kali menambah atau mengubah ikon.
+Hasil terakhir (1 Januari 2027, 235 ikon): tidak ada path identik, kemiripan tertinggi 84% (`database`). Jalankan lagi setiap kali menambah atau mengubah ikon.
 
 ## Menambah ikon baru
 

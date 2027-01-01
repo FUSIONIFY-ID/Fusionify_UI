@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.20.0 · 1 Januari 2027
+
+- **84 ikon baru**, total 235. Semuanya digambar sendiri dengan ciri titik i, dan lolos `npm run cek:ikon` (tidak ada path identik dengan 7.036 ikon Lucide, Tabler, Heroicons, dan Feather; kemiripan tertinggi 84%).
+  - **Toko dan pembayaran** (kategori baru): hadiah, kupon, tas, koin, bank, pengembalian, langganan, pindai, barcode, mahkota.
+  - **Kampus dan acara** (kategori baru): wisuda, buku-terbuka, papan-tulis, tugas, catatan, kalender-tambah, kalender-cek, kopi, piala, medali, peta, rute, roket, api.
+  - **Perangkat dan jendela** (kategori baru, untuk aplikasi Windows, Linux, Android): laptop, tablet, jam-tangan, tv, papan-ketik, tetikus, pelantang-kepala, baterai, baterai-isi, jendela, jendela-kecilkan, jendela-besarkan, jendela-pulihkan, bilah-samping, keluar-layar-penuh, pasang.
+  - Obrolan dan panggilan, menulis dan menyunting, media, developer, keamanan, dan ikon khas `stiker`.
+- **`react/lucide.tsx`**: 76 nama lagi dipetakan. Tujuh nama lama kini menunjuk gambar yang lebih tepat: `BookOpen`, `FolderPlus`, `Hash`, `Rocket`, `PanelLeft`, `Tablet`, dan `Webhook`.
+- **Perbaikan**: bekas baris yang dilepas di daftar selebar layar HP tidak lagi menempel ke tepi layar.
+
 ## 1.19.0 · 1 Januari 2027
 
 **Stiker Hidup**: bahasa gerak FUSIONIFY sendiri, tahap web. Keadaan dibaca dari cara stikernya menempel, bukan dari warna saja. Semua sifat untuk komponen lama bersifat pilihan: tanpa `data-hidup` di `<html>`, halaman yang sudah memakai kit tampil sama dengan 1.18.1 (31 ribuan elemen di 22 halaman dibandingkan di 4 lebar layar).
