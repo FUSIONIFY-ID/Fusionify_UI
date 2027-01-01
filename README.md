@@ -97,11 +97,11 @@ Kit ini dirilis bernomor versi (`1.5.0`, `1.6.1`, dst.). Web produk **mengunci**
   ```
   git submodule add https://github.com/FUSIONIFY-ID/Fusionify_UI public/fusionify-ui
   cd public/fusionify-ui
-  git checkout v1.20.0
+  git checkout v1.21.0
   ```
-  Naik versi nanti: `git fetch --tags` lalu `git checkout v1.20.0`, cek web-nya, commit.
-- **npm dari GitHub**: `npm i github:FUSIONIFY-ID/Fusionify_UI#v1.20.0`. Kalau repo dijadikan privat, mesin build perlu akses ke repo (token GitHub).
-- **Zip**: unduh `Fusionify_UI-v1.20.0.zip` dari halaman Releases.
+  Naik versi nanti: `git fetch --tags` lalu `git checkout v1.21.0`, cek web-nya, commit.
+- **npm dari GitHub**: `npm i github:FUSIONIFY-ID/Fusionify_UI#v1.21.0`. Kalau repo dijadikan privat, mesin build perlu akses ke repo (token GitHub).
+- **Zip**: unduh `Fusionify_UI-v1.21.0.zip` dari halaman Releases.
 
 Aturan nomor: angka terakhir (1.5.**1**) untuk perbaikan kecil yang aman, angka tengah (1.**6**.0) untuk komponen baru yang tidak merusak, angka depan (**2**.0.0) kalau ada kelas atau markup yang berubah dan web produk perlu disesuaikan. Semua perubahan dicatat di `CHANGELOG.md`.
 
@@ -153,7 +153,7 @@ Menjalankan sebagian: `npm test -- kursor` (nama file mengandung kata itu). Peme
 | `templates/` | Halaman siap pakai: `landing-produk.html`, `halaman-perusahaan.html`, `halaman-karya.html`, `404.html`, `500.html`, `offline.html`, `maintenance.html`, `auth/` (masuk, daftar, lupa password, atur ulang, verifikasi OTP), `dashboard.html`, `admin.html`, `app-mobile.html`, `chat.html`, `acara.html`, `komponen.html` (katalog kontrol), `bayar-qris.html`, `status.html`, `dokumentasi.html`, `legal/` (privasi, syarat), `ikon.html` (katalog ikon) |
 | `dokumen/` | Template dokumen resmi: surat, invoice, penawaran, kuitansi, perjanjian, proposal, slide, sertifikat, e-tiket, kartu nama (HTML → PDF di `cetak/`), Word, PowerPoint, Excel (`office/`), pratinjau PDF (`contoh/`). Panduan: `dokumen/README.md` |
 | `email/` | Template email transaksional (HTML aman Gmail/Outlook + teks polos), tanda tangan email, PNG maskot, pratinjau. Panduan: `email/README.md` |
-| `ikon/` | Ikon FUSIONIFY (235 ikon garis dengan titik i biru muda) dan logo sosmed: SVG, sprite, PNG email, React, Android. Katalog `templates/ikon.html`, panduan `ikon/README.md` |
+| `ikon/` | Ikon FUSIONIFY (324 ikon garis dengan titik i biru muda) dan logo sosmed: SVG, sprite, PNG email, React, Android. Katalog `templates/ikon.html`, panduan `ikon/README.md` |
 | `grafis/` | Template grafis media sosial (post, potret, story/sampul Reels-TikTok, banner) dan OG image, dirender jadi PNG dengan `npm run build:grafis`. Panduan: `grafis/README.md` |
 | `react/` | Komponen React (TSX) dan preset Tailwind v3/v4 dari token. Panduan: `react/README.md` |
 | `skills/` | Skill AI agent `fusionify-brand-style` (bisa dipasang dengan `npx skills add`) |

@@ -1,5 +1,5 @@
 {
-  "versi": "1.20.0",
+  "versi": "1.21.0",
   "ikon": [
     {
       "nama": "acak",
@@ -12,6 +12,18 @@
       "kategori": "dasbor",
       "kata": "pulse detak monitor",
       "titik": false
+    },
+    {
+      "nama": "alarm",
+      "kategori": "status",
+      "kata": "weker pengingat bangun reminder",
+      "titik": true
+    },
+    {
+      "nama": "angin",
+      "kategori": "alam",
+      "kata": "wind cuaca udara",
+      "titik": true
     },
     {
       "nama": "api",
@@ -38,15 +50,45 @@
       "titik": false
     },
     {
+      "nama": "awan-putus",
+      "kategori": "data",
+      "kata": "cloud off offline tidak sinkron",
+      "titik": true
+    },
+    {
+      "nama": "awan-unduh",
+      "kategori": "data",
+      "kata": "cloud download",
+      "titik": true
+    },
+    {
+      "nama": "awan-unggah",
+      "kategori": "data",
+      "kata": "cloud upload cadangan backup",
+      "titik": true
+    },
+    {
       "nama": "awas",
       "kategori": "status",
       "kata": "alert error tanda seru perhatian",
       "titik": true
     },
     {
+      "nama": "badai",
+      "kategori": "alam",
+      "kata": "storm petir hujan cuaca",
+      "titik": true
+    },
+    {
       "nama": "bagikan",
       "kategori": "aksi",
       "kata": "share sebar",
+      "titik": true
+    },
+    {
+      "nama": "bahasa",
+      "kategori": "aksi",
+      "kata": "language translate terjemahan",
       "titik": true
     },
     {
@@ -86,6 +128,18 @@
       "titik": true
     },
     {
+      "nama": "belok-kanan",
+      "kategori": "navigasi",
+      "kata": "turn right arah rute",
+      "titik": true
+    },
+    {
+      "nama": "belok-kiri",
+      "kategori": "navigasi",
+      "kata": "turn left arah rute",
+      "titik": true
+    },
+    {
       "nama": "bendera",
       "kategori": "status",
       "kata": "flag laporkan report tandai",
@@ -95,6 +149,12 @@
       "nama": "beranda",
       "kategori": "navigasi",
       "kata": "home rumah awal",
+      "titik": true
+    },
+    {
+      "nama": "berawan",
+      "kategori": "alam",
+      "kata": "cloudy cerah mendung cuaca",
       "titik": true
     },
     {
@@ -122,9 +182,21 @@
       "titik": false
     },
     {
+      "nama": "bola",
+      "kategori": "sehat",
+      "kata": "football soccer sepak bola",
+      "titik": true
+    },
+    {
       "nama": "bot",
       "kategori": "data",
       "kata": "robot otomatis telegram ai",
+      "titik": true
+    },
+    {
+      "nama": "brankas",
+      "kategori": "toko",
+      "kata": "safe vault simpanan aman",
       "titik": true
     },
     {
@@ -150,6 +222,12 @@
       "kategori": "status",
       "kata": "circle radio titik pilihan",
       "titik": false
+    },
+    {
+      "nama": "bus",
+      "kategori": "tempat",
+      "kata": "transportasi umum angkutan",
+      "titik": true
     },
     {
       "nama": "cabang",
@@ -218,10 +296,22 @@
       "titik": false
     },
     {
+      "nama": "cookie",
+      "kategori": "data",
+      "kata": "kuki privasi persetujuan",
+      "titik": true
+    },
+    {
       "nama": "coret",
       "kategori": "aksi",
       "kata": "strikethrough coret editor",
       "titik": false
+    },
+    {
+      "nama": "dadu",
+      "kategori": "tema",
+      "kata": "dice acak permainan undian",
+      "titik": true
     },
     {
       "nama": "daftar",
@@ -248,6 +338,24 @@
       "titik": true
     },
     {
+      "nama": "datar",
+      "kategori": "komunikasi",
+      "kata": "neutral emoji biasa saja",
+      "titik": true
+    },
+    {
+      "nama": "daun",
+      "kategori": "alam",
+      "kata": "leaf alam ramah lingkungan eco",
+      "titik": true
+    },
+    {
+      "nama": "detak",
+      "kategori": "sehat",
+      "kata": "health jantung kesehatan heart rate",
+      "titik": true
+    },
+    {
       "nama": "dibaca",
       "kategori": "status",
       "kata": "read terbaca centang dua",
@@ -263,6 +371,18 @@
       "nama": "dokumen",
       "kategori": "data",
       "kata": "file berkas halaman",
+      "titik": true
+    },
+    {
+      "nama": "dokumen-cari",
+      "kategori": "data",
+      "kata": "file search tinjau audit",
+      "titik": true
+    },
+    {
+      "nama": "dokumen-cek",
+      "kategori": "data",
+      "kata": "file disetujui verified berkas",
       "titik": true
     },
     {
@@ -296,6 +416,12 @@
       "titik": true
     },
     {
+      "nama": "film",
+      "kategori": "tema",
+      "kata": "movie bioskop video",
+      "titik": true
+    },
+    {
       "nama": "filter",
       "kategori": "aksi",
       "kata": "saring corong",
@@ -306,6 +432,12 @@
       "kategori": "data",
       "kata": "map direktori",
       "titik": false
+    },
+    {
+      "nama": "folder-buka",
+      "kategori": "data",
+      "kata": "open folder direktori",
+      "titik": true
     },
     {
       "nama": "folder-tambah",
@@ -344,15 +476,33 @@
       "titik": true
     },
     {
+      "nama": "gambar-dalam-gambar",
+      "kategori": "tema",
+      "kata": "picture in picture pip melayang",
+      "titik": true
+    },
+    {
       "nama": "garis-bawah",
       "kategori": "aksi",
       "kata": "underline editor",
       "titik": true
     },
     {
+      "nama": "gedung",
+      "kategori": "tempat",
+      "kata": "building kantor perusahaan office",
+      "titik": true
+    },
+    {
       "nama": "gelap",
       "kategori": "tema",
       "kata": "bulan dark malam",
+      "titik": true
+    },
+    {
+      "nama": "gelas",
+      "kategori": "sehat",
+      "kata": "drink minum jus es",
       "titik": true
     },
     {
@@ -404,6 +554,18 @@
       "titik": false
     },
     {
+      "nama": "hujan",
+      "kategori": "alam",
+      "kata": "rain cuaca basah",
+      "titik": true
+    },
+    {
+      "nama": "huruf",
+      "kategori": "aksi",
+      "kata": "font tipografi typeface teks",
+      "titik": true
+    },
+    {
       "nama": "ide",
       "kategori": "data",
       "kata": "lampu bohlam inspirasi",
@@ -428,9 +590,21 @@
       "titik": true
     },
     {
+      "nama": "jam-pasir",
+      "kategori": "status",
+      "kata": "hourglass menunggu tunggu",
+      "titik": true
+    },
+    {
       "nama": "jam-tangan",
       "kategori": "perangkat",
       "kata": "smartwatch watch",
+      "titik": true
+    },
+    {
+      "nama": "jaringan",
+      "kategori": "data",
+      "kata": "network topologi hierarki struktur",
       "titik": true
     },
     {
@@ -482,9 +656,21 @@
       "titik": true
     },
     {
+      "nama": "json",
+      "kategori": "data",
+      "kata": "braces kurung kurawal objek kode",
+      "titik": true
+    },
+    {
       "nama": "judul",
       "kategori": "aksi",
       "kata": "heading huruf besar editor",
+      "titik": true
+    },
+    {
+      "nama": "kaget",
+      "kategori": "komunikasi",
+      "kata": "surprised emoji wow",
       "titik": true
     },
     {
@@ -506,6 +692,12 @@
       "titik": true
     },
     {
+      "nama": "kalkulator",
+      "kategori": "toko",
+      "kata": "calculator hitung",
+      "titik": true
+    },
+    {
       "nama": "kamera",
       "kategori": "tema",
       "kata": "foto camera",
@@ -515,6 +707,24 @@
       "nama": "kartu",
       "kategori": "dasbor",
       "kata": "card pembayaran debit kredit",
+      "titik": true
+    },
+    {
+      "nama": "kartu-identitas",
+      "kategori": "komunikasi",
+      "kata": "id card ktp ktm kyc",
+      "titik": true
+    },
+    {
+      "nama": "kasur",
+      "kategori": "tempat",
+      "kata": "bed hotel kos tidur penginapan",
+      "titik": true
+    },
+    {
+      "nama": "kata-sandi",
+      "kategori": "data",
+      "kata": "password pin kode otp",
       "titik": true
     },
     {
@@ -542,6 +752,12 @@
       "titik": true
     },
     {
+      "nama": "kereta",
+      "kategori": "tempat",
+      "kata": "train krl commuter mrt",
+      "titik": true
+    },
+    {
       "nama": "kerja",
       "kategori": "dasbor",
       "kata": "briefcase bisnis tas kantor",
@@ -560,6 +776,18 @@
       "titik": false
     },
     {
+      "nama": "kisi",
+      "kategori": "aksi",
+      "kata": "grid tampilan kotak",
+      "titik": true
+    },
+    {
+      "nama": "klik",
+      "kategori": "aksi",
+      "kata": "cursor pointer tekan kursor",
+      "titik": true
+    },
+    {
       "nama": "kode",
       "kategori": "data",
       "kata": "code developer api",
@@ -572,9 +800,39 @@
       "titik": true
     },
     {
+      "nama": "kolom",
+      "kategori": "aksi",
+      "kata": "columns kanban tata letak",
+      "titik": true
+    },
+    {
+      "nama": "komit",
+      "kategori": "data",
+      "kata": "git commit riwayat versi",
+      "titik": true
+    },
+    {
+      "nama": "kontak",
+      "kategori": "komunikasi",
+      "kata": "contacts buku alamat",
+      "titik": false
+    },
+    {
       "nama": "kopi",
       "kategori": "acara",
       "kata": "coffee nongkrong kafe istirahat",
+      "titik": true
+    },
+    {
+      "nama": "koran",
+      "kategori": "komunikasi",
+      "kata": "news berita kabar artikel",
+      "titik": true
+    },
+    {
+      "nama": "kotak-cek",
+      "kategori": "status",
+      "kata": "checkbox pilih selesai",
       "titik": true
     },
     {
@@ -587,6 +845,12 @@
       "nama": "kuas",
       "kategori": "tema",
       "kata": "brush lukis desain",
+      "titik": true
+    },
+    {
+      "nama": "kue",
+      "kategori": "sehat",
+      "kata": "cake ulang tahun birthday",
       "titik": true
     },
     {
@@ -746,6 +1010,24 @@
       "titik": true
     },
     {
+      "nama": "makan",
+      "kategori": "sehat",
+      "kata": "restaurant restoran sendok garpu food",
+      "titik": true
+    },
+    {
+      "nama": "marah",
+      "kategori": "komunikasi",
+      "kata": "angry emoji kesal",
+      "titik": false
+    },
+    {
+      "nama": "masjid",
+      "kategori": "tempat",
+      "kata": "mosque ibadah salat musala",
+      "titik": true
+    },
+    {
       "nama": "maskot",
       "kategori": "khas",
       "kata": "kepala karakter fusionify",
@@ -800,6 +1082,12 @@
       "titik": false
     },
     {
+      "nama": "mobil",
+      "kategori": "tempat",
+      "kata": "car kendaraan antar",
+      "titik": true
+    },
+    {
       "nama": "musik",
       "kategori": "tema",
       "kata": "music lagu audio nada",
@@ -809,6 +1097,36 @@
       "nama": "naik",
       "kategori": "navigasi",
       "kata": "up panah atas",
+      "titik": true
+    },
+    {
+      "nama": "naik-kanan",
+      "kategori": "navigasi",
+      "kata": "arrow up right diagonal",
+      "titik": true
+    },
+    {
+      "nama": "naik-kiri",
+      "kategori": "navigasi",
+      "kata": "arrow up left diagonal",
+      "titik": true
+    },
+    {
+      "nama": "obat",
+      "kategori": "sehat",
+      "kata": "pill medicine kapsul farmasi",
+      "titik": true
+    },
+    {
+      "nama": "olahraga",
+      "kategori": "sehat",
+      "kata": "gym dumbbell fitness barbel",
+      "titik": false
+    },
+    {
+      "nama": "otomatis",
+      "kategori": "data",
+      "kata": "workflow automation alur kerja",
       "titik": true
     },
     {
@@ -836,9 +1154,21 @@
       "titik": true
     },
     {
+      "nama": "parkir",
+      "kategori": "tempat",
+      "kata": "parking tempat parkir",
+      "titik": true
+    },
+    {
       "nama": "pasang",
       "kategori": "perangkat",
       "kata": "install aplikasi apk pwa",
+      "titik": true
+    },
+    {
+      "nama": "payung",
+      "kategori": "alam",
+      "kata": "umbrella hujan lindung asuransi",
       "titik": true
     },
     {
@@ -860,6 +1190,12 @@
       "titik": true
     },
     {
+      "nama": "penggaris",
+      "kategori": "aksi",
+      "kata": "ruler ukur ukuran",
+      "titik": true
+    },
+    {
       "nama": "pengguna",
       "kategori": "dasbor",
       "kata": "user akun profil orang",
@@ -872,9 +1208,33 @@
       "titik": false
     },
     {
+      "nama": "pengguna-hapus",
+      "kategori": "komunikasi",
+      "kata": "remove user keluarkan anggota",
+      "titik": true
+    },
+    {
+      "nama": "penghapus",
+      "kategori": "aksi",
+      "kata": "eraser hapus desain",
+      "titik": true
+    },
+    {
+      "nama": "penghitung-waktu",
+      "kategori": "status",
+      "kata": "stopwatch timer durasi",
+      "titik": true
+    },
+    {
       "nama": "pengumuman",
       "kategori": "komunikasi",
       "kata": "megaphone broadcast siaran promosi",
+      "titik": true
+    },
+    {
+      "nama": "penyamaran",
+      "kategori": "komunikasi",
+      "kata": "incognito anonim rahasia privat",
       "titik": true
     },
     {
@@ -914,6 +1274,12 @@
       "titik": true
     },
     {
+      "nama": "permainan",
+      "kategori": "tema",
+      "kata": "game gamepad joystick main",
+      "titik": true
+    },
+    {
       "nama": "persen",
       "kategori": "dasbor",
       "kata": "percent potongan biaya diskon",
@@ -923,6 +1289,12 @@
       "nama": "pesan",
       "kategori": "komunikasi",
       "kata": "chat obrolan balon",
+      "titik": true
+    },
+    {
+      "nama": "pesawat",
+      "kategori": "tempat",
+      "kata": "plane flight terbang travel",
       "titik": true
     },
     {
@@ -944,9 +1316,39 @@
       "titik": true
     },
     {
+      "nama": "pindah",
+      "kategori": "navigasi",
+      "kata": "move geser segala arah",
+      "titik": true
+    },
+    {
       "nama": "pindai",
       "kategori": "toko",
       "kata": "scan kamera bidik",
+      "titik": true
+    },
+    {
+      "nama": "pintu",
+      "kategori": "tempat",
+      "kata": "door masuk ruangan",
+      "titik": true
+    },
+    {
+      "nama": "pipet",
+      "kategori": "aksi",
+      "kata": "eyedropper color picker ambil warna",
+      "titik": true
+    },
+    {
+      "nama": "plugin",
+      "kategori": "data",
+      "kata": "puzzle ekstensi addon integrasi",
+      "titik": true
+    },
+    {
+      "nama": "podium",
+      "kategori": "acara",
+      "kata": "peringkat leaderboard ranking juara",
       "titik": true
     },
     {
@@ -1010,6 +1412,12 @@
       "titik": true
     },
     {
+      "nama": "rekam",
+      "kategori": "tema",
+      "kata": "record rekaman",
+      "titik": true
+    },
+    {
       "nama": "roket",
       "kategori": "acara",
       "kata": "rocket luncur launch mulai",
@@ -1020,6 +1428,18 @@
       "kategori": "aksi",
       "kata": "rotate putar gambar foto",
       "titik": true
+    },
+    {
+      "nama": "rss",
+      "kategori": "data",
+      "kata": "feed langganan kabar blog",
+      "titik": true
+    },
+    {
+      "nama": "rupiah",
+      "kategori": "toko",
+      "kata": "idr rp mata uang harga",
+      "titik": false
     },
     {
       "nama": "rute",
@@ -1040,9 +1460,21 @@
       "titik": true
     },
     {
+      "nama": "salju",
+      "kategori": "alam",
+      "kata": "snow dingin beku es",
+      "titik": true
+    },
+    {
       "nama": "sebut",
       "kategori": "komunikasi",
       "kata": "mention at tag orang",
+      "titik": true
+    },
+    {
+      "nama": "sedih",
+      "kategori": "komunikasi",
+      "kata": "sad emoji kecewa",
       "titik": true
     },
     {
@@ -1055,6 +1487,12 @@
       "nama": "segel",
       "kategori": "khas",
       "kata": "fusionify logo lencana badge",
+      "titik": true
+    },
+    {
+      "nama": "sekolah",
+      "kategori": "tempat",
+      "kata": "school kampus universitas",
       "titik": true
     },
     {
@@ -1082,6 +1520,12 @@
       "titik": true
     },
     {
+      "nama": "sepeda",
+      "kategori": "tempat",
+      "kata": "bike bicycle gowes",
+      "titik": true
+    },
+    {
       "nama": "server",
       "kategori": "data",
       "kata": "hosting vps mesin",
@@ -1097,6 +1541,18 @@
       "nama": "setelan",
       "kategori": "aksi",
       "kata": "settings pengaturan gear",
+      "titik": true
+    },
+    {
+      "nama": "setor",
+      "kategori": "toko",
+      "kata": "deposit isi saldo top up",
+      "titik": true
+    },
+    {
+      "nama": "siaran",
+      "kategori": "tema",
+      "kata": "live broadcast streaming langsung podcast",
       "titik": true
     },
     {
@@ -1148,10 +1604,22 @@
       "titik": false
     },
     {
+      "nama": "suhu",
+      "kategori": "alam",
+      "kata": "temperature termometer panas",
+      "titik": true
+    },
+    {
       "nama": "suka",
       "kategori": "status",
       "kata": "hati like love",
       "titik": false
+    },
+    {
+      "nama": "surat-terbuka",
+      "kategori": "komunikasi",
+      "kata": "email dibuka newsletter",
+      "titik": true
     },
     {
       "nama": "tabel",
@@ -1178,6 +1646,12 @@
       "titik": true
     },
     {
+      "nama": "takarir",
+      "kategori": "tema",
+      "kata": "subtitle caption teks",
+      "titik": true
+    },
+    {
       "nama": "tambah",
       "kategori": "aksi",
       "kata": "plus baru add",
@@ -1196,9 +1670,21 @@
       "titik": true
     },
     {
+      "nama": "tangan",
+      "kategori": "komunikasi",
+      "kata": "hand angkat tangan stop izin",
+      "titik": true
+    },
+    {
       "nama": "target",
       "kategori": "dasbor",
       "kata": "sasaran tujuan goal",
+      "titik": true
+    },
+    {
+      "nama": "tarik-dana",
+      "kategori": "toko",
+      "kata": "withdraw pencairan cairkan saldo",
       "titik": true
     },
     {
@@ -1250,9 +1736,21 @@
       "titik": true
     },
     {
+      "nama": "tertawa",
+      "kategori": "komunikasi",
+      "kata": "laugh emoji lucu ngakak",
+      "titik": true
+    },
+    {
       "nama": "teruskan",
       "kategori": "komunikasi",
       "kata": "forward kirim ulang",
+      "titik": true
+    },
+    {
+      "nama": "tetes",
+      "kategori": "alam",
+      "kata": "drop air cair",
       "titik": true
     },
     {
@@ -1274,6 +1772,12 @@
       "titik": false
     },
     {
+      "nama": "timbangan",
+      "kategori": "toko",
+      "kata": "legal hukum adil syarat banding",
+      "titik": true
+    },
+    {
       "nama": "titik-i",
       "kategori": "khas",
       "kata": "fusionify i huruf",
@@ -1284,6 +1788,12 @@
       "kategori": "dasbor",
       "kata": "store merchant warung",
       "titik": false
+    },
+    {
+      "nama": "tongkat-sihir",
+      "kategori": "aksi",
+      "kata": "magic wand otomatis ai rapikan",
+      "titik": true
     },
     {
       "nama": "truk",
@@ -1307,6 +1817,18 @@
       "nama": "turun",
       "kategori": "navigasi",
       "kata": "down panah bawah",
+      "titik": true
+    },
+    {
+      "nama": "turun-kanan",
+      "kategori": "navigasi",
+      "kata": "arrow down right diagonal",
+      "titik": true
+    },
+    {
+      "nama": "turun-kiri",
+      "kategori": "navigasi",
+      "kata": "arrow down left diagonal",
       "titik": true
     },
     {
@@ -1388,6 +1910,12 @@
       "titik": true
     },
     {
+      "nama": "wadah",
+      "kategori": "data",
+      "kata": "container docker kontainer",
+      "titik": true
+    },
+    {
       "nama": "wajah",
       "kategori": "data",
       "kata": "face id biometrik verifikasi muka",
@@ -1409,6 +1937,12 @@
       "nama": "wisuda",
       "kategori": "acara",
       "kata": "graduation kampus mahasiswa toga kuliah",
+      "titik": true
+    },
+    {
+      "nama": "zip",
+      "kategori": "data",
+      "kata": "archive kompres rar berkas",
       "titik": true
     }
   ],

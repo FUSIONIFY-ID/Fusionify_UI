@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.21.0 · 2 Januari 2027
+
+- **89 ikon baru**, total 324. Digambar sendiri dan lolos `npm run cek:ikon` (kemiripan tertinggi tetap 84%).
+  - Kategori baru: **tempat dan perjalanan** (mobil, bus, kereta, pesawat, sepeda, gedung, sekolah, masjid, kasur, dan lainnya), **makanan dan kesehatan**, **cuaca dan alam**.
+  - Ekspresi berbentuk segel (`sedih`, `datar`, `kaget`, `marah`, `tertawa`, melengkapi `senyum`), panah miring dan belok, berkas, waktu, alat desain, developer, dan media.
+  - Keuangan: `rupiah`, `setor`, `tarik-dana`, `kalkulator`, `timbangan`, `brankas`.
+- **`react/lucide.tsx`**: 82 nama lagi dipetakan, dan enam nama lama menunjuk gambar yang lebih tepat: `Building2`, `FolderOpen`, `Frown`, `Languages`, `Radio`, dan `Wand2`.
+
 ## 1.20.0 · 1 Januari 2027
 
 - **84 ikon baru**, total 235. Semuanya digambar sendiri dengan ciri titik i, dan lolos `npm run cek:ikon` (tidak ada path identik dengan 7.036 ikon Lucide, Tabler, Heroicons, dan Feather; kemiripan tertinggi 84%).
