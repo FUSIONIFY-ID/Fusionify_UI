@@ -33,7 +33,7 @@ if (gelapTombol && gelapSistem) {
 }
 
 // 2 dan 3
-const fileCss = ["css/base.css", "css/components.css", "css/product.css", "css/controls.css", "css/app.css", "css/gaya.css"];
+const fileCss = ["css/base.css", "css/components.css", "css/product.css", "css/controls.css", "css/app.css", "css/hidup.css", "css/gaya.css"];
 const semua = fileCss.map((f) => [f, tanpaKomentar(baca(f))]);
 const didefinisikan = new Set([...tokens.matchAll(/--([\w-]+)\s*:/g)].map((m) => m[1]));
 for (const [, s] of semua) for (const m of s.matchAll(/--([\w-]+)\s*:/g)) didefinisikan.add(m[1]);

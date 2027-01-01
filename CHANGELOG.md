@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.19.0 · 1 Januari 2027
+
+**Stiker Hidup**: bahasa gerak FUSIONIFY sendiri, tahap web. Keadaan dibaca dari cara stikernya menempel, bukan dari warna saja. Semua sifat untuk komponen lama bersifat pilihan: tanpa `data-hidup` di `<html>`, halaman yang sudah memakai kit tampil sama dengan 1.18.1 (31 ribuan elemen di 22 halaman dibandingkan di 4 lebar layar).
+
+- **`<html data-hidup>`**: tab, segmen, menu samping, bar bawah, dan rail memakai satu stiker yang berpindah dan meninggalkan bekas garis putus-putus. Sakelar jadi dua lubang dengan satu stiker. Centang kosong berupa lubang, lalu stikernya ditempel.
+- **Titik** (`[data-titik]`): titik biru di akhir judul pergi ke kolom yang sedang diisi, merah di kolom yang salah, lalu pulang. Satu titik per layar.
+- **Segel penghitung** (`.segel-hitung` + `data-segel`, `data-dari`): dua belas kelopak untuk langkah, kuota, dan sisa waktu. Kelopak ke-12 hanya terisi kalau benar-benar selesai. React: `<SegelHitung>`.
+- **Tombol bekerja** (`kerjakan(btn, tugas)`): tombol menempel rata, segel menghitung, titik mengantar hasilnya. Klik ganda ditahan. Kalau gagal, titik merah tinggal di tombol dan error tetap diteruskan.
+- **Lepas dan tempel lagi** (`[data-lepas]`): geser baris ke kanan atau tekan tombolnya, lalu ada 12 detik untuk menempelkannya lagi. Hitungan berhenti saat disorot, difokus, atau tab tidak terlihat. Event `fy:lepas`, `fy:tempel`, `fy:hapus`.
+- Menyala di template dashboard, admin, aplikasi HP, katalog komponen, dan halaman masuk. Contoh hidup: `templates/komponen.html#hidup`.
+- File baru `css/hidup.css` (ikut di `fusionify.css`), `js/hidup.js` (dipanggil otomatis `initControls()`), `js/hidup.d.ts`. Uji `tests/interaksi-hidup.mjs` jalan di Chrome, Firefox, dan Safari.
+
 ## 1.18.1 · 30 Desember 2026
 
 Persiapan memindahkan FTVPay ke kit. Aman dinaikkan dari 1.18.0, tidak ada yang berubah tampilannya.

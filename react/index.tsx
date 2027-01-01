@@ -9,6 +9,7 @@
 import { createContext, useContext } from "react";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, HTMLAttributes, ImgHTMLAttributes, ReactNode, Ref, SelectHTMLAttributes, SVGProps } from "react";
 import { SEAL_PATH } from "../js/seal.js";
+import { kelopak, segelSvg } from "../js/hidup.js";
 import { IKON_DATA, SOSMED_DATA } from "./ikon-data";
 import type { NamaIkon, NamaSosmed } from "./ikon-data";
 export type { NamaIkon, NamaSosmed } from "./ikon-data";
@@ -314,6 +315,13 @@ export function HitungMundur({ tenggat, label = "Sisa waktu" }: { tenggat: strin
  *  karena controls.js memindahkan <select> ke dalam .combo. Nilai dibaca lewat onChange <select> seperti biasa. */
 export function PilihCari({ children, className, bungkus, ...p }: SelectHTMLAttributes<HTMLSelectElement> & { bungkus?: Ref<HTMLDivElement> }) {
   return <div ref={bungkus}><select data-cari="" className={cx("select", className)} {...p}>{children}</select></div>;
+}
+
+/** Segel dua belas kelopak sebagai penghitung. <SegelHitung nilai={7} /> atau <SegelHitung nilai={87} dari={200} label="Kuota terpakai" />.
+ *  Dengan `label` dibaca pembaca layar sebagai progres; tanpa `label` dianggap hiasan, jadi tulis angkanya di sampingnya. */
+export function SegelHitung({ nilai, dari = 12, label, className, ...p }: Omit<HTMLAttributes<HTMLSpanElement>, "children"> & { nilai: number; dari?: number; label?: string }) {
+  const aria = label ? { role: "progressbar", "aria-label": label, "aria-valuemin": 0, "aria-valuemax": dari, "aria-valuenow": Math.max(0, Math.min(dari, nilai)) } : { "aria-hidden": true };
+  return <span className={cx("segel-hitung", className)} {...aria} {...p} dangerouslySetInnerHTML={{ __html: segelSvg(kelopak(nilai, dari)) }} />;
 }
 
 /** Tombol keyboard, mis. <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd> */

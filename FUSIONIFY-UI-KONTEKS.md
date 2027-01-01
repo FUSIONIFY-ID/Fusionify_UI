@@ -27,11 +27,13 @@ Baca **`DESIGN.md`** sebelum mengubah tampilan apa pun. Library Figma resminya: 
 | `css/product.css` | Komponen web produk: form (`.field`, `.input`, `.select`, `.textarea`, `.check`, `.form-grid`), kartu layanan `.svc`, daftar fitur `.ticks`, langkah `.steps`, harga `.plans`/`.plan` (`.featured`, `.ribbon`), testimoni `.quote`, ajakan `.cta-band`, catatan `.note` (`ok`, `warn`, `danger`), tabel `.table-wrap`/`.table`, tag `.tags`/`.tag`, keadaan kosong/404 `.empty`, `.prod-head`, tab segmen `.segment`, halaman acara (`.event`, `.event-cover` + `.poster`, `.fact`, `.reg`, `.agenda`, `.hosts`, `.event-bar`), label `.sample-note`, halaman bayar `.pay` (`data-pay-state`, `.qr`, `.pay-timer`, `.pay-result`), status layanan (`.status-banner`, `.uptime`, `.uptime-bars`, `.incidents`), dokumentasi (`.docs`, `.docs-nav`, `.code-block`, `.endpoint`, `.method`, `.docs-pager`), daftar isi `.toc`, halaman legal (`.legal`, `.legal-switch`), katalog ikon (`.ikon-grid`, `.ikon-kartu`), linimasa `.timeline` (`.done`, `.now`, `.fail`), tombol keyboard `.kbd`, harga `.harga` (+ `<s>` harga coret), kartu produk `.product-grid` + `.product-card` (`.pc-media`, `.pc-diskon`, `.pc-body`, `.pc-title`, `.pc-actions`, `.habis`), hitung mundur `.countdown` |
 | `css/app.css` | Komponen aplikasi (muat **tambahan** di halaman aplikasi saja): kerangka `.app` + `.side` + `.topbar`, `.page-head`, `.panel`, `.dash-grid` (`.span-4/5/6/7/8/12`), `.kpis`/`.kpi`, grafik `.bars`/`.linechart`/`.donut` + `.legend`, `.feed`, `.toolbar`, `.pager`, `.row-actions`, `.avatar`, `.user-chip`, `.switch`, `.settings-row`, halaman masuk `.auth`/`.auth-art`/`.auth-card`, `.pw-field`, `.pw-meter`, `.divider`, `.btn.block`, `.btn.social`, chat (`.chat`, `.chat-list`, `.convo`, `.thread`, `.msgs`, `.msg.me/.them`, `.typing`, `.composer`), `.ev-date` |
 | `css/controls.css` | Komponen kontrol untuk web, aplikasi, dan **aplikasi HP**: dropdown/`.menu`, `.modal` (`.full` di HP), `.btn.danger`, `.tabs`, `.progress` (garis; `.go`, `.warn`, `.indeterminate`), `.badge`, `.btn-group`, `.split-btn`, `.fab` + `.fab-dock` + `.fab-menu`, `.appbar`, `.navbar` (navigasi bawah HP) + `.with-navbar`, `.rail` (tablet) + `.with-rail`, `.m-app` (bar bawah otomatis jadi rail mulai 600px, kelas sedang), `.sheet` (bottom sheet) dan `.side-sheet`, `.carousel`, `.slider` dan `.range2`, `.tip-wrap` (tooltip), `.list`/`.li`, `.chip-btn` (filter/aksi) dan `.chip-input`, `.spinner` (segel), `.ring` (progres lingkaran; tidak berlaku untuk `.cursor .ring` dan `.ph .ring`), `.skel` (skeleton), `.snackbar`, `.search-bar` + `.suggest`, `.picker` (date/time picker; rentang `data-range` + `data-preset` + `data-dua-bulan`), `.combo` (dari `select[data-cari]`), `.palet` + `.palet-btn` (palet perintah), `.float-bar` (floating toolbar), `.otp` (kode OTP) + `.resend`, `.upload` + `.drop` + `.upload-list` (upload file), `.stepper` + `.wizard-step` (form bertahap), `.sort-btn` (tabel bisa diurutkan), `.notif` + `.notif-panel` (pusat notifikasi), `.state` (keadaan kosong/error/offline), `.offline-bar`, `.avatar-crop` + `.crop-modal` (foto profil dengan pemotong bulat), `.breadcrumb`, `.pagination`, `.accordion`, `.input-group` + `.addon` (awalan/akhiran input), `.qty` (jumlah), `.rating` dan `.rating-input`, `.gallery` + `.lightbox`, `.announce` (pengumuman), `.consent` (persetujuan cookie) |
+| `css/hidup.css` | **Stiker Hidup** (ikut di `fusionify.css`): `.segel-hitung` (`.sm`, `.lg`, `.xl`), `[data-titik]` + `.titik-jalan`, `[data-lepas]` + `.sudut` + `.bekas`, `.btn.tempel`; dan gaya tab, segmen, menu, sakelar, centang yang hanya aktif di `<html data-hidup>` |
 | `css/gaya.css` | **Gaya per kategori** lewat `data-gaya` di `<html>` (atau satu bagian halaman): `toko`, `tenang`, `jasa`, `teknis`; tanpa atribut = `stiker` (bawaan). Hanya mengubah token (`--edge-width`, `--edge`, `--angkat`, `--shadow-*`, `--r-*`, `--h-hero`, `--h-sec`, `--sec-y`), tanpa hex |
-| `css/fusionify.css` | Satu file yang mengimpor tokens, base, components, product, controls, gaya (tanpa app.css) |
+| `css/fusionify.css` | Satu file yang mengimpor tokens, base, components, product, controls, hidup, gaya (tanpa app.css) |
 | `js/motion.js` | `initFusionify()` (di domain tak terdaftar mengembalikan objek berbentuk sama berisi fungsi kosong): smooth scroll, nav, menu HP, kursor, reveal, angka, magnet, salin + toast (`data-copy`; kosong di dalam `.code-block` = salin isi kodenya), transisi halaman, suara, jeda di luar layar |
 | `js/app.js` | `initApp()` untuk halaman aplikasi: tema, sidebar HP, dropdown, modal, tab, tampil/sembunyi password, meter kekuatan password, validasi form (`data-validate`, pesan sama dengan stepper: required, email, minlength, pattern, min/max, `data-match`), pilih semua baris, toast, tombol salin `data-copy`, jeda animasi tanpa henti di luar layar (`.idle`). Tanpa GSAP |
 | `js/controls.js` | `initControls()` dan `snackbar()`: interaksi semua komponen di `controls.css` (sheet bisa ditarik, picker dengan keyboard, carousel, slider, tooltip, saran pencarian). Dipanggil otomatis oleh `initFusionify()` dan `initApp()`. OTP (`[data-otp]`, `otpError()`), hitung mundur kirim ulang (`[data-countdown]`), upload (`[data-upload]`), chat (`[data-chat]`), tambah ke kalender (`[data-ics]`, unduh .ics), bagikan (`[data-share]`). Stepper (`form[data-wizard]`), tabel urut (`table[data-sort]` + `th[data-sort-key]`), notifikasi (`[data-notif]`), bilah offline (`[data-offline-bar]`), pemotong foto profil (`[data-avatar-crop]`), daftar isi yang mengikuti bacaan (`[data-toc]`), jumlah (`[data-qty]`), galeri + lightbox (`[data-gallery]`), pengumuman (`[data-announce]`), persetujuan cookie (`[data-consent]`, `pilihanCookie()`), hitung mundur ke tanggal (`[data-tenggat]`), pilihan dengan kolom cari (`select[data-cari]`), palet perintah (`dialog[data-palet]`, Ctrl/⌘ + K, `[data-open-palet]`). Event: `fy:change`, `fy:remove`, `fy:select`, `fy:palet`, `fy:complete`, `fy:files`, `fy:send`, `fy:thread`, `fy:resend`, `fy:step`, `fy:sort`, `fy:read`, `fy:crop`, `fy:close`, `fy:ics`, `fy:snackbar-action`, dan `fy:online`/`fy:offline`/`fy:consent` di window (`fy:theme` di `<html>` dikirim `theme.js`). Teks antarmuka buatan JS (snackbar, lightbox, bagikan, hitung mundur, picker) mengikuti `<html lang>` id/en dan bisa ditimpa lewat `data-label-*` |
+| `js/hidup.js`, `js/hidup.d.ts` | `initHidup()` (dipanggil otomatis `initControls()`), `kerjakan(btn, tugas)`, `titik(el)`, `lepaskan(el)`, `isiSegel()`, `kelopak()`, `segelSvg()`. Event `fy:lepas`, `fy:tempel`, `fy:hapus` (ketiganya di barisnya, `fy:lepas` dan `fy:hapus` bisa dibatalkan) |
 | `js/ikon-inline.js` | Dibuat `npm run build:ikon`: Ikon FUSIONIFY lengkap (tanpa sprite) untuk elemen yang dibuat JavaScript, `ikon(nama, kelas)`, plus `isi()` dan `svgIkon()` untuk ikon gabungan. Dipakai `controls.js` |
 | `js/lisensi.js` | Kunci domain: kit hanya berjalan di domain di `DOMAIN_RESMI` (fusionify.id, fusionify.biz.id, domain partner yang diizinkan, serta subdomainnya; daftar lengkap di file itu) plus localhost. Dipanggil di awal `initFusionify()`, `initApp()`, `initControls()`. Jangan dihapus atau diakali |
 | `js/kelas.js` | `initKelas()`: `data-kelas` (ringkas, sedang, lebar, besar, sangat-besar) dan `data-lipat` (kiri-kanan, atas-bawah; hanya saat layar HP lipat terbagi engsel) di `<html>`, event `fy:kelas`. Dipanggil otomatis oleh `initFusionify()` dan `initApp()` |
@@ -127,6 +129,17 @@ Stack acuan fusionify.id: Astro + vanilla CSS. Kit ini tidak terikat framework: 
 - `.hero.pola-maskot` = hero fusionify.id persis: judul dua baris (`.l1` tinta, `.l2` biru, titik bulat `<span class="dot" aria-hidden="true"></span>`), `.hero-cta`, angka `.hero-meta`, maskot papan interaktif `.stage` + `[data-mascot]` (malu didekati, kedip/senang dicolek, ngambek dicolek 4 kali, ngantuk 9 detik, papan berganti tulisan; dijalankan `initFusionify()`), dan `.scroll-hint` di layar besar. Jangan menggambar ulang hero sendiri.
 - Angka di `.hero-meta` (tahun, jumlah produk, biaya, waktu cair) wajib angka asli produk. Selama masih contoh, beri `.sample-note`.
 - Gaya hanya mengubah token. Jangan menimpa warna, huruf, atau ikon per produk.
+
+## Stiker Hidup (wajib untuk layar baru)
+
+Layar baru memasang `data-hidup` di `<html>`. Produk lama boleh menyusul; tanpa atribut itu tampilannya tidak berubah. Arti tiap aturan ada di DESIGN.md.
+
+- **Jangan menciptakan arti lain** untuk garis putus-putus, titik, atau segel. Garis putus-putus = tempat kosong atau bekas. Titik = perhatian. Segel = hitungan.
+- **Titik**: satu `[data-titik]` per layar (biasanya `<main>`), dengan `<span class="dot">.</span>` di akhir `h1`/`h2`-nya. Dialog berisi form boleh punya sendiri. Titik hanya pelengkap: teks error, `aria-invalid`, dan `aria-busy` tetap wajib.
+- **Segel**: angkanya selalu ikut tertulis, atau pakai `role="progressbar"` + `aria-label`. Jangan mengisi kelopak dengan kemajuan karangan; kalau lama prosesnya tidak diketahui, jangan panggil `maju()`.
+- **Proses dari tombol** memakai `kerjakan()`, bukan spinner buatan sendiri. Tangani error-nya (`try/catch`) dan tulis pesannya.
+- **Lepas**: hanya untuk hal yang bisa dikembalikan. Wajib `data-nama` dan tombol `[data-lepas-tombol]` ber-`aria-label`; geser hanya jalan pintas. Hapus di server saat `fy:hapus`, bukan saat `fy:lepas`; kalau `detail.segera` bernilai `true` (halaman ditutup), kirim dengan `navigator.sendBeacon`. Di React/Vue panggil `e.preventDefault()` di `fy:hapus` lalu buang barisnya dari state.
+- Menghapus akun, uang, atau hal yang tidak bisa dibatalkan tetap memakai modal konfirmasi, bukan lepas.
 
 ## Kelas ukuran layar dan HP lipat (wajib)
 
@@ -432,6 +445,22 @@ Karakter chibi rambut putih-biru, hoodie hitam. File di `mascot/`: badan penuh `
 - Transisi halaman: segel biru membesar menutup layar, kepala mengedip, lalu menyusut di halaman baru.
 - Suara disintesis Web Audio, **mati secara bawaan**, dinyalakan lewat tombol speaker.
 - Tombol dan kartu stiker saat disorot: hanya naik-turun (transform) yang beranimasi; bayangan pejal berubah seketika, seperti stiker yang ditekan.
+
+## Stiker Hidup
+
+Bahasa gerak FUSIONIFY. Keadaan dibaca dari cara stikernya menempel, jadi tetap terbaca tanpa warna. Tiga aturan, sama di web, HP, dan desktop:
+
+| Aturan | Arti | Contoh |
+| --- | --- | --- |
+| **Tempel** | melayang (ada bayangan) = bisa ditekan; rata = sedang dipakai; sudut terkelupas = bisa dilepas; garis putus-putus = tempat kosong atau bekas | tab aktif rata dan meninggalkan bekas, sakelar dengan dua lubang, baris yang dibuang meninggalkan "Tempel lagi" |
+| **Titik** | tempat yang perlu dilihat sekarang. Diam di akhir judul, pergi ke tempat kejadian, merah kalau ada yang salah, lalu pulang | kolom yang sedang diisi, tombol yang bekerja, baris yang baru masuk |
+| **Segel** | hitungan dua belas kelopak, mulai dari arah jam 12 | langkah, kuota, sisa waktu, bulan |
+
+- Satu titik per layar. Kalau dua hal minta perhatian bersamaan, yang salah didahulukan.
+- Kelopak pertama terisi begitu ada kemajuan, kelopak ke-12 hanya kalau benar-benar selesai.
+- Stiker yang berpindah terangkat sedikit (skala 1,08 dan miring 3 derajat), selesai dalam 0,4 detik. Bekasnya hilang dalam 0,6 detik.
+- Mode kurangi gerakan: semua langsung di posisi akhir, artinya tetap sama.
+- Gaya `tenang` dan `teknis` boleh memakai Stiker Hidup; garis dan bayangannya ikut token gaya itu.
 
 ## Gaya per kategori
 
@@ -3119,6 +3148,98 @@ th:not([aria-sort="none"]) .sort-btn .sort-both { display: none; }
 .consent .consent-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: calc(10 * var(--u)); }
 .consent.inline { position: static; transform: none; width: auto; max-width: calc(560 * var(--u)); }
 @media (max-width: 599px) { .consent { grid-template-columns: 1fr; } .consent > img { display: none; } .consent .consent-actions .btn { flex: 1; justify-content: center; } }
+
+```
+
+---
+
+## Kode: `css/hidup.css`
+
+```css
+/* FUSIONIFY UI · hidup.css
+   Stiker Hidup: keadaan terbaca dari cara stikernya menempel. Tiga aturan (DESIGN.md bagian "Stiker Hidup"):
+   1. TEMPEL  melayang = bisa ditekan, rata = sedang dipakai, terkelupas = hampir lepas, bekas = bisa ditempel lagi.
+   2. TITIK   satu titik biru per layar. Diam di akhir judul, pergi ke tempat kejadian, merah kalau ada yang salah.
+   3. SEGEL   dua belas kelopak untuk menghitung: proses, jam, bulan, sisa waktu.
+   Komponen baru (.segel-hitung, [data-lepas], [data-titik]) selalu tersedia.
+   Komponen lama (tab, segmen, menu, sakelar, centang) baru berubah kalau <html data-hidup>.
+   Geraknya ada di js/hidup.js, dipanggil otomatis oleh initControls(). */
+
+/* ---------- Segel penghitung ---------- */
+.segel-hitung { --isi: var(--blue); --kosong: var(--line); --tengah: var(--card); display: inline-block; flex: none; width: calc(40 * var(--u)); height: calc(40 * var(--u)); vertical-align: middle; }
+.segel-hitung svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.segel-hitung .k { fill: var(--kosong); transition: fill var(--dur-1); }
+.segel-hitung .k.isi { fill: var(--isi); }
+.segel-hitung .tengah { fill: var(--tengah); }
+.segel-hitung.sm { width: calc(20 * var(--u)); height: calc(20 * var(--u)); }
+.segel-hitung.lg { width: calc(120 * var(--u)); height: calc(120 * var(--u)); }
+.segel-hitung.xl { width: calc(200 * var(--u)); height: calc(200 * var(--u)); }
+/* Di dalam tombol: ikut warna teks tombol, tengahnya warna tombol */
+.btn .segel-hitung, .fab .segel-hitung { --isi: currentColor; --kosong: color-mix(in srgb, currentColor 35%, transparent); --tengah: var(--bg, var(--blue)); margin: calc(-2 * var(--u)) 0; width: calc(24 * var(--u)); height: calc(24 * var(--u)); }
+
+/* ---------- Tombol yang sedang bekerja: rata menempel ---------- */
+.btn.tempel, .btn.tempel:hover, .fab.tempel, .fab.tempel:hover { transform: translateY(calc(4 * var(--u) * var(--angkat))); box-shadow: none; cursor: progress; }
+.btn.tempel > svg, .btn.tempel > .spinner { display: none; }
+
+/* ---------- Titik ---------- */
+[data-titik] { position: relative; }
+dialog[data-titik] { position: fixed; }
+.titik-jalan { position: absolute; left: 0; top: 0; z-index: 3; width: calc(12 * var(--u)); height: calc(12 * var(--u)); margin: calc(-6 * var(--u)) 0 0 calc(-6 * var(--u)); border-radius: 50%; background: var(--blue-light); box-shadow: 0 0 0 calc(2.5 * var(--u)) var(--paper); pointer-events: none; transition: background var(--dur-1); }
+.titik-jalan[hidden] { display: none; }
+.titik-jalan.di-segel { box-shadow: none; }
+.titik-jalan.galat { background: var(--danger-fill); }
+.dot.pergi { opacity: 0; }
+
+/* ---------- Lepas dan tempel lagi ---------- */
+[data-lepas] { position: relative; }
+[data-lepas]:not(tr) { touch-action: pan-y; }
+[data-lepas][hidden] { display: none !important; }
+/* Selama baris digeser atau terbang keluar, halaman tidak boleh ikut melebar */
+html.fy-geser { overflow-x: hidden; }
+[data-lepas].tarik { user-select: none; -webkit-user-select: none; cursor: grabbing; z-index: 2; }
+/* Sudut terkelupas: --alas = warna permukaan di bawah stiker */
+.sudut { overflow: hidden; }
+.sudut::after { content: ""; position: absolute; right: 0; bottom: 0; width: calc(26 * var(--u)); height: calc(26 * var(--u)); border-top-left-radius: calc(8 * var(--u)); background: linear-gradient(135deg, var(--edge) 0 50%, var(--alas, var(--paper)) 50%); transform: scale(0); transform-origin: 100% 100%; transition: transform var(--dur-1) var(--ease); pointer-events: none; }
+.sudut:hover::after, .sudut:focus-within::after, .sudut.tarik::after { transform: none; }
+.bekas { display: flex; align-items: center; gap: calc(12 * var(--u)); min-height: calc(60 * var(--u)); padding: calc(8 * var(--u)) calc(8 * var(--u)) calc(8 * var(--u)) calc(14 * var(--u)); border: calc(2 * var(--u)) dashed var(--ink-3); border-radius: var(--r-m); color: var(--ink-2); font-size: calc(15 * var(--u)); line-height: 1.3; }
+.bekas .segel-hitung { --tengah: var(--alas, var(--paper)); width: calc(34 * var(--u)); height: calc(34 * var(--u)); }
+.bekas > span:not(.segel-hitung) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.bekas button { flex: none; min-height: calc(44 * var(--u)); padding: 0 calc(14 * var(--u)); border: 0; border-radius: 999px; background: none; color: var(--text-blue-deep); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: calc(4 * var(--u)); cursor: pointer; }
+.bekas button:hover { background: var(--surface); }
+.bekas button:focus-visible { outline: calc(3 * var(--u)) solid var(--blue-light); outline-offset: calc(1 * var(--u)); }
+td.bekas-sel { padding: calc(6 * var(--u)); }
+
+/* =========================================================
+   Komponen lama dengan <html data-hidup>
+   ========================================================= */
+/* Stiker penanda yang berpindah. Dipasang js/hidup.js; tanpa JavaScript tampilan lama tetap dipakai. */
+.ada-penanda { position: relative; }
+.navbar.ada-penanda { position: fixed; }
+.penanda { position: absolute; left: 0; top: 0; z-index: 0; margin: 0; border: var(--edge-width) solid var(--edge); background: var(--blue); pointer-events: none; }
+.penanda-bekas { position: absolute; left: 0; top: 0; z-index: 0; border: calc(2 * var(--u)) dashed var(--ink-3); pointer-events: none; opacity: 0; }
+.ada-penanda > :not(.penanda, .penanda-bekas) { z-index: 1; }
+.tabs .ada-penanda [role="tab"], .side-nav.ada-penanda a, .navbar.ada-penanda > a, .navbar.ada-penanda > button, .rail-nav.ada-penanda > a, .rail-nav.ada-penanda > button { position: relative; }
+.tabs .ada-penanda [role="tab"][aria-selected="true"] { background: none; box-shadow: none; color: var(--on-dark); }
+.segment.ada-penanda input:checked + span { background: none; }
+.navbar.ada-penanda [aria-current="page"] .ico, .rail-nav.ada-penanda [aria-current="page"] .ico { background: none; box-shadow: none; }
+.side-nav.ada-penanda a[aria-current="page"] { background: none; box-shadow: none; border-color: transparent; }
+
+/* Sakelar: dua lubang, satu stiker. Lubang yang kosong terlihat sebagai bekas tempelan. */
+[data-hidup] .switch input + span, [data-hidup] .switch input:checked + span { background: none; border-color: transparent; }
+[data-hidup] .switch input + span::before { content: ""; position: absolute; left: 0; top: calc(1 * var(--u)); width: calc(22 * var(--u)); height: calc(22 * var(--u)); border: calc(2 * var(--u)) dashed var(--ink-3); border-radius: 50%; transform: translateX(calc(24 * var(--u))); }
+[data-hidup] .switch input + span::after { left: 0; top: calc(1 * var(--u)); width: calc(22 * var(--u)); height: calc(22 * var(--u)); }
+[data-hidup] .switch input:checked + span::before { transform: none; }
+[data-hidup] .switch input:checked + span::after { background: var(--blue); transform: translateX(calc(24 * var(--u))); }
+
+/* Centang dan radio: lubang kosong, lalu stikernya ditempel */
+[data-hidup] .check input:not(:checked) { border-style: dashed; border-color: var(--ink-3); }
+@keyframes fy-tempel { from { transform: translateY(-35%) scale(1.35) rotate(-8deg); } 65% { transform: scale(0.94); } to { transform: none; } }
+[data-hidup] .check input:checked { animation: fy-tempel var(--dur-3) var(--ease); }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-hidup] .check input:checked { animation: none; }
+  .sudut::after, .segel-hitung .k, .titik-jalan { transition: none; }
+}
 
 ```
 

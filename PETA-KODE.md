@@ -14,7 +14,7 @@ Cara baca cepat: bagian 1 (arsitektur), 4 (JS + atribut), 7 (uji), 8 (temuan). T
 Kit sistem desain semua web FUSIONIFY, diturunkan dari fusionify.id (sumber kebenaran: repo `FUSIONIFY-ID/FUSIONIFY`). Tanpa framework, tanpa build saat runtime. Lapisannya:
 
 ```
-css/tokens.css ─► css/base.css ─► css/components.css ─► css/product.css ─► css/controls.css ─► css/gaya.css   (= css/fusionify.css lewat @import)
+css/tokens.css ─► css/base.css ─► css/components.css ─► css/product.css ─► css/controls.css ─► css/hidup.css ─► css/gaya.css   (= css/fusionify.css lewat @import)
                                                                                 └─► css/app.css   (tambahan, hanya halaman aplikasi)
 js/lisensi.js  ◄── dipanggil di awal ── js/motion.js (initFusionify, web publik, butuh gsap + lenis)
                                        js/app.js    (initApp, aplikasi, tanpa GSAP)
@@ -312,6 +312,7 @@ Helper: `emit()` (`:37`, CustomEvent bubbles), `once(el,key)` (`:40`, semua `ini
 | 111-151 | `closePop` / `showPop` (popup picker, jebakan fokus) | |
 | 157-265 | `initDatepicker` | `data-datepicker`, `data-range`, `data-locale`, `data-week-start`, `data-min`, `data-max`, `data-label-prev/next/clear/today/start/end/title/to`, `data-preset`, `data-dua-bulan` · `fy:change {start,end,value}` |
 | (1.18) | `initCari` | `select[data-cari]`, `<option data-kata data-ket>`, `data-label-cari/kosong` · `input` dan `change` di `<select>` asli |
+| (1.19) | `initHidup` (impor dari `js/hidup.js`) | `[data-titik]`, `[data-segel]`, `[data-lepas]`, `html[data-hidup]` · `fy:lepas`, `fy:tempel`, `fy:hapus {nama,segera}` |
 | (1.18) | `initPalet`, `bukaPalet`, `tombolPalet` | `dialog[data-palet]`, `[data-open-palet]`, `.palet-grup[data-judul]`, `data-kata`, `data-label-kosong` · `fy:palet {item,teks}` |
 | 267-345 | `initTimepicker` | `data-timepicker`, `data-step`, `data-sep`, `data-label-title/hour/minute/cancel/ok` · `fy:change` |
 | 347-406 | `closeDialog`, `initDialog`, `openDialog` | `data-close`, tarik `.sheet-handle` (tutup bila >90px atau v>0,6), `data-lenis-prevent` |
@@ -349,6 +350,10 @@ Semua event `fy:*` yang dipancarkan: `fy:change`, `fy:complete`, `fy:remove`, `f
 
 ### 4.6 `js/seal.js` (22 baris) + `js/seal.d.ts`
 `seal(cx=50, cy=50, r=44, amp=3.2, waves=12, steps=160)` (`:11`), `SEAL_PATH` (`:22`). Path di snippet dan `--seal-mask` sama bentuknya (beda jumlah langkah saja).
+
+### 4.6b `js/hidup.js` (1.19)
+
+`initSegel`, `buatTitik` (satu per `[data-titik]`, disimpan di `_fyTitik`), `kerjakan`, `lepaskan`/`initLepas`, `initPenanda` (selector di `PENANDA`). Semua mengamati atribut lewat `MutationObserver`, jadi kode lama yang mengubah `aria-selected`, `aria-current`, atau `aria-invalid` tidak perlu diubah. Elemen baru yang ditambahkan JavaScript perlu `initHidup(wadah)` lagi.
 
 ### 4.7 `js/ikon-inline.js` (21 baris, hasil `build:ikon`)
 Ekspor `IKON_INLINE` (subset ikon yang dipakai JS: chevron, tutup, dibaca, cari, naik, urut, perbesar/perkecil/rotasi, dll.), `IKON`, `ikon(nama, kelas)`, `isi(nama)`, `svgIkon(isi, kelas)`.
@@ -430,6 +435,7 @@ Runner `tests/run.mjs`: server statis di port acak, jalankan tiap `tests/*.mjs` 
 | `interaksi-stepper-tabel-notif.mjs` | wizard, tabel urut, pusat notifikasi |
 | `interaksi-crop-keadaan.mjs` | pemotong foto, `.state`, halaman status |
 | `interaksi-halaman-produk.mjs` | bayar QRIS (`?status=`), dokumentasi, legal |
+| `interaksi-hidup.mjs` | Stiker Hidup 1.19: titik, tombol bekerja, segel, lepas dan tempel lagi, penanda, mati tanpa `data-hidup` (41 pemeriksaan, tiga mesin browser) |
 | `interaksi-pilih-palet-rentang.mjs` | komponen 1.18: pilihan dengan kolom cari, palet perintah, rentang tanggal, skala `--u` (88 pemeriksaan) |
 | `interaksi-toko-dan-navigasi.mjs` | komponen 1.13 (33 pemeriksaan) |
 | `interaksi-lisensi-domain.mjs` | domain resmi + subdomain jalan, domain lain tidak menjalankan interaksi tapi konten terbaca |
