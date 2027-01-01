@@ -85,6 +85,17 @@ for (const n of nama) {
 }
 for (const s of sosmed) tulis(`tokens/android/res/drawable/fy_sosmed_${s.nama.replace(/-/g, "_")}.xml`, android("", s.path));
 
+/* ---------- Compose Multiplatform (native/fusionify-ui) ---------- */
+const pascal = (n) => n.replace(/(^|-)([a-z0-9])/g, (_, __, h) => h.toUpperCase());
+tulis("native/fusionify-ui/src/commonMain/kotlin/id/fusionify/ui/FyIkonData.kt", `// FUSIONIFY UI · ${Object.keys(IKON).length} Ikon FUSIONIFY untuk komponen native. Dibuat otomatis dari ikon/sumber.mjs oleh npm run build:ikon. Jangan diedit manual.
+package id.fusionify.ui
+
+/** Kisi 24 x 24, garis 2, titik i di (tx, ty) berjari-jari tr (0 = tanpa titik). Gambar dengan [FyIkon]. */
+enum class FyGambar(val nama: String, val kategori: String, val kata: String, internal val garis: String, internal val tx: Float = 0f, internal val ty: Float = 0f, internal val tr: Float = 0f) {
+${Object.entries(IKON).map(([n, i]) => `    ${pascal(n)}("${n}", "${i.kat}", "${i.kata || ""}", "${i.d.join("")}"${i.t ? `, ${i.t[0]}f, ${i.t[1]}f, ${i.t[2] ?? 1.6}f` : ""}),`).join("\n")}
+}
+`);
+
 // 7. PNG untuk email (SVG tidak didukung banyak klien email)
 const { chromium } = await import("playwright");
 const b = await chromium.launch();

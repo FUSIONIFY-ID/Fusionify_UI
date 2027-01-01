@@ -639,3 +639,19 @@ Kit dibandingkan dengan fusionify.id yang live, elemen demi elemen (gaya terhitu
 - **Template**: `templates/halaman-perusahaan.html`, `templates/halaman-karya.html` (paket SEO lengkap, terdaftar di `tests/seo.mjs`, `tata-letak-dan-kontras.mjs`, `tanpa-js-dan-kurangi-gerak.mjs`, `layar-sentuh.mjs`, `peramban-lain.mjs`).
 - **Belum sama (disengaja)**: di 600-699px situs masih menumpuk hero dan di 840-1023px masih memakai tata letak tablet, karena situs belum memakai kelas ukuran layar. Momen khas company (segel menutup hero, orbit ekosistem, obrolan bot, footer malam Bogor, loader, media kit) tidak ada di kit.
 - **Temuan di situs**: `.nav::before` di fusionify.id yang live tidak punya blur di Chrome/Firefox, karena minifier membuang `backdrop-filter` tanpa awalan. Perbaikan: tulis `-webkit-backdrop-filter` lebih dulu di `src/styles/global.css`.
+
+## 13. Tambahan 1.22.0 (2 Jan 2027): `native/`
+
+| File (di `native/fusionify-ui/src/commonMain/kotlin/id/fusionify/ui/`) | Isi |
+| --- | --- |
+| `FyToken.kt`, `FyIkonData.kt` | Dibuat otomatis oleh `build-tokens.mjs` dan `build-ikon.mjs` |
+| `FyTema.kt` | `FyTema`, gaya teks, teks bawaan dua bahasa, `perangkatMintaDiam()` (expect/actual) |
+| `FyDasar.kt` | `FyTeks`, `FyIkon`, `fySegel`, `fyKelopak`, `FySegelHitung`, `Modifier.fyStiker`, `Modifier.fyLubang` |
+| `FyTitik.kt` | `FyTitik` (keadaan, `tentukan()` memilih tujuan: kerja, lalu kolom fokus, lalu galat teratas, lalu pulang), `FySasaran`, `FyLayar`, `FyJudul` |
+| `FyTombol.kt` | `FyKerja`, `FyTombol`, `FyTombolIkon`, `FyFab`, cincin fokus |
+| `FyIsian.kt` | `FyKolom`, `FyKolomCari`, `FySakelar`, `FyCentang` |
+| `FyNavigasi.kt` | `Penanda` (stiker berpindah), `FySegmen`, `FyBarBawah`, `FyRel`, `FySnackbar`, `FyRangka` |
+| `FyLepas.kt` | `FyLepas` (hitungan hidup di luar daftar), `FyBarisLepas` |
+| `FyPermukaan.kt` | Kartu, chip, lencana, avatar, baris, progres, maskot, keadaan, `FyLembar`, `FyDialog` |
+
+Uji: `KomponenTest.kt` (komponen), `AplikasiTest.kt` (alur aplikasi contoh, huruf besar di layar 320dp), `Gambar.kt` (foto semua layar, dilihat mata). Semuanya jalan di JVM tanpa emulator. `waitForIdle()` tidak menunggu `delay()`; pakai `waitUntil`.

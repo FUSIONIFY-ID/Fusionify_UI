@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nama_aplikasi">FUSIONIFY UI</string>
+    <color name="latar_malam">#071022</color>
+    <color name="latar_ikon">#F7FBFF</color>
+    <style name="Tema.Contoh" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/latar_ikon</item>
+    </style>
+</resources>

@@ -77,6 +77,7 @@ Mode gelap otomatis mengikuti sistem. Tambahkan tombol `<button class="icon-btn 
 ## Aplikasi HP (web HP, PWA, iOS, Android)
 
 - **Isinya HTML** (PWA, Capacitor, WebView): mulai dari `templates/app-mobile.html` dan tempel `snippets/pwa-head.html`. Semua komponen HP ada: app bar, navigation bar bawah, rail tablet, FAB, bottom sheet, side sheet, carousel, slider, date/time picker, tooltip, snackbar, chip filter, list, skeleton. Katalognya di `templates/komponen.html`. Template siap pakai: `app-mobile.html` (beranda), `chat.html` (pesan), `acara.html` (detail acara), `auth/verifikasi.html` (kode OTP).
+- **Android (Compose)**: komponen jadi dan aplikasi contoh di `native/` (sejak 1.22.0). Panduan: `native/README.md`. Kode yang sama akan dipakai untuk Windows, Linux, dan iPhone.
 - **Native** (Flutter, SwiftUI, Jetpack Compose, React Native, Android Kotlin/Java dengan XML): pakai token di `tokens/` beserta huruf TTF. File Flutter sudah dicek dengan `flutter analyze` dan `flutter build`. Panduan lengkap di `tokens/README.md`.
 
 ## Library Figma
@@ -97,11 +98,11 @@ Kit ini dirilis bernomor versi (`1.5.0`, `1.6.1`, dst.). Web produk **mengunci**
   ```
   git submodule add https://github.com/FUSIONIFY-ID/Fusionify_UI public/fusionify-ui
   cd public/fusionify-ui
-  git checkout v1.21.0
+  git checkout v1.22.0
   ```
-  Naik versi nanti: `git fetch --tags` lalu `git checkout v1.21.0`, cek web-nya, commit.
-- **npm dari GitHub**: `npm i github:FUSIONIFY-ID/Fusionify_UI#v1.21.0`. Kalau repo dijadikan privat, mesin build perlu akses ke repo (token GitHub).
-- **Zip**: unduh `Fusionify_UI-v1.21.0.zip` dari halaman Releases.
+  Naik versi nanti: `git fetch --tags` lalu `git checkout v1.22.0`, cek web-nya, commit.
+- **npm dari GitHub**: `npm i github:FUSIONIFY-ID/Fusionify_UI#v1.22.0`. Kalau repo dijadikan privat, mesin build perlu akses ke repo (token GitHub).
+- **Zip**: unduh `Fusionify_UI-v1.22.0.zip` dari halaman Releases.
 
 Aturan nomor: angka terakhir (1.5.**1**) untuk perbaikan kecil yang aman, angka tengah (1.**6**.0) untuk komponen baru yang tidak merusak, angka depan (**2**.0.0) kalau ada kelas atau markup yang berubah dan web produk perlu disesuaikan. Semua perubahan dicatat di `CHANGELOG.md`.
 
@@ -144,6 +145,7 @@ Menjalankan sebagian: `npm test -- kursor` (nama file mengandung kata itu). Peme
 | `js/` | `motion.js` (`initFusionify`, web publik), `app.js` (`initApp`, aplikasi), `controls.js` (`initControls`, `snackbar`), `hidup.js` (Stiker Hidup: `kerjakan`, `titik`), `lisensi.js` (kunci domain), `theme.js` (terang/gelap), `seal.js` (`seal`, `SEAL_PATH`) |
 | `snippets/` | Potongan HTML wajib: head, sprite SVG, kursor/toast/tirai, plus `pwa-head.html` dan `manifest.webmanifest` untuk aplikasi HP, dan `seo-head.html` (blok SEO halaman publik) |
 | `seo/` | Paket SEO, GEO, AIO, AEO: contoh `robots.txt` (bot AI diizinkan), `sitemap.xml` dengan hreflang, `llms.txt`, dan panduan langkah di luar kode |
+| `native/` | Komponen Android siap pakai (Kotlin, Compose Multiplatform) dan aplikasi contoh (APK) |
 | `tokens/` | Token dan huruf untuk aplikasi native (Flutter, SwiftUI, Compose, React Native, Android XML untuk Kotlin/Java) |
 | `fonts/` | Afacad Flux, Sansation, Caveat, Exo 2 (woff2, OFL) |
 | `brand/` | Segel Fi, wordmark, emblem, logo horizontal/vertikal/legacy, versi putih polos satu warna, ikon aplikasi (`app-icons/`) |

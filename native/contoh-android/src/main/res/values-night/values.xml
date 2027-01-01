@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Tema.Contoh" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/latar_malam</item>
+    </style>
+    <color name="latar_malam">#071022</color>
+</resources>

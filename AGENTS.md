@@ -35,6 +35,7 @@ Baca **`DESIGN.md`** sebelum mengubah tampilan apa pun. Library Figma resminya: 
 | `snippets/seo-head.html` | Blok SEO untuk `<head>` halaman publik (robots, canonical, hreflang, Open Graph, JSON-LD) |
 | `seo/` | Paket SEO, GEO, AIO, AEO: `robots.txt` (bot AI diizinkan), `sitemap.xml` (hreflang + lastmod), `llms.txt`, panduan langkah di luar kode (`seo/README.md`) |
 | `tokens/` | Token untuk **aplikasi native**: `tokens.json`, Flutter, SwiftUI, Jetpack Compose, React Native, plus resource Android XML (`tokens/android/res/`: warna terang/gelap, ukuran, huruf, drawable stiker, tema) untuk aplikasi Kotlin/Java, dan huruf TTF statis. Juga `fusionify.tokens.json` dalam format standar W3C Design Tokens 2025.10 (untuk Figma Variables, Tokens Studio, Style Dictionary). Dibuat dari `css/tokens.css` dengan `node scripts/build-tokens.mjs`. Panduan di `tokens/README.md` |
+| `native/` | **Komponen native** (Kotlin, Compose Multiplatform): pustaka `fusionify-ui/` (tombol, kolom, sakelar, navigasi, lembar, dialog, Stiker Hidup, 324 ikon), aplikasi contoh `contoh/`, dan `contoh-android/` yang menghasilkan APK. Satu kode untuk Android sekarang, lalu Windows, Linux, dan iPhone. Uji: `cd native && ./gradlew jvmTest`. Workflow `native.yml`. Panduan: `native/README.md` |
 | `fonts/` | Afacad Flux, Sansation, Caveat, Exo 2 (woff2, OFL) |
 | `brand/` | Segel Fi, wordmark (SVG), emblem; `brand/kit/` logo horizontal, vertikal, legacy; `brand/app-icons/` ikon aplikasi (192, 512, maskable, apple-touch-icon) |
 | `mascot/` | Maskot badan penuh, kepala, papan, stiker bot, termasuk pose welcome, loading, empty, paid, pay-failed, offline. `mascot/POSE-BARU.md`: cara membuat dan memasang pose baru (`scripts/mascot-import.py`, butuh Pillow) |
@@ -171,7 +172,8 @@ Layar baru memasang `data-hidup` di `<html>`. Produk lama boleh menyusul; tanpa 
 ## Aplikasi HP (web HP, PWA, iOS, Android)
 
 - Aplikasi yang isinya HTML (PWA, Capacitor, WebView): mulai dari `templates/app-mobile.html`, tempel `snippets/pwa-head.html`, pakai `initApp()` (bukan `initFusionify`).
-- Aplikasi native (Flutter, SwiftUI, Compose, React Native, Android Kotlin/Java dengan XML): CSS tidak dipakai. Ambil token dari `tokens/` dan bangun ulang komponennya dengan aturan yang sama. Jangan menulis hex sendiri di kode native.
+- **Aplikasi Android baru: pakai `native/fusionify-ui` (Compose)**, jangan membangun ulang komponennya sendiri. Aturan dan contoh di `native/README.md`.
+- Aplikasi native lain (Flutter, SwiftUI, React Native, Android Kotlin/Java dengan XML): CSS tidak dipakai. Ambil token dari `tokens/` dan bangun ulang komponennya dengan aturan yang sama. Jangan menulis hex sendiri di kode native.
 - Target sentuh minimal 44px. Elemen yang menempel di tepi layar wajib memakai `env(safe-area-inset-*)` (komponen kit sudah).
 - Di layar sentuh semua input minimal 16px (sudah di `base.css`) supaya iOS tidak memperbesar halaman saat mengetik.
 - Satu FAB per layar. Navigation bar bawah 3 sampai 5 tujuan; lebih dari itu pakai drawer.
