@@ -55,7 +55,7 @@ jobs:
         run: |
           node scripts/build-tokens.mjs
           node scripts/build-konteks.mjs
-          git diff --exit-code -- tokens FUSIONIFY-UI-KONTEKS.md || (echo "::error::Jalankan npm run build:tokens dan npm run build:konteks lalu commit hasilnya" && exit 1)
+          git diff --exit-code -- tokens native FUSIONIFY-UI-KONTEKS.md || (echo "::error::Jalankan npm run build:tokens dan npm run build:konteks lalu commit hasilnya" && exit 1)
       - name: Jalankan uji (${{ matrix.bagian }})
         run: npm test -- ${{ matrix.saring }}
         env:

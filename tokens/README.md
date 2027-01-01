@@ -32,7 +32,8 @@ CSS tidak bisa dipakai di sana. Yang dibawa adalah **tokennya**, lalu komponen d
 | `tokens.json` | Semua token dalam satu file (warna terang dan gelap, radius, huruf, gerak, ukuran sentuh) |
 | `flutter/fusionify_tokens.dart` | `FyColors` (ThemeExtension), `fyTheme(Brightness)`, `fySticker()`, `FyRadius`, `FyFonts` |
 | `swift/FusionifyTokens.swift` | `Fy.Color.*` (otomatis terang/gelap), `Fy.Font`, `.fySticker()` |
-| `android/FusionifyTokens.kt` | Jetpack Compose: `FyTheme { }`, `FyTheme.colors`, `FyRadius`, `FySticker` |
+| `../native/fusionify-ui/` | **Jetpack Compose, cara yang disarankan**: komponen jadi, bukan hanya token. Lihat `native/README.md` |
+| `android/FusionifyTokens.kt` | Jetpack Compose, token saja (Material 3): `FyTheme { }`, `FyTheme.colors`, `FyRadius`, `FySticker` |
 | `android/res/` | **Android Kotlin/Java dengan layout XML** (seperti aplikasi VPN): warna terang + `values-night` gelap, ukuran, huruf, drawable stiker, tema `Theme.Fusionify` |
 | `react-native/fusionify-tokens.ts` | `fy.color.light/dark`, `font`, `sticker()` |
 | `fonts-ttf/` | Huruf versi TTF statis untuk aplikasi (OFL) |

@@ -1,0 +1,59 @@
+package id.fusionify.contoh
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import org.junit.Rule
+
+class AplikasiTest {
+    @get:Rule val r = createComposeRule()
+    private fun tunggu(teks: String) = r.waitUntil(8000) { r.onAllNodesWithText(teks).fetchSemanticsNodes().isNotEmpty() }
+
+    @Test fun tambahLaluPindahLayar() {
+        r.setContent { Box(Modifier.requiredSize(390.dp, 760.dp)) { AplikasiContoh(temaAwal = 1) } }
+        r.onNodeWithText("2 dari 6 selesai").assertExists()
+        r.onNodeWithText("Tambah").performClick(); tunggu("2 dari 7 selesai")
+        for (t in listOf("Komponen", "Ikon", "Formulir", "Setelan", "Pesanan")) { r.onNode(hasText(t) and hasClickAction()).performClick(); r.waitForIdle(); r.onNode(hasText(t) and hasClickAction()).assertIsSelected() }
+        r.onNodeWithText("2 dari 7 selesai").assertExists()
+    }
+
+    @Test fun cariIkonDanFormulir() {
+        r.setContent { Box(Modifier.requiredSize(390.dp, 760.dp)) { AplikasiContoh(awal = 2) } }
+        r.onNodeWithContentDescription("Cari, misalnya kopi atau kirim").performTextInput("coffee"); r.waitForIdle()
+        r.onNodeWithText("kopi").assertExists(); r.onNodeWithText("beranda").assertDoesNotExist()
+        r.onNodeWithContentDescription("Cari, misalnya kopi atau kirim").performTextReplacement("zzzz"); r.onNodeWithText("Tidak ketemu").assertExists(); r.onNodeWithText("Lihat semua").performClick(); r.onNodeWithText("beranda").assertExists()
+        r.onNode(hasText("Formulir") and hasClickAction()).performClick()
+        r.onNode(hasText("Daftar") and hasClickAction()).performClick(); r.onNodeWithText("Nama wajib diisi").assertExists()
+        r.onNodeWithContentDescription("Nama lengkap").performTextInput("Rina"); r.onNodeWithContentDescription("Email").performTextInput("rina@contoh.id"); r.onNodeWithContentDescription("Password").performTextInput("rahasia123")
+        r.onNodeWithText("Nama wajib diisi").assertDoesNotExist()
+        r.onNode(hasText("Daftar") and hasClickAction()).performClick(); tunggu("Contoh pendaftaran berhasil")
+    }
+
+    @Test fun lembarDanDialog() {
+        r.setContent { Box(Modifier.requiredSize(390.dp, 760.dp)) { AplikasiContoh(awal = 1) } }
+        r.onNodeWithText("Buka lembar bawah").performScrollTo().performClick(); r.waitForIdle()
+        r.onNodeWithContentDescription("Nama pemesan").assertExists(); r.onNodeWithContentDescription("Tutup").performClick(); r.waitForIdle(); r.onNodeWithContentDescription("Nama pemesan").assertDoesNotExist()
+        r.onNodeWithText("Hapus akun").performScrollTo().performClick(); r.onNodeWithText("Hapus akun?").assertExists(); r.onNodeWithText("Batal").performClick(); r.onNodeWithText("Hapus akun?").assertDoesNotExist()
+    }
+
+    /** HP mendatar: semua tujuan tetap terlihat walau layarnya pendek. */
+    @Test fun relDiLayarPendek() {
+        r.setContent { Box(Modifier.requiredSize(800.dp, 340.dp)) { AplikasiContoh() } }
+        for (t in listOf("Pesanan", "Komponen", "Ikon", "Formulir", "Setelan")) { val b = r.onNode(hasContentDescription(t) and hasClickAction()).assertIsDisplayed().getBoundsInRoot(); assertEquals(true, b.bottom - b.top >= 48.dp, "$t terpotong: $b") }
+    }
+
+    /** HP sempit dengan huruf diperbesar: semua tombol utama tetap bisa ditekan dan tidak keluar layar. */
+    @Test fun hurufBesarDiLayarSempit() {
+        r.setContent { CompositionLocalProvider(LocalDensity provides Density(1f, 1.6f)) { Box(Modifier.requiredSize(320.dp, 640.dp)) { AplikasiContoh(awal = 3) } } }
+        val n = r.onNode(hasText("Daftar") and hasClickAction()).performScrollTo().assertIsDisplayed().getBoundsInRoot()
+        assertEquals(true, n.right - n.left <= 320.dp)
+    }
+}

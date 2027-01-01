@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.22.0 · 2 Januari 2027
+
+**Android**: komponen jadi, bukan lagi hanya token. Tahap 2 Stiker Hidup.
+
+- **Folder baru `native/`** dengan pustaka `fusionify-ui` (Kotlin, Compose Multiplatform, tanpa Material). Satu kode untuk Android, lalu Windows, Linux, dan iPhone di tahap berikutnya.
+- Komponen: tombol, FAB, kolom isian, password, pencarian, sakelar, centang, segmen, chip, kartu, baris daftar, bar bawah yang berganti jadi rel mulai 600dp, lembar bawah, dialog, snackbar, progres, avatar segel, maskot, keadaan kosong.
+- Stiker Hidup lengkap: stiker penanda yang berpindah dan meninggalkan bekas, titik yang mengikuti kolom dan galat, segel penghitung, tombol bekerja (`FyKerja`), baris yang bisa dilepas dan ditempel lagi (`FyBarisLepas`).
+- 324 ikon jadi `FyGambar`, warna jadi `FyTema.warna`; keduanya dibuat otomatis dari sumber yang sama dengan web.
+- Tema gelap dan pengaturan "hapus animasi" ikut perangkat. Teks bawaan Indonesia atau Inggris ikut bahasa HP.
+- **Aplikasi contoh** dengan lima layar. APK-nya dibuat otomatis oleh workflow baru `native.yml`.
+
 ## 1.21.0 · 2 Januari 2027
 
 - **89 ikon baru**, total 324. Digambar sendiri dan lolos `npm run cek:ikon` (kemiripan tertinggi tetap 84%).

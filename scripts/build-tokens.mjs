@@ -365,6 +365,33 @@ fun FyTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Un
 object FyTheme { val colors: FyColors @Composable get() = LocalFyColors.current }
 `);
 
+/* ---------- Compose Multiplatform (native/fusionify-ui): Android, Windows, Linux, iPhone ---------- */
+fs.writeFileSync(path.join(root, "native/fusionify-ui/src/commonMain/kotlin/id/fusionify/ui/FyToken.kt"), `// FUSIONIFY UI · token untuk komponen native. ${header}
+package id.fusionify.ui
+
+import androidx.compose.runtime.Immutable
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+@Immutable
+data class FyWarna(
+${keys.map((k) => `    val ${camel(k)}: Color,`).join("\n")}
+)
+
+val FyTerang = FyWarna(
+${keys.map((k) => `    ${camel(k)} = ${kt(colors.light[k])},`).join("\n")}
+)
+
+val FyGelap = FyWarna(
+${keys.map((k) => `    ${camel(k)} = ${kt(colors.dark[k])},`).join("\n")}
+)
+
+object FySudut { val s = ${radius.s}.dp; val m = ${radius.m}.dp; val l = ${radius.l}.dp }
+object FyKelas { val sedang = ${kelasLayar.sedang}.dp; val lebar = ${kelasLayar.lebar}.dp; val besar = ${kelasLayar.besar}.dp; val sangatBesar = ${kelasLayar.sangatBesar}.dp }
+object FyUkuranHuruf { ${Object.entries(ukuranHuruf).map(([k, v]) => `val ${k} = ${v}.sp`).join("; ")} }
+`);
+
 /* ---------- React Native ---------- */
 fs.writeFileSync(path.join(root, "tokens/react-native/fusionify-tokens.ts"), `// FUSIONIFY UI · token untuk React Native / Expo. ${header}
 //
