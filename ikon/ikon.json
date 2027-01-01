@@ -1,11 +1,23 @@
 {
-  "versi": "1.18.1",
+  "versi": "1.20.0",
   "ikon": [
+    {
+      "nama": "acak",
+      "kategori": "tema",
+      "kata": "shuffle random",
+      "titik": true
+    },
     {
       "nama": "aktivitas",
       "kategori": "dasbor",
       "kata": "pulse detak monitor",
       "titik": false
+    },
+    {
+      "nama": "api",
+      "kategori": "acara",
+      "kata": "fire trending populer hangat streak",
+      "titik": true
     },
     {
       "nama": "arsip",
@@ -38,9 +50,45 @@
       "titik": true
     },
     {
+      "nama": "balas",
+      "kategori": "komunikasi",
+      "kata": "reply jawab",
+      "titik": true
+    },
+    {
+      "nama": "bank",
+      "kategori": "toko",
+      "kata": "transfer rekening gedung virtual account",
+      "titik": true
+    },
+    {
       "nama": "bantuan",
       "kategori": "status",
       "kata": "help tanya faq",
+      "titik": true
+    },
+    {
+      "nama": "barcode",
+      "kategori": "toko",
+      "kata": "kode batang sku produk",
+      "titik": true
+    },
+    {
+      "nama": "baterai",
+      "kategori": "perangkat",
+      "kata": "battery daya",
+      "titik": true
+    },
+    {
+      "nama": "baterai-isi",
+      "kategori": "perangkat",
+      "kata": "charging isi daya",
+      "titik": true
+    },
+    {
+      "nama": "bendera",
+      "kategori": "status",
+      "kata": "flag laporkan report tandai",
       "titik": true
     },
     {
@@ -60,6 +108,12 @@
       "kategori": "tema",
       "kata": "stop hentikan",
       "titik": false
+    },
+    {
+      "nama": "bilah-samping",
+      "kategori": "perangkat",
+      "kata": "sidebar panel menu",
+      "titik": true
     },
     {
       "nama": "bintang",
@@ -86,15 +140,33 @@
       "titik": true
     },
     {
+      "nama": "buku-terbuka",
+      "kategori": "acara",
+      "kata": "open book baca belajar materi",
+      "titik": true
+    },
+    {
       "nama": "bulat",
       "kategori": "status",
       "kata": "circle radio titik pilihan",
       "titik": false
     },
     {
+      "nama": "cabang",
+      "kategori": "data",
+      "kata": "git branch versi kode",
+      "titik": true
+    },
+    {
       "nama": "cari",
       "kategori": "navigasi",
       "kata": "search temukan",
+      "titik": true
+    },
+    {
+      "nama": "catatan",
+      "kategori": "acara",
+      "kata": "note sticky memo",
       "titik": true
     },
     {
@@ -182,6 +254,12 @@
       "titik": false
     },
     {
+      "nama": "diskusi",
+      "kategori": "komunikasi",
+      "kata": "forum obrolan grup chat",
+      "titik": true
+    },
+    {
       "nama": "dokumen",
       "kategori": "data",
       "kata": "file berkas halaman",
@@ -191,6 +269,12 @@
       "nama": "dokumen-kode",
       "kategori": "data",
       "kata": "file code berkas program sdk",
+      "titik": true
+    },
+    {
+      "nama": "dokumen-tambah",
+      "kategori": "aksi",
+      "kata": "new file berkas baru",
       "titik": true
     },
     {
@@ -224,9 +308,21 @@
       "titik": false
     },
     {
+      "nama": "folder-tambah",
+      "kategori": "aksi",
+      "kata": "new folder baru",
+      "titik": true
+    },
+    {
       "nama": "fusi",
       "kategori": "khas",
       "kata": "fuse ideas gabung kolaborasi",
+      "titik": true
+    },
+    {
+      "nama": "gabung",
+      "kategori": "data",
+      "kata": "git merge pull request",
       "titik": true
     },
     {
@@ -236,9 +332,21 @@
       "titik": false
     },
     {
+      "nama": "galeri",
+      "kategori": "tema",
+      "kata": "gallery album foto",
+      "titik": true
+    },
+    {
       "nama": "gambar",
       "kategori": "data",
       "kata": "foto image galeri",
+      "titik": true
+    },
+    {
+      "nama": "garis-bawah",
+      "kategori": "aksi",
+      "kata": "underline editor",
       "titik": true
     },
     {
@@ -278,6 +386,18 @@
       "titik": false
     },
     {
+      "nama": "gunting",
+      "kategori": "aksi",
+      "kata": "cut potong scissors",
+      "titik": true
+    },
+    {
+      "nama": "hadiah",
+      "kategori": "toko",
+      "kata": "gift kado bonus promo",
+      "titik": true
+    },
+    {
       "nama": "hapus",
       "kategori": "aksi",
       "kata": "delete buang sampah",
@@ -308,6 +428,12 @@
       "titik": true
     },
     {
+      "nama": "jam-tangan",
+      "kategori": "perangkat",
+      "kata": "smartwatch watch",
+      "titik": true
+    },
+    {
       "nama": "jeda",
       "kategori": "tema",
       "kata": "pause berhenti",
@@ -320,9 +446,63 @@
       "titik": true
     },
     {
+      "nama": "jempol",
+      "kategori": "komunikasi",
+      "kata": "like thumbs up setuju bagus",
+      "titik": true
+    },
+    {
+      "nama": "jempol-turun",
+      "kategori": "komunikasi",
+      "kata": "dislike thumbs down tidak setuju",
+      "titik": true
+    },
+    {
+      "nama": "jendela",
+      "kategori": "perangkat",
+      "kata": "window aplikasi desktop",
+      "titik": true
+    },
+    {
+      "nama": "jendela-besarkan",
+      "kategori": "perangkat",
+      "kata": "maximize window",
+      "titik": true
+    },
+    {
+      "nama": "jendela-kecilkan",
+      "kategori": "perangkat",
+      "kata": "minimize window",
+      "titik": true
+    },
+    {
+      "nama": "jendela-pulihkan",
+      "kategori": "perangkat",
+      "kata": "restore window",
+      "titik": true
+    },
+    {
+      "nama": "judul",
+      "kategori": "aksi",
+      "kata": "heading huruf besar editor",
+      "titik": true
+    },
+    {
       "nama": "kalender",
       "kategori": "status",
       "kata": "tanggal jadwal date",
+      "titik": true
+    },
+    {
+      "nama": "kalender-cek",
+      "kategori": "acara",
+      "kata": "terdaftar hadir confirmed",
+      "titik": true
+    },
+    {
+      "nama": "kalender-tambah",
+      "kategori": "acara",
+      "kata": "add event buat acara",
       "titik": true
     },
     {
@@ -342,6 +522,12 @@
       "kategori": "aksi",
       "kata": "logout sign out",
       "titik": false
+    },
+    {
+      "nama": "keluar-layar-penuh",
+      "kategori": "perangkat",
+      "kata": "exit fullscreen kecilkan",
+      "titik": true
     },
     {
       "nama": "kembali",
@@ -380,10 +566,28 @@
       "titik": false
     },
     {
+      "nama": "koin",
+      "kategori": "toko",
+      "kata": "coin poin reward uang receh",
+      "titik": true
+    },
+    {
+      "nama": "kopi",
+      "kategori": "acara",
+      "kata": "coffee nongkrong kafe istirahat",
+      "titik": true
+    },
+    {
       "nama": "kotak-masuk",
       "kategori": "komunikasi",
       "kata": "inbox pesan masuk",
       "titik": false
+    },
+    {
+      "nama": "kuas",
+      "kategori": "tema",
+      "kata": "brush lukis desain",
+      "titik": true
     },
     {
       "nama": "kunci",
@@ -398,6 +602,12 @@
       "titik": true
     },
     {
+      "nama": "kupon",
+      "kategori": "toko",
+      "kata": "voucher diskon coupon promo kode",
+      "titik": true
+    },
+    {
       "nama": "kurang",
       "kategori": "aksi",
       "kata": "minus",
@@ -408,6 +618,12 @@
       "kategori": "komunikasi",
       "kata": "quote testimoni kutip",
       "titik": false
+    },
+    {
+      "nama": "kutu",
+      "kategori": "data",
+      "kata": "bug error masalah debug",
+      "titik": true
     },
     {
       "nama": "label",
@@ -434,6 +650,12 @@
       "titik": false
     },
     {
+      "nama": "langganan",
+      "kategori": "toko",
+      "kata": "subscription berulang perpanjang bulanan",
+      "titik": true
+    },
+    {
       "nama": "lapisan",
       "kategori": "data",
       "kata": "layers tumpukan paket tingkat",
@@ -443,6 +665,12 @@
       "nama": "laporan",
       "kategori": "dasbor",
       "kata": "report papan klip",
+      "titik": true
+    },
+    {
+      "nama": "laptop",
+      "kategori": "perangkat",
+      "kata": "notebook komputer jinjing",
       "titik": true
     },
     {
@@ -470,6 +698,18 @@
       "titik": true
     },
     {
+      "nama": "lewati-maju",
+      "kategori": "tema",
+      "kata": "skip next lagu berikutnya",
+      "titik": true
+    },
+    {
+      "nama": "lewati-mundur",
+      "kategori": "tema",
+      "kata": "skip previous lagu sebelumnya",
+      "titik": true
+    },
+    {
       "nama": "lihat",
       "kategori": "status",
       "kata": "mata tampil eye",
@@ -485,6 +725,18 @@
       "nama": "lonceng",
       "kategori": "status",
       "kata": "notifikasi bell pemberitahuan",
+      "titik": true
+    },
+    {
+      "nama": "lonceng-mati",
+      "kategori": "status",
+      "kata": "bell off bisukan notifikasi",
+      "titik": true
+    },
+    {
+      "nama": "mahkota",
+      "kategori": "toko",
+      "kata": "crown premium vip",
       "titik": true
     },
     {
@@ -506,6 +758,12 @@
       "titik": false
     },
     {
+      "nama": "medali",
+      "kategori": "acara",
+      "kata": "medal penghargaan pencapaian badge",
+      "titik": true
+    },
+    {
       "nama": "memori",
       "kategori": "data",
       "kata": "ram memory memori",
@@ -524,10 +782,28 @@
       "titik": true
     },
     {
+      "nama": "mikrofon",
+      "kategori": "komunikasi",
+      "kata": "mic rekam suara",
+      "titik": true
+    },
+    {
+      "nama": "mikrofon-mati",
+      "kategori": "komunikasi",
+      "kata": "mic off mute bisu",
+      "titik": true
+    },
+    {
       "nama": "miring",
       "kategori": "aksi",
       "kata": "italic huruf miring editor",
       "titik": false
+    },
+    {
+      "nama": "musik",
+      "kategori": "tema",
+      "kata": "music lagu audio nada",
+      "titik": true
     },
     {
       "nama": "naik",
@@ -542,9 +818,45 @@
       "titik": false
     },
     {
+      "nama": "palet-warna",
+      "kategori": "tema",
+      "kata": "palette warna desain color",
+      "titik": true
+    },
+    {
+      "nama": "papan-ketik",
+      "kategori": "perangkat",
+      "kata": "keyboard pintasan shortcut",
+      "titik": true
+    },
+    {
+      "nama": "papan-tulis",
+      "kategori": "acara",
+      "kata": "presentasi kelas presentation webinar",
+      "titik": true
+    },
+    {
+      "nama": "pasang",
+      "kategori": "perangkat",
+      "kata": "install aplikasi apk pwa",
+      "titik": true
+    },
+    {
       "nama": "pegangan",
       "kategori": "navigasi",
       "kata": "grip drag seret geser",
+      "titik": true
+    },
+    {
+      "nama": "pelantang-kepala",
+      "kategori": "perangkat",
+      "kata": "headphone headset dukungan musik",
+      "titik": true
+    },
+    {
+      "nama": "pengembalian",
+      "kategori": "toko",
+      "kata": "refund retur uang kembali",
       "titik": true
     },
     {
@@ -614,15 +926,39 @@
       "titik": true
     },
     {
+      "nama": "peta",
+      "kategori": "acara",
+      "kata": "map lokasi maps",
+      "titik": true
+    },
+    {
       "nama": "petir",
       "kategori": "data",
       "kata": "zap kilat cepat instan energi",
       "titik": false
     },
     {
+      "nama": "piala",
+      "kategori": "acara",
+      "kata": "trophy juara menang lomba",
+      "titik": true
+    },
+    {
+      "nama": "pindai",
+      "kategori": "toko",
+      "kata": "scan kamera bidik",
+      "titik": true
+    },
+    {
       "nama": "ponsel",
       "kategori": "komunikasi",
       "kata": "hp smartphone tablet perangkat mobile",
+      "titik": true
+    },
+    {
+      "nama": "potong",
+      "kategori": "aksi",
+      "kata": "crop gambar foto",
       "titik": true
     },
     {
@@ -644,15 +980,51 @@
       "titik": false
     },
     {
+      "nama": "putar-ulang",
+      "kategori": "tema",
+      "kata": "repeat loop ulang lagu",
+      "titik": true
+    },
+    {
       "nama": "qr",
       "kategori": "dasbor",
       "kata": "qris scan pindai bayar",
       "titik": true
     },
     {
+      "nama": "rata-kanan",
+      "kategori": "aksi",
+      "kata": "align right editor",
+      "titik": true
+    },
+    {
+      "nama": "rata-kiri",
+      "kategori": "aksi",
+      "kata": "align left editor",
+      "titik": true
+    },
+    {
+      "nama": "rata-tengah",
+      "kategori": "aksi",
+      "kata": "align center editor",
+      "titik": true
+    },
+    {
+      "nama": "roket",
+      "kategori": "acara",
+      "kata": "rocket luncur launch mulai",
+      "titik": true
+    },
+    {
       "nama": "rotasi",
       "kategori": "aksi",
       "kata": "rotate putar gambar foto",
+      "titik": true
+    },
+    {
+      "nama": "rute",
+      "kategori": "acara",
+      "kata": "route jalan arah perjalanan",
       "titik": true
     },
     {
@@ -668,6 +1040,12 @@
       "titik": true
     },
     {
+      "nama": "sebut",
+      "kategori": "komunikasi",
+      "kata": "mention at tag orang",
+      "titik": true
+    },
+    {
       "nama": "segarkan",
       "kategori": "aksi",
       "kata": "refresh muat ulang sinkron",
@@ -677,6 +1055,12 @@
       "nama": "segel",
       "kategori": "khas",
       "kata": "fusionify logo lencana badge",
+      "titik": true
+    },
+    {
+      "nama": "sematkan",
+      "kategori": "komunikasi",
+      "kata": "pin tempel atas",
       "titik": true
     },
     {
@@ -690,6 +1074,12 @@
       "kategori": "tema",
       "kata": "mute bisu",
       "titik": false
+    },
+    {
+      "nama": "senyum",
+      "kategori": "komunikasi",
+      "kata": "emoji smile ekspresi",
+      "titik": true
     },
     {
       "nama": "server",
@@ -707,6 +1097,12 @@
       "nama": "setelan",
       "kategori": "aksi",
       "kata": "settings pengaturan gear",
+      "titik": true
+    },
+    {
+      "nama": "sidik-jari",
+      "kategori": "data",
+      "kata": "fingerprint biometrik",
       "titik": true
     },
     {
@@ -734,6 +1130,12 @@
       "titik": true
     },
     {
+      "nama": "stiker",
+      "kategori": "khas",
+      "kata": "sticker tempel lepas stiker hidup",
+      "titik": true
+    },
+    {
       "nama": "struk",
       "kategori": "dasbor",
       "kata": "invoice nota tagihan receipt",
@@ -752,9 +1154,27 @@
       "titik": false
     },
     {
+      "nama": "tabel",
+      "kategori": "aksi",
+      "kata": "table kolom baris editor",
+      "titik": true
+    },
+    {
+      "nama": "tablet",
+      "kategori": "perangkat",
+      "kata": "ipad tab layar sentuh",
+      "titik": true
+    },
+    {
       "nama": "tabungan",
       "kategori": "dasbor",
       "kata": "piggy bank celengan simpanan keuntungan",
+      "titik": true
+    },
+    {
+      "nama": "tagar",
+      "kategori": "komunikasi",
+      "kata": "hashtag topik kanal channel",
       "titik": true
     },
     {
@@ -782,6 +1202,12 @@
       "titik": true
     },
     {
+      "nama": "tas",
+      "kategori": "toko",
+      "kata": "shopping bag belanja",
+      "titik": true
+    },
+    {
       "nama": "tautan",
       "kategori": "komunikasi",
       "kata": "link url sambungan",
@@ -806,6 +1232,12 @@
       "titik": true
     },
     {
+      "nama": "tempel",
+      "kategori": "aksi",
+      "kata": "paste clipboard salinan",
+      "titik": true
+    },
+    {
       "nama": "terang",
       "kategori": "tema",
       "kata": "matahari light siang",
@@ -815,6 +1247,18 @@
       "nama": "terminal",
       "kategori": "data",
       "kata": "console cli perintah shell",
+      "titik": true
+    },
+    {
+      "nama": "teruskan",
+      "kategori": "komunikasi",
+      "kata": "forward kirim ulang",
+      "titik": true
+    },
+    {
+      "nama": "tetikus",
+      "kategori": "perangkat",
+      "kata": "mouse klik",
       "titik": true
     },
     {
@@ -848,6 +1292,12 @@
       "titik": false
     },
     {
+      "nama": "tugas",
+      "kategori": "acara",
+      "kata": "checklist to do clipboard pekerjaan",
+      "titik": true
+    },
+    {
       "nama": "tukar",
       "kategori": "aksi",
       "kata": "swap pindah transfer bolak balik",
@@ -866,6 +1316,18 @@
       "titik": false
     },
     {
+      "nama": "tutup-telepon",
+      "kategori": "komunikasi",
+      "kata": "hang up akhiri panggilan",
+      "titik": false
+    },
+    {
+      "nama": "tv",
+      "kategori": "perangkat",
+      "kata": "televisi smart tv",
+      "titik": true
+    },
+    {
       "nama": "uang",
       "kategori": "dasbor",
       "kata": "rupiah tunai cash",
@@ -875,6 +1337,12 @@
       "nama": "uji",
       "kategori": "data",
       "kata": "flask lab eksperimen percobaan",
+      "titik": true
+    },
+    {
+      "nama": "ulangi",
+      "kategori": "aksi",
+      "kata": "redo maju lagi",
       "titik": true
     },
     {
@@ -890,9 +1358,27 @@
       "titik": true
     },
     {
+      "nama": "urungkan",
+      "kategori": "aksi",
+      "kata": "undo batalkan kembali",
+      "titik": true
+    },
+    {
       "nama": "urut",
       "kategori": "aksi",
       "kata": "sort urutkan",
+      "titik": true
+    },
+    {
+      "nama": "video",
+      "kategori": "komunikasi",
+      "kata": "video call panggilan rapat meeting",
+      "titik": true
+    },
+    {
+      "nama": "video-mati",
+      "kategori": "komunikasi",
+      "kata": "video off kamera mati",
       "titik": true
     },
     {
@@ -902,10 +1388,28 @@
       "titik": true
     },
     {
+      "nama": "wajah",
+      "kategori": "data",
+      "kata": "face id biometrik verifikasi muka",
+      "titik": true
+    },
+    {
       "nama": "web",
       "kategori": "komunikasi",
       "kata": "globe internet situs bahasa",
       "titik": false
+    },
+    {
+      "nama": "webhook",
+      "kategori": "data",
+      "kata": "hook integrasi callback api",
+      "titik": true
+    },
+    {
+      "nama": "wisuda",
+      "kategori": "acara",
+      "kata": "graduation kampus mahasiswa toga kuliah",
+      "titik": true
     }
   ],
   "sosmed": [

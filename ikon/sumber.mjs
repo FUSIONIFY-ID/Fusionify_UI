@@ -37,7 +37,7 @@ export const segel = (cx, cy, R, amp = 0.09) => {
 
 /**
  * Daftar ikon. nama: { kat, d: [path…], t?: [x, y, r] (titik i), kata?: "kata kunci pencarian" }
- * Kategori: navigasi, aksi, status, komunikasi, dasbor, data, tema, khas
+ * Kategori: navigasi, aksi, status, komunikasi, dasbor, toko, acara, perangkat, data, tema, khas
  */
 export const IKON = {
   // ---------- Navigasi ----------
@@ -204,10 +204,108 @@ export const IKON = {
   "lembar-kerja": { kat: "data", kata: "spreadsheet excel csv tabel ekspor", d: ["M19 14.5V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7.5z", "M19 14.5h-3.5a1.5 1.5 0 0 0-1.5 1.5v5", "M5 8h14", "M10.5 8v13", "M5 13h9"], t: [14.8, 10.6, 1.2] },
   "server-putus": { kat: "data", kata: "server crash mati gangguan down", d: ["M8.5 11h-3A2.5 2.5 0 0 1 3 8.5V6a2.5 2.5 0 0 1 2.5-2.5h13A2.5 2.5 0 0 1 21 6v2.5a2.5 2.5 0 0 1-2.5 2.5h-1", "M7.5 20.5h-2A2.5 2.5 0 0 1 3 18v-2.5A2.5 2.5 0 0 1 5.5 13", "M17 20.5h1.5A2.5 2.5 0 0 0 21 18v-2.5a2.5 2.5 0 0 0-2.5-2.5", "M13.5 7.5l-3 5h3.5l-3 5.5"], t: [7, 7.25, 1.3] },
 
+  // ---------- Tambahan 1.20: toko dan pembayaran ----------
+  hadiah: { kat: "toko", kata: "gift kado bonus promo", d: ["M4.5 11v8a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-8", "M3 7h18v4H3z", "M12 11v10", "M12 7C9.3 7 7 6.1 7 4.5c0-1.9 3.6-2.2 5 2.5 1.4-4.7 5-4.4 5-2.5C17 6.1 14.7 7 12 7z"], t: [12, 7, 1.6] },
+  kupon: { kat: "toko", kata: "voucher diskon coupon promo kode", d: ["M5 5.5h14a2 2 0 0 1 2 2V10a2 2 0 0 0 0 4v2.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V14a2 2 0 0 0 0-4V7.5a2 2 0 0 1 2-2z", "M9 15l6-6", "M14.8 14.8h.01"], t: [9.2, 9.2, 1.5] },
+  tas: { kat: "toko", kata: "shopping bag belanja", d: ["M5.5 8h13l1 11.2a1.6 1.6 0 0 1-1.6 1.8H6.1a1.6 1.6 0 0 1-1.6-1.8z", "M8.5 11V6.5a3.5 3.5 0 0 1 7 0V11"], t: [12, 15.6, 1.6] },
+  koin: { kat: "toko", kata: "coin poin reward uang receh", d: [c(9, 9, 6), "M16.04 9.09A6 6 0 1 1 9.09 16.04"], t: [9, 9, 1.8] },
+  bank: { kat: "toko", kata: "transfer rekening gedung virtual account", d: ["M3 10l9-6 9 6z", "M5.5 13.5V17", "M10 13.5V17", "M14 13.5V17", "M18.5 13.5V17", "M3.5 20.5h17"], t: [12, 7.7, 1.2] },
+  pengembalian: { kat: "toko", kata: "refund retur uang kembali", d: ["M5 3.5v17l2.3-1.6 2.4 1.6 2.3-1.6 2.3 1.6 2.4-1.6 2.3 1.6v-17z", "M9 11h4.2a2.4 2.4 0 0 1 0 4.8H11.5", "M11 8.4c-.4 1.1-1 2-2 2.6 1 .6 1.6 1.5 2 2.6"], t: [15, 7.4, 1.3] },
+  langganan: { kat: "toko", kata: "subscription berulang perpanjang bulanan", d: [k(3.5, 5, 17, 16, 2.5), "M8 3v4", "M16 3v4", "M15 12.2a3.8 3.8 0 1 0 .6 3"], t: [15.5, 12, 1.5] },
+  pindai: { kat: "toko", kata: "scan kamera bidik", d: ["M3.5 8.8A5.3 5.3 0 0 1 8.8 3.5", "M15.2 3.5a5.3 5.3 0 0 1 5.3 5.3", "M20.5 15.2a5.3 5.3 0 0 1-5.3 5.3", "M8.8 20.5a5.3 5.3 0 0 1-5.3-5.3", "M6 12h8"], t: [17.6, 12, 1.6] },
+  barcode: { kat: "toko", kata: "kode batang sku produk", d: ["M4 5v14", "M8 5v14", "M12 5v9.5", "M16 5v14", "M20 5v14"], t: [12, 18.4, 1.5] },
+  mahkota: { kat: "toko", kata: "crown premium vip", d: ["M4.5 19 3 8.5l5 3.5 4-7 4 7 5-3.5L19.5 19z"], t: [12, 15.2, 1.5] },
+
+  // ---------- Tambahan 1.20: kampus dan acara ----------
+  wisuda: { kat: "acara", kata: "graduation kampus mahasiswa toga kuliah", d: ["M12 4.5 2.5 9l9.5 4.5L21.5 9z", "M6.5 11.5V16c1.5 1.6 3.4 2.4 5.5 2.4s4-.8 5.5-2.4v-4.5", "M20.5 9.8v4.4"], t: [20.5, 17.2, 1.5] },
+  "buku-terbuka": { kat: "acara", kata: "open book baca belajar materi", d: ["M12 7C9.8 5.2 6.8 4.6 3 4.8v13.4c3.8-.2 6.8.4 9 2.2 2.2-1.8 5.2-2.4 9-2.2V4.8c-3.8-.2-6.8.4-9 2.2z", "M12 11v9"], t: [12, 7.4, 1.5] },
+  "papan-tulis": { kat: "acara", kata: "presentasi kelas presentation webinar", d: [k(3, 4, 18, 11.5, 2), "M8 21l4-5.5 4 5.5", "M7 8.5h6.5"], t: [16.3, 11.6, 1.4] },
+  tugas: { kat: "acara", kata: "checklist to do clipboard pekerjaan", d: ["M9 4.5H7A2.5 2.5 0 0 0 4.5 7v11.5A2.5 2.5 0 0 0 7 21h10a2.5 2.5 0 0 0 2.5-2.5V7A2.5 2.5 0 0 0 17 4.5h-2", "M9 3h6v3.5H9z", "M8 11.8l1.3 1.3 2.4-2.7", "M8 16.8l1.3 1.3 2.4-2.7", "M14.8 16.8h1.2"], t: [15.4, 11.8, 1.4] },
+  catatan: { kat: "acara", kata: "note sticky memo", d: ["M5.5 3.5h13a2 2 0 0 1 2 2V14l-6.5 6.5H5.5a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z", "M14 20.5V16a2 2 0 0 1 2-2h4.5", "M8 8.5h8"], t: [8.6, 13, 1.5] },
+  "kalender-tambah": { kat: "acara", kata: "add event buat acara", d: ["M20.5 11.5v-4A2.5 2.5 0 0 0 18 5H6a2.5 2.5 0 0 0-2.5 2.5v11A2.5 2.5 0 0 0 6 21h5", "M3.5 10h17", "M8 3v4", "M16 3v4", "M17.5 14.5v6.5", "M14.3 17.7h6.5"], t: [8, 14.5, 1.5] },
+  "kalender-cek": { kat: "acara", kata: "terdaftar hadir confirmed", d: ["M20.5 11.5v-4A2.5 2.5 0 0 0 18 5H6a2.5 2.5 0 0 0-2.5 2.5v11A2.5 2.5 0 0 0 6 21h5", "M3.5 10h17", "M8 3v4", "M16 3v4", "M13.8 17.8l2.6 2.7 4.8-5.5"], t: [8, 14.5, 1.5] },
+  kopi: { kat: "acara", kata: "coffee nongkrong kafe istirahat", d: ["M4 9.5h13v5.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z", "M17 11h1a2.8 2.8 0 0 1 0 5.6h-1.3", "M8 3.2c-1 1.2 1 1.9 0 3.2"], t: [12.8, 4.9, 1.5] },
+  piala: { kat: "acara", kata: "trophy juara menang lomba", d: ["M7.5 4h9v6a4.5 4.5 0 0 1-9 0z", "M7.5 5.5H4V7a4 4 0 0 0 3.8 4", "M16.5 5.5H20V7a4 4 0 0 1-3.8 4", "M12 14.5V18", "M8 20.5h8"], t: [12, 8.6, 1.5] },
+  medali: { kat: "acara", kata: "medal penghargaan pencapaian badge", d: [segel(12, 15, 5.4, 0.09), "M9 9.2 5.8 3h4.4L12 6.8 13.8 3h4.4L15 9.2"], t: [12, 15, 1.7] },
+  peta: { kat: "acara", kata: "map lokasi maps", d: ["M3.5 6.2 8.5 4l7 2.6 5-2.1v13.2l-5 2.3-7-2.6-5 2.2z", "M8.5 4v6", "M15.5 14v6"], t: [12, 12, 1.7] },
+  rute: { kat: "acara", kata: "route jalan arah perjalanan", d: [c(6, 18, 2.5), "M8.5 18H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h5.5"], t: [18.4, 4.2, 2.2] },
+  roket: { kat: "acara", kata: "rocket luncur launch mulai", d: ["M12 2.8c3.4 2.3 5 5.6 5 9.2v4H7v-4c0-3.6 1.6-6.9 5-9.2z", "M7 12.5 4 16v3l3-1.5", "M17 12.5l3 3.5v3l-3-1.5", "M10 19.5V21", "M14 19.5V21"], t: [12, 10, 1.8] },
+  api: { kat: "acara", kata: "fire trending populer hangat streak", d: ["M12 3c.5 3.4 6 5.2 6 10.8a6 6 0 0 1-12 0c0-2.3 1-4 2.4-5.2.3 1.6 1 2.4 2 2.7C10 8.4 10.5 5.3 12 3z"], t: [12, 15.6, 1.7] },
+
+  // ---------- Tambahan 1.20: obrolan dan panggilan ----------
+  mikrofon: { kat: "komunikasi", kata: "mic rekam suara", d: [k(9, 2.8, 6, 11, 3), "M5.5 11.2a6.5 6.5 0 0 0 13 0"], t: [12, 20.6, 1.5] },
+  "mikrofon-mati": { kat: "komunikasi", kata: "mic off mute bisu", d: ["M9 9v1.8a3 3 0 0 0 4.9 2.3", "M15 10V5.8a3 3 0 0 0-5.7-1.3", "M5.5 11.2a6.5 6.5 0 0 0 10.3 5.3", "M18.5 11.2c0 1-.2 1.9-.6 2.7", "M3.5 3.5l17 17"], t: [12, 20.6, 1.5] },
+  video: { kat: "komunikasi", kata: "video call panggilan rapat meeting", d: [k(2.8, 5.5, 10.8, 13, 4), "M16.9 12 21.2 7.8v8.4z"], t: [8.2, 12, 1.7] },
+  "video-mati": { kat: "komunikasi", kata: "video off kamera mati", d: ["M5.4 5.8a4 4 0 0 0-2.6 3.7v5a4 4 0 0 0 4 4h2.8a4 4 0 0 0 3.6-2.3", "M9.4 5.5a4 4 0 0 1 4.2 4v.6", "M16.9 12 21.2 7.8v8.4z", "M3.5 3.5l17 17"], t: [6.8, 12.4, 1.5] },
+  "tutup-telepon": { kat: "komunikasi", kata: "hang up akhiri panggilan", d: ["M3 13.4C3 11.5 7 9 12 9s9 2.5 9 4.4V16l-5 .8-.8-3.2c-2-.6-4.4-.6-6.4 0L8 16.8 3 16z"] },
+  balas: { kat: "komunikasi", kata: "reply jawab", d: ["M4 10.5h9a7 7 0 0 1 7 6.3", "M9.5 5C8.4 7.5 6.6 9.4 4 10.5c2.6 1.1 4.4 3 5.5 5.5"], t: [20, 19.8, 1.6] },
+  teruskan: { kat: "komunikasi", kata: "forward kirim ulang", d: ["M20 10.5h-9a7 7 0 0 0-7 6.3", "M14.5 5c1.1 2.5 2.9 4.4 5.5 5.5-2.6 1.1-4.4 3-5.5 5.5"], t: [4, 19.8, 1.6] },
+  sebut: { kat: "komunikasi", kata: "mention at tag orang", d: [c(12, 12, 4.2), "M16.2 12v1a2.4 2.4 0 0 0 4.8 0v-1A9 9 0 1 0 4.21 16.5"], t: [7.4, 19.6, 1.7] },
+  tagar: { kat: "komunikasi", kata: "hashtag topik kanal channel", d: ["M10 4 8 20", "M17 4l-2 16", "M4.5 9.3h15.5", "M4 15h8.5"], t: [19, 15, 1.6] },
+  sematkan: { kat: "komunikasi", kata: "pin tempel atas", d: ["M8.8 3.5h6.4l-.9 6.2 3.2 3v2.1H6.5v-2.1l3.2-3z", "M12 14.8v2.4"], t: [12, 20.3, 1.6] },
+  senyum: { kat: "komunikasi", kata: "emoji smile ekspresi", d: [segel(12, 12, 8.8, 0.07), "M8 13.6a4.6 4.6 0 0 0 8 0", "M9 9.2v.7"], t: [15, 9.5, 1.4] },
+  diskusi: { kat: "komunikasi", kata: "forum obrolan grup chat", d: ["M4.5 3.5h9A1.5 1.5 0 0 1 15 5v6a1.5 1.5 0 0 1-1.5 1.5H8l-3.5 3v-3A1.5 1.5 0 0 1 3 11V5a1.5 1.5 0 0 1 1.5-1.5z", "M18.8 8.5A2 2 0 0 1 21 10.5V16a2 2 0 0 1-2 2v3l-3.5-3h-3.3a2 2 0 0 1-1.7-1"], t: [9, 8, 1.5] },
+  jempol: { kat: "komunikasi", kata: "like thumbs up setuju bagus", d: ["M7.8 11 11.8 3.5a2.4 2.4 0 0 1 2.4 2.9L13.5 9.5h4.9a2 2 0 0 1 2 2.4L19 18.7a2 2 0 0 1-2 1.6H7.8z", "M3.8 14.4v5.9"], t: [3.8, 11, 1.5] },
+  "jempol-turun": { kat: "komunikasi", kata: "dislike thumbs down tidak setuju", d: ["M7.8 13 11.8 20.5a2.4 2.4 0 0 0 2.4-2.9L13.5 14.5h4.9a2 2 0 0 0 2-2.4L19 5.3a2 2 0 0 0-2-1.6H7.8z", "M3.8 9.6V3.7"], t: [3.8, 13, 1.5] },
+  bendera: { kat: "status", kata: "flag laporkan report tandai", d: ["M5.5 21V4c4-2 7.5 2 13.5 0v10c-6 2-9.5-2-13.5 0"], t: [12.2, 9, 1.6] },
+  "lonceng-mati": { kat: "status", kata: "bell off bisukan notifikasi", d: ["M6.1 9.8A6 6 0 0 0 6 11v5.5l-1.5 2h11.3", "M8.6 6.1A6 6 0 0 1 18 11v3.2", "M3.5 3.5l17 17"], t: [12, 21, 1.4] },
+
+  // ---------- Tambahan 1.20: menulis dan menyunting ----------
+  urungkan: { kat: "aksi", kata: "undo batalkan kembali", d: ["M4 8.8h11a5.2 5.2 0 0 1 0 10.4", "M8.5 4.3C7.6 6.4 6.1 7.9 4 8.8c2.1.9 3.6 2.4 4.5 4.5"], t: [11.2, 19.2, 1.6] },
+  ulangi: { kat: "aksi", kata: "redo maju lagi", d: ["M20 8.8H9a5.2 5.2 0 0 0 0 10.4", "M15.5 4.3c.9 2.1 2.4 3.6 4.5 4.5-2.1.9-3.6 2.4-4.5 4.5"], t: [12.8, 19.2, 1.6] },
+  gunting: { kat: "aksi", kata: "cut potong scissors", d: [c(6.3, 18, 2.7), c(17.7, 18, 2.7), "M7.9 15.8 17 3.5", "M16.1 15.8 7 3.5"], t: [12, 10.3, 1.3] },
+  tempel: { kat: "aksi", kata: "paste clipboard salinan", d: ["M9 4.5H7A2.5 2.5 0 0 0 4.5 7v11.5A2.5 2.5 0 0 0 7 21h10a2.5 2.5 0 0 0 2.5-2.5V7A2.5 2.5 0 0 0 17 4.5h-2", "M9 3h6v3.5H9z", "M12 12.5v5", "M8.8 14.4c1.4.6 2.5 1.6 3.2 3.1.7-1.5 1.8-2.5 3.2-3.1"], t: [12, 10.2, 1.3] },
+  potong: { kat: "aksi", kata: "crop gambar foto", d: ["M7 2.8V15a2 2 0 0 0 2 2h12.2", "M2.8 7H7", "M11 7h4a2 2 0 0 1 2 2v4", "M17 17v4.2"], t: [12, 12, 1.6] },
+  "garis-bawah": { kat: "aksi", kata: "underline editor", d: ["M7 4v7a5 5 0 0 0 10 0V4", "M5 20.5h10"], t: [18.8, 20.5, 1.5] },
+  judul: { kat: "aksi", kata: "heading huruf besar editor", d: ["M5.5 4.5v15", "M15.5 4.5v15", "M5.5 12h10"], t: [20, 18.2, 1.7] },
+  "rata-kiri": { kat: "aksi", kata: "align left editor", d: ["M4 5h16", "M4 9.7h9", "M4 14.3h14", "M4 19h6"], t: [13.8, 19, 1.5] },
+  "rata-tengah": { kat: "aksi", kata: "align center editor", d: ["M4 5h16", "M8 9.7h8", "M5.5 14.3h13"], t: [12, 19, 1.6] },
+  "rata-kanan": { kat: "aksi", kata: "align right editor", d: ["M4 5h16", "M11 9.7h9", "M6 14.3h14", "M14 19h6"], t: [10.2, 19, 1.5] },
+  tabel: { kat: "aksi", kata: "table kolom baris editor", d: [k(3.5, 4.5, 17, 15.5, 2.5), "M3.5 9.7h17", "M9.5 9.7V20", "M13 14.8h4"], t: [6.5, 14.8, 1.2] },
+  "dokumen-tambah": { kat: "aksi", kata: "new file berkas baru", d: ["M19 11.5v-3L13.5 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4.5", "M13.5 3v5.5H19", "M17.5 15v6", "M14.5 18h6"], t: [9, 13, 1.5] },
+  "folder-tambah": { kat: "aksi", kata: "new folder baru", d: ["M21 12V9.5a2 2 0 0 0-2-2h-7.8L9 5H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h7", "M18 15.5V21", "M15.2 18.2h5.6"], t: [7.4, 12, 1.5] },
+
+  // ---------- Tambahan 1.20: perangkat dan jendela desktop ----------
+  laptop: { kat: "perangkat", kata: "notebook komputer jinjing", d: [k(4.5, 4.5, 15, 10.5, 2), "M2.8 19h13"], t: [19.4, 19, 1.7] },
+  tablet: { kat: "perangkat", kata: "ipad tab layar sentuh", d: [k(4.5, 2.8, 15, 18.4, 2.5), "M10 6.2h4"], t: [12, 17.6, 1.5] },
+  "jam-tangan": { kat: "perangkat", kata: "smartwatch watch", d: [c(12, 12, 5.8), "M8.8 7.2 9.5 2.8h5l.7 4.4", "M8.8 16.8l.7 4.4h5l.7-4.4", "M12 9.4V12"], t: [13.6, 13.2, 1.2] },
+  tv: { kat: "perangkat", kata: "televisi smart tv", d: [k(3, 7.5, 18, 12.5, 2.5), "M8 3.2l4 4.3 4-4.3", "M7 16h6"], t: [17, 16, 1.5] },
+  "papan-ketik": { kat: "perangkat", kata: "keyboard pintasan shortcut", d: [k(2.8, 6, 18.4, 12, 2.5), "M6.8 10.2h.01", "M10.3 10.2h.01", "M13.8 10.2h.01", "M8.5 14.2h7"], t: [17.3, 10.2, 1.3] },
+  tetikus: { kat: "perangkat", kata: "mouse klik", d: [k(6, 3, 12, 18, 6), "M6 11.5h12"], t: [12, 7.3, 1.5] },
+  "pelantang-kepala": { kat: "perangkat", kata: "headphone headset dukungan musik", d: ["M3.8 15.5v-3.2a8.2 8.2 0 0 1 16.4 0v3.2", k(2.8, 14, 4.4, 6.5, 1.8), "M18.2 14h1.2a1.8 1.8 0 0 1 1.8 1.8v1.7a3 3 0 0 1-3 3h-2.4", "M16.8 14v3.5"], t: [13, 20.5, 1.5] },
+  baterai: { kat: "perangkat", kata: "battery daya", d: [k(2.8, 7.5, 15, 9, 2.5), "M6.5 11v2", "M10 11v2"], t: [20.8, 12, 1.5] },
+  "baterai-isi": { kat: "perangkat", kata: "charging isi daya", d: ["M7 7.5H5.3A2.5 2.5 0 0 0 2.8 10v4a2.5 2.5 0 0 0 2.5 2.5h.9", "M13.6 7.5h1.7a2.5 2.5 0 0 1 2.5 2.5v4a2.5 2.5 0 0 1-2.5 2.5h-2.2", "M10.8 7 7.6 12.2h4.8L9.2 17.4"], t: [20.8, 12, 1.5] },
+  jendela: { kat: "perangkat", kata: "window aplikasi desktop", d: [k(3, 4, 18, 16, 2.5), "M3 9.2h18", "M10 6.6h7.5"], t: [6.6, 6.6, 1.1] },
+  "jendela-kecilkan": { kat: "perangkat", kata: "minimize window", d: ["M5 17h9.5"], t: [18.6, 17, 1.6] },
+  "jendela-besarkan": { kat: "perangkat", kata: "maximize window", d: ["M5 11.5V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-4.5"], t: [7.2, 16.8, 2] },
+  "jendela-pulihkan": { kat: "perangkat", kata: "restore window", d: [k(4, 9, 11, 11, 2.2), "M9 5.2A2.2 2.2 0 0 1 10.8 4h7A2.2 2.2 0 0 1 20 6.2v7a2.2 2.2 0 0 1-1.2 1.9"], t: [9.5, 14.5, 1.6] },
+  "bilah-samping": { kat: "perangkat", kata: "sidebar panel menu", d: [k(3, 4, 18, 16, 2.5), "M10 4v16", "M14 9h3.5", "M14 13h2"], t: [6.5, 9, 1.2] },
+  "keluar-layar-penuh": { kat: "perangkat", kata: "exit fullscreen kecilkan", d: ["M9.5 4v3.5a2 2 0 0 1-2 2H4", "M14.5 4v3.5a2 2 0 0 0 2 2H20", "M20 14.5h-3.5a2 2 0 0 0-2 2V20", "M4 14.5h3.5a2 2 0 0 1 2 2V20"], t: [12, 12, 1.4] },
+  pasang: { kat: "perangkat", kata: "install aplikasi apk pwa", d: ["M17.5 8.5V5a2.2 2.2 0 0 0-2.2-2.2H7.2A2.2 2.2 0 0 0 5 5v14a2.2 2.2 0 0 0 2.2 2.2h8.1a2.2 2.2 0 0 0 2.2-2.2v-.5", "M17.5 13.5H11", "M14.2 10c-.7 1.6-1.8 2.8-3.4 3.5 1.6.7 2.7 1.9 3.4 3.5"], t: [20.8, 13.5, 1.5] },
+
+  // ---------- Tambahan 1.20: media ----------
+  "lewati-maju": { kat: "tema", kata: "skip next lagu berikutnya", d: ["M5 5.5v13l9-6.5z", "M18.5 5.5v9"], t: [18.5, 18, 1.6] },
+  "lewati-mundur": { kat: "tema", kata: "skip previous lagu sebelumnya", d: ["M19 5.5v13L10 12z", "M5.5 5.5v9"], t: [5.5, 18, 1.6] },
+  acak: { kat: "tema", kata: "shuffle random", d: ["M3.5 7H6c5 0 5.5 10 11 10h3", "M3.5 17H6c1.6 0 2.7-1 3.6-2.4", "M17.3 4c.7 1.4 1.8 2.4 3.2 3-1.4.6-2.5 1.6-3.2 3", "M17.3 14c.7 1.4 1.8 2.4 3.2 3-1.4.6-2.5 1.6-3.2 3"], t: [15, 8, 1.6] },
+  "putar-ulang": { kat: "tema", kata: "repeat loop ulang lagu", d: ["M4 12.5V10a4 4 0 0 1 4-4h11.5", "M16.2 2.8c.7 1.5 1.8 2.6 3.3 3.2-1.5.6-2.6 1.7-3.3 3.2", "M20 11.5V14a4 4 0 0 1-4 4H4.5", "M7.8 14.8C7.1 16.3 6 17.4 4.5 18c1.5.6 2.6 1.7 3.3 3.2"], t: [12, 12, 1.6] },
+  galeri: { kat: "tema", kata: "gallery album foto", d: [k(3, 7, 14, 13.5, 2.5), "M7.5 3.5H18a3 3 0 0 1 3 3v9.5", "M3.5 17.5l3.8-3.8 3 3 1.7-1.7 4 4"], t: [12.6, 11, 1.4] },
+  musik: { kat: "tema", kata: "music lagu audio nada", d: ["M9 17.5V5.5l10-2v12", c(6.5, 17.5, 2.5)], t: [16.8, 15.7, 2.6] },
+  "palet-warna": { kat: "tema", kata: "palette warna desain color", d: ["M12 3a9 9 0 1 0 0 18c1.6 0 2.2-1 1.8-2.2-.5-1.6.4-2.8 2.2-2.8h2a3.3 3.3 0 0 0 3-3.4C21 7 17 3 12 3z", "M8.6 8.6h.01", "M7.4 13.2h.01"], t: [14.6, 8, 1.6] },
+  kuas: { kat: "tema", kata: "brush lukis desain", d: ["M20 4c-5 2-9 5.4-11 9.5l2.5 2.5C15.6 14 18.6 9.5 20 4z", "M8.5 14.5c-2.4-.2-3.7 1.2-3.8 3-.1 1.4-.6 2.3-1.7 3 3.6.8 7.4-.2 7.5-3.8"], t: [16.6, 18.6, 1.6] },
+
+  // ---------- Tambahan 1.20: developer dan keamanan ----------
+  cabang: { kat: "data", kata: "git branch versi kode", d: [c(6.5, 5.5, 2.3), c(6.5, 18.5, 2.3), "M6.5 7.8v8.4", "M17.5 10c0 3.4-3 4.2-6.5 4.5-2.6.2-4.5.8-4.5 1.7"], t: [17.5, 6.4, 2.5] },
+  gabung: { kat: "data", kata: "git merge pull request", d: [c(6.5, 5.5, 2.3), c(6.5, 18.5, 2.3), "M6.5 7.8v8.4", "M6.5 8c.6 4.3 3.8 6.5 8 6.5"], t: [17.8, 14.5, 2.5] },
+  kutu: { kat: "data", kata: "bug error masalah debug", d: ["M8 9.5h8v5a4 4 0 0 1-8 0z", "M9 9.5V8a3 3 0 0 1 6 0v1.5", "M3.8 7.5 8 10.4", "M20.2 7.5 16 10.4", "M3.2 14.5H8", "M20.8 14.5H16", "M4.5 21l4.2-3.6", "M19.5 21l-4.2-3.6"], t: [12, 13.6, 1.4] },
+  webhook: { kat: "data", kata: "hook integrasi callback api", d: [c(12, 6, 2.7), c(5.7, 17.5, 2.7), "M10.6 8.4 7 15.1", "M13.4 8.4l3.2 6", "M8.4 17.5h6.6"], t: [18.3, 17.5, 2.7] },
+  "sidik-jari": { kat: "data", kata: "fingerprint biometrik", d: ["M4 15.5c.4-1.2.5-2.3.5-3.5a7.5 7.5 0 0 1 13.2-4.9", "M19.4 10.7c.2 2 .1 3.9-.2 5.8", "M7.2 19c.6-2.2.8-4.5.8-7a4 4 0 0 1 8 0c0 2.8-.3 5.5-1.1 8", "M12 15c-.1 2-.4 4-1.1 6"], t: [12, 11.8, 1.4] },
+  wajah: { kat: "data", kata: "face id biometrik verifikasi muka", d: ["M3.5 8.8A5.3 5.3 0 0 1 8.8 3.5", "M15.2 3.5a5.3 5.3 0 0 1 5.3 5.3", "M20.5 15.2a5.3 5.3 0 0 1-5.3 5.3", "M8.8 20.5a5.3 5.3 0 0 1-5.3-5.3", "M9 9.6v1.2", "M8.6 14.6c2 1.9 4.8 1.9 6.8 0"], t: [15, 10.2, 1.4] },
+
   // ---------- Khas FUSIONIFY ----------
   segel: { kat: "khas", kata: "fusionify logo lencana badge", d: [segel(12, 12, 8.6, 0.1)], t: [12, 12, 2] },
   "titik-i": { kat: "khas", kata: "fusionify i huruf", d: ["M12 10.5v9"], t: [12, 5.2, 2.2] },
   fusi: { kat: "khas", kata: "fuse ideas gabung kolaborasi", d: [c(9, 12, 5.8), c(15, 12, 5.8)], t: [12, 12, 1.6] },
+  stiker: { kat: "khas", kata: "sticker tempel lepas stiker hidup", d: ["M20.98 12.6A9 9 0 1 0 12.6 20.98C12.6 16.4 16.4 12.6 20.98 12.6z", "M20.98 12.6 12.6 20.98"], t: [8.8, 9.4, 1.7] },
   progres: { kat: "khas", kata: "build progress tangga naik tumbuh", d: ["M3.5 20.5h4.5V16h4.5v-4.5h4.5V7"], t: [17, 3.8, 1.8] },
   maskot: { kat: "khas", kata: "kepala karakter fusionify", d: [c(12, 13.5, 7.5), "M4.8 11.6c2.8 0 4.8-1.4 5.8-3.6 1 2.2 4 3.6 8.6 3.6", "M12 6c-.7-1.5-.1-2.8 1.4-3.3", "M9.4 14.4v1.2", "M14.6 14.4v1.2"], t: [15.2, 2.9, 1.3] },
 };
@@ -219,4 +317,4 @@ export const SOSMED = {
   github: "siGithub", discord: "siDiscord", shopee: "siShopee", "google-play": "siGoogleplay",
 };
 
-export const KATEGORI = { navigasi: "Navigasi", aksi: "Aksi", status: "Status", komunikasi: "Komunikasi", dasbor: "Dasbor", data: "Data dan teknis", tema: "Tema dan media", khas: "Khas FUSIONIFY", sosmed: "Media sosial" };
+export const KATEGORI = { navigasi: "Navigasi", aksi: "Aksi", status: "Status", komunikasi: "Komunikasi", dasbor: "Dasbor", toko: "Toko dan pembayaran", acara: "Kampus dan acara", perangkat: "Perangkat dan jendela", data: "Data dan teknis", tema: "Tema dan media", khas: "Khas FUSIONIFY", sosmed: "Media sosial" };

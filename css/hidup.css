@@ -49,6 +49,7 @@ html.fy-geser { overflow-x: hidden; }
 .bekas button { flex: none; min-height: calc(44 * var(--u)); padding: 0 calc(14 * var(--u)); border: 0; border-radius: 999px; background: none; color: var(--text-blue-deep); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: calc(4 * var(--u)); cursor: pointer; }
 .bekas button:hover { background: var(--surface); }
 .bekas button:focus-visible { outline: calc(3 * var(--u)) solid var(--blue-light); outline-offset: calc(1 * var(--u)); }
+.list.divided .bekas { margin: calc(6 * var(--u)) calc(16 * var(--u)); }
 td.bekas-sel { padding: calc(6 * var(--u)); }
 
 /* =========================================================
