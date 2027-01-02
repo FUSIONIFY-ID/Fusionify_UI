@@ -142,6 +142,7 @@ Bahasa gerak FUSIONIFY. Keadaan dibaca dari cara stikernya menempel, jadi tetap 
 
 - Satu titik per layar. Kalau dua hal minta perhatian bersamaan, yang salah didahulukan.
 - Kelopak pertama terisi begitu ada kemajuan, kelopak ke-12 hanya kalau benar-benar selesai.
+- Di HP, perpindahannya juga **terasa**: getar pendek saat stiker menempel di tempat baru, saat tarikan cukup untuk melepas, dan saat proses berhasil atau gagal. Jangan menambah getar untuk hal lain (menggulir, membuka layar, notifikasi biasa).
 - Stiker yang berpindah terangkat sedikit (skala 1,08 dan miring 3 derajat), selesai dalam 0,4 detik. Bekasnya hilang dalam 0,6 detik.
 - Mode kurangi gerakan: semua langsung di posisi akhir, artinya tetap sama.
 - Gaya `tenang` dan `teknis` boleh memakai Stiker Hidup; garis dan bayangannya ikut token gaya itu.
@@ -193,6 +194,7 @@ Satu sistem, lima rasa. Warna, huruf, ikon, logo, dan komponen sama; yang beruba
 - Pemotong foto profil: jendela dengan area kotak bermotif papan catur, lingkaran putus-putus putih sebagai batas potong, slider zoom, tombol putar. Pratinjau foto bulat bergaris stiker.
 - Android (Compose) memakai komponen jadi di `native/`, dengan aturan dan bentuk yang sama.
 - Windows dan Linux memakai komponen yang sama dari `native/`, lihat "Aplikasi desktop".
+- iPhone dan iPad juga memakai komponen dari `native/`. Bentuknya tetap FUSIONIFY, yang ikut iOS: papan ketik, pantulan saat menggulir, area poni dan garis bawah, serta getaran.
 - Aplikasi native lain memakai token dari `tokens/` dengan tampilan yang sama: garis 2px, bayangan pejal tanpa blur, huruf yang sama.
 
 ## Aplikasi desktop

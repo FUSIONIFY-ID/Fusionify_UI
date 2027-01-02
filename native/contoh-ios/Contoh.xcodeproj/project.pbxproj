@@ -1,0 +1,297 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+		FD0000000000000000000008 /* Contoh.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Contoh.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FD0000000000000000000009 /* Uji.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Uji.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		FD0000000000000000000030 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		FD0000000000000000000004 /* Aplikasi */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Aplikasi; sourceTree = "<group>"; };
+		FD0000000000000000000005 /* Uji */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Uji; sourceTree = "<group>"; };
+		FD0000000000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				FD0000000000000000000004,
+				FD0000000000000000000005,
+				FD0000000000000000000030,
+				FD0000000000000000000003,
+			);
+			sourceTree = "<group>";
+		};
+		FD0000000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				FD0000000000000000000008,
+				FD0000000000000000000009,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		FD0000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				TargetAttributes = {
+					FD0000000000000000000007 = {
+						TestTargetID = FD0000000000000000000006;
+					};
+				};
+			};
+			buildConfigurationList = FD0000000000000000000021;
+			developmentRegion = id;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				id,
+				en,
+				Base,
+			);
+			mainGroup = FD0000000000000000000002;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = FD0000000000000000000003;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				FD0000000000000000000006,
+				FD0000000000000000000007,
+			);
+		};
+		FD000000000000000000002B = {
+			isa = PBXContainerItemProxy;
+			containerPortal = FD0000000000000000000001;
+			proxyType = 1;
+			remoteGlobalIDString = FD0000000000000000000006;
+			remoteInfo = Contoh;
+		};
+		FD000000000000000000002A = {
+			isa = PBXTargetDependency;
+			target = FD0000000000000000000006;
+			targetProxy = FD000000000000000000002B;
+		};
+		FD000000000000000000000A /* Bangun isi Kotlin */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			name = "Bangun isi Kotlin";
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "if [ \"$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED\" = \"YES\" ]; then exit 0; fi\nset -e\ncd \"$SRCROOT/..\"\n./gradlew :contoh:embedAndSignAppleFrameworkForXcode\n";
+		};
+		FD0000000000000000000011 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FD0000000000000000000012 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FD0000000000000000000013 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FD0000000000000000000014 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FD0000000000000000000015 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FD0000000000000000000016 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FD0000000000000000000006 /* Contoh */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FD0000000000000000000022;
+			buildPhases = (
+				FD000000000000000000000A,
+				FD0000000000000000000011,
+				FD0000000000000000000012,
+				FD0000000000000000000013,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				FD0000000000000000000004,
+			);
+			name = Contoh;
+			productName = Contoh;
+			productReference = FD0000000000000000000008;
+			productType = "com.apple.product-type.application";
+		};
+		FD0000000000000000000007 /* Uji */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FD0000000000000000000023;
+			buildPhases = (
+				FD0000000000000000000014,
+				FD0000000000000000000015,
+				FD0000000000000000000016,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				FD000000000000000000002A,
+			);
+			fileSystemSynchronizedGroups = (
+				FD0000000000000000000005,
+			);
+			name = Uji;
+			productName = Uji;
+			productReference = FD0000000000000000000009;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		FD0000000000000000000024 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		FD0000000000000000000025 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		FD0000000000000000000026 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../contoh/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
+				);
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "FUSIONIFY UI";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				OTHER_LDFLAGS = "$(inherited) -framework IsiContoh";
+				PRODUCT_BUNDLE_IDENTIFIER = id.fusionify.ui.contoh;
+				PRODUCT_NAME = Contoh;
+			};
+			name = Debug;
+		};
+		FD0000000000000000000027 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../contoh/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
+				);
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "FUSIONIFY UI";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				OTHER_LDFLAGS = "$(inherited) -framework IsiContoh";
+				PRODUCT_BUNDLE_IDENTIFIER = id.fusionify.ui.contoh;
+				PRODUCT_NAME = Contoh;
+			};
+			name = Release;
+		};
+		FD0000000000000000000028 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = id.fusionify.ui.contoh.uji;
+				PRODUCT_NAME = Uji;
+				TEST_TARGET_NAME = Contoh;
+			};
+			name = Debug;
+		};
+		FD0000000000000000000029 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = id.fusionify.ui.contoh.uji;
+				PRODUCT_NAME = Uji;
+				TEST_TARGET_NAME = Contoh;
+			};
+			name = Release;
+		};
+		FD0000000000000000000021 /* Proyek */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FD0000000000000000000024 /* Debug */,
+				FD0000000000000000000025 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FD0000000000000000000022 /* Contoh */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FD0000000000000000000026 /* Debug */,
+				FD0000000000000000000027 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FD0000000000000000000023 /* Uji */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FD0000000000000000000028 /* Debug */,
+				FD0000000000000000000029 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+	};
+	rootObject = FD0000000000000000000001;
+}

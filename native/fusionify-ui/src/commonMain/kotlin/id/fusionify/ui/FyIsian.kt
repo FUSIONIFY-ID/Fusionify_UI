@@ -34,12 +34,14 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -112,9 +114,9 @@ fun FyKolomCari(nilai: String, onUbah: (String) -> Unit, petunjuk: String, modif
 
 @Composable
 private fun BarisPilih(nyala: Boolean, onUbah: (Boolean) -> Unit, peran: Role, label: String, ket: String?, modifier: Modifier, aktif: Boolean, kontrolDulu: Boolean, kontrol: @Composable () -> Unit) {
-    val sumber = remember { MutableInteractionSource() }
+    val sumber = remember { MutableInteractionSource() }; val getar = LocalHapticFeedback.current
     Row(
-        modifier.alpha(if (aktif) 1f else 0.5f).toggleable(nyala, sumber, null, aktif, peran, onUbah).tangan(aktif).fyFokus(sumber, 12.dp).defaultMinSize(minHeight = 52.dp).padding(vertical = 6.dp),
+        modifier.alpha(if (aktif) 1f else 0.5f).toggleable(nyala, sumber, null, aktif, peran) { getar.performHapticFeedback(if (it) HapticFeedbackType.ToggleOn else HapticFeedbackType.ToggleOff); onUbah(it) }.tangan(aktif).fyFokus(sumber, 12.dp).defaultMinSize(minHeight = 52.dp).padding(vertical = 6.dp),
         Arrangement.spacedBy(14.dp), Alignment.CenterVertically,
     ) {
         if (kontrolDulu) kontrol()

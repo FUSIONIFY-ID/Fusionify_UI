@@ -18,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateMapOf
@@ -32,8 +33,10 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalAccessibilityManager
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
@@ -113,6 +116,10 @@ fun <K : Any> FyBarisLepas(keadaan: FyLepas<K>, kunci: K, nama: String, modifier
         }
         return
     }
+    val getar = LocalHapticFeedback.current
+    // Terasa sekali saat tarikannya sudah cukup jauh untuk melepas stikernya
+    val cukup by remember { derivedStateOf { x.value > min(lebar * 0.32f, 600f) } }
+    LaunchedEffect(cukup) { if (cukup) getar.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate) }
     val lepas: () -> Unit = { scope.launch { if (!diam) terbang.animateTo(1f, tween(300, easing = FastOutLinearInEasing)); keadaan.lepas(kunci, detik) } }
     Box(
         modifier.fillMaxWidth().onSizeChanged { lebar = it.width.toFloat() }

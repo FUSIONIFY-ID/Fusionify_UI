@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.27.0 · 2 Januari 2027
+
+**iPhone dan iPad**: komponen dan aplikasi contoh yang sama sekarang jalan di iOS (`native/`, tahap 4 Stiker Hidup).
+
+- Aplikasi Xcode tipis di `native/contoh-ios`; semua layarnya dari kode bersama. Bar bawah di iPhone, rel di iPad tegak, sidebar di iPad mendatar.
+- `FyTemaPerangkat`: jam, baterai, dan papan ketik iPhone ikut tema yang dipilih di aplikasi.
+- "Kurangi Gerakan" ikut pengaturan iPhone dan langsung berubah tanpa membuka ulang aplikasi.
+- **Stiker Hidup sekarang terasa di tangan** (iPhone dan Android): getar pendek saat sakelar, centang, atau segmen berpindah, saat tarikan sudah cukup untuk melepas baris, dan saat proses berhasil atau gagal.
+- Pintasan di aplikasi contoh juga menerima Cmd untuk papan ketik iPad.
+- Rel dan sidebar mulai di bawah bilah status, jadi garisnya tidak lagi memotong tanggal di iPad dan tablet.
+- Workflow Native memakai aplikasinya di simulator iPhone dan iPad (sentuh, ketik, geser, putar), memotretnya, lalu membangun `.ipa` tanpa tanda tangan.
+
 ## 1.26.0 · 2 Januari 2027
 
 **Windows dan Linux**: komponen dan aplikasi contoh yang sama dengan Android sekarang jalan di desktop (`native/`, tahap 3 Stiker Hidup).

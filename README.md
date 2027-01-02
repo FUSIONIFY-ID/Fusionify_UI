@@ -77,7 +77,7 @@ Mode gelap otomatis mengikuti sistem. Tambahkan tombol `<button class="icon-btn 
 ## Aplikasi HP (web HP, PWA, iOS, Android)
 
 - **Isinya HTML** (PWA, Capacitor, WebView): mulai dari `templates/app-mobile.html` dan tempel `snippets/pwa-head.html`. Semua komponen HP ada: app bar, navigation bar bawah, rail tablet, FAB, bottom sheet, side sheet, carousel, slider, date/time picker, tooltip, snackbar, chip filter, list, skeleton. Katalognya di `templates/komponen.html`. Template siap pakai: `app-mobile.html` (beranda), `chat.html` (pesan), `acara.html` (detail acara), `auth/verifikasi.html` (kode OTP).
-- **Android, Windows, dan Linux (Compose)**: komponen jadi dan aplikasi contoh di `native/` (Android sejak 1.22.0, desktop sejak 1.26.0). Panduan: `native/README.md`. Kode yang sama akan dipakai untuk iPhone.
+- **Android, iPhone, Windows, dan Linux (Compose)**: komponen jadi dan aplikasi contoh di `native/` (Android sejak 1.22.0, desktop sejak 1.26.0, iPhone dan iPad sejak 1.27.0). Panduan: `native/README.md`.
 - **Native** (Flutter, SwiftUI, Jetpack Compose, React Native, Android Kotlin/Java dengan XML): pakai token di `tokens/` beserta huruf TTF. File Flutter sudah dicek dengan `flutter analyze` dan `flutter build`. Panduan lengkap di `tokens/README.md`.
 
 ## Library Figma
@@ -145,7 +145,7 @@ Menjalankan sebagian: `npm test -- kursor` (nama file mengandung kata itu). Peme
 | `js/` | `motion.js` (`initFusionify`, web publik), `app.js` (`initApp`, aplikasi), `controls.js` (`initControls`, `snackbar`), `hidup.js` (Stiker Hidup: `kerjakan`, `titik`), `lisensi.js` (kunci domain), `theme.js` (terang/gelap), `seal.js` (`seal`, `SEAL_PATH`) |
 | `snippets/` | Potongan HTML wajib: head, sprite SVG, kursor/toast/tirai, plus `pwa-head.html` dan `manifest.webmanifest` untuk aplikasi HP, dan `seo-head.html` (blok SEO halaman publik) |
 | `seo/` | Paket SEO, GEO, AIO, AEO: contoh `robots.txt` (bot AI diizinkan), `sitemap.xml` dengan hreflang, `llms.txt`, dan panduan langkah di luar kode |
-| `native/` | Komponen Android, Windows, dan Linux siap pakai (Kotlin, Compose Multiplatform) dan aplikasi contohnya |
+| `native/` | Komponen Android, iPhone, Windows, dan Linux siap pakai (Kotlin, Compose Multiplatform) dan aplikasi contohnya |
 | `tokens/` | Token dan huruf untuk aplikasi native (Flutter, SwiftUI, Compose, React Native, Android XML untuk Kotlin/Java) |
 | `fonts/` | Afacad Flux, Sansation, Caveat, Exo 2 (woff2, OFL) |
 | `brand/` | Segel Fi, wordmark, emblem, logo horizontal/vertikal/legacy, versi putih polos satu warna, ikon aplikasi (`app-icons/`) |

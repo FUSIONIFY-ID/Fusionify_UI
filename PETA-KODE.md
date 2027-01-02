@@ -668,4 +668,15 @@ Uji: `KomponenTest.kt` (komponen), `AplikasiTest.kt` (alur aplikasi contoh, huru
 | `contoh/Kendali.kt` | Keadaan aplikasi contoh, pintasan, dan isi palet |
 | `contoh-desktop/` | `Utama.kt` (`--foto`, `--layar`, `--gelap`, `--bingkai-sistem`), ikon `.ico`/`.png` |
 
-Temuan: jendela tanpa bingkai yang dimaksimalkan lewat sistem menutupi taskbar di Windows, jadi "Penuhi layar" menghitung area kerjanya sendiri. `resizable = false` bersamaan dengan mengubah ukuran membuat ukurannya tidak ikut di X11. Uji: `DesktopTest.kt`; gerakan jendela diuji tangan di Xvfb + openbox dengan `xdotool`.
+### Tambahan 1.27.0: iPhone dan iPad
+
+| File | Isi |
+| --- | --- |
+| `iosMain/Perangkat.ios.kt` | "Kurangi Gerakan", sifat lembar bawah, `FyTemaPerangkat` |
+| `contoh/src/iosMain/PengendaliContoh.kt` | Pintu masuk dari Swift (`--layar`, `--gelap`) |
+| `contoh-ios/` | Proyek Xcode, `Aplikasi/ContohApp.swift`, `Uji/UjiAplikasi.swift` (uji sentuh), `uji.sh` |
+| `FyTombol.kt`, `FyIsian.kt`, `FyNavigasi.kt`, `FyLepas.kt` | Getaran lewat `LocalHapticFeedback` |
+
+Temuan iOS: di simulator GitHub, 1 dari sekitar 170 sentuhan dan 1 dari sekitar 50 pengisian formulir pernah hilang tanpa sebab yang pasti (2 Januari 2027). Percobaan khusus 90 kali buka dan sentuh: semuanya sampai dan ditanggapi. `Jejak` di `ContohApp.swift` (hanya build Debug) mencatat sentuhan yang benar-benar diterima, jadi kalau muncul lagi ketahuan di sisi mana.
+
+Temuan desktop: jendela tanpa bingkai yang dimaksimalkan lewat sistem menutupi taskbar di Windows, jadi "Penuhi layar" menghitung area kerjanya sendiri. `resizable = false` bersamaan dengan mengubah ukuran membuat ukurannya tidak ikut di X11. Uji: `DesktopTest.kt`; gerakan jendela diuji tangan di Xvfb + openbox dengan `xdotool`.

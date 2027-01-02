@@ -29,10 +29,13 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.hapticfeedback.HapticFeedback
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -71,7 +74,7 @@ internal fun Modifier.fyFokus(sumber: MutableInteractionSource, sudut: Dp, jarak
  * ```
  */
 @Stable
-class FyKerja internal constructor(private val titik: FyTitik?) {
+class FyKerja internal constructor(private val titik: FyTitik?, private val getar: HapticFeedback? = null) {
     var sibuk by mutableStateOf(false); private set
     internal var kelopak by mutableIntStateOf(0)
     internal val sasaran = FySasaran().apply { diSegel = true }
@@ -92,17 +95,17 @@ class FyKerja internal constructor(private val titik: FyTitik?) {
                 launch { repeat(2) { withFrameNanos { } }; titik?.ke(sasaran) }
                 try {
                     val h = tugas { n, dari -> pasti = true; kelopak = fyKelopak(n, dari) }
-                    putar.cancel(); kelopak = 12; delay(180)
+                    putar.cancel(); kelopak = 12; getar?.performHapticFeedback(HapticFeedbackType.Confirm); delay(180)
                     if (hasil != null && titik != null) { titik.ke(hasil); delay(620) }
                     h
                 } finally { putar.cancel() }
             }
-        } catch (e: CancellationException) { throw e } catch (e: Throwable) { gagal = true; throw e } finally { sibuk = false; titik?.selesai(gagal) }
+        } catch (e: CancellationException) { throw e } catch (e: Throwable) { gagal = true; getar?.performHapticFeedback(HapticFeedbackType.Reject); throw e } finally { sibuk = false; titik?.selesai(gagal) }
     }
 }
 
 @Composable
-fun rememberFyKerja(): FyKerja { val t = LocalFyTitik.current; return remember(t) { FyKerja(t) } }
+fun rememberFyKerja(): FyKerja { val t = LocalFyTitik.current; val g = LocalHapticFeedback.current; return remember(t, g) { FyKerja(t, g) } }
 
 @Composable
 private fun warnaRupa(rupa: FyRupa): Pair<Color, Color> = FyTema.warna.let { w -> when (rupa) { FyRupa.Utama -> w.blue to w.onDark; FyRupa.Garis -> w.card to w.ink; FyRupa.Bahaya -> w.dangerFill to w.onDark } }
