@@ -114,7 +114,7 @@ fun FyKolomCari(nilai: String, onUbah: (String) -> Unit, petunjuk: String, modif
 private fun BarisPilih(nyala: Boolean, onUbah: (Boolean) -> Unit, peran: Role, label: String, ket: String?, modifier: Modifier, aktif: Boolean, kontrolDulu: Boolean, kontrol: @Composable () -> Unit) {
     val sumber = remember { MutableInteractionSource() }
     Row(
-        modifier.alpha(if (aktif) 1f else 0.5f).toggleable(nyala, sumber, null, aktif, peran, onUbah).fyFokus(sumber, 12.dp).defaultMinSize(minHeight = 52.dp).padding(vertical = 6.dp),
+        modifier.alpha(if (aktif) 1f else 0.5f).toggleable(nyala, sumber, null, aktif, peran, onUbah).tangan(aktif).fyFokus(sumber, 12.dp).defaultMinSize(minHeight = 52.dp).padding(vertical = 6.dp),
         Arrangement.spacedBy(14.dp), Alignment.CenterVertically,
     ) {
         if (kontrolDulu) kontrol()

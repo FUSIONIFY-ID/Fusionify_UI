@@ -50,8 +50,10 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.Role
@@ -69,15 +71,15 @@ import id.fusionify.ui.aset.Res
 import id.fusionify.ui.aset.*
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.DrawableResource
-import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.imageResource
 
 /** Kartu stiker. Dengan [onClick] kartunya bisa ditekan dan menempel rata saat disentuh. */
 @Composable
 fun FyKartu(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, warna: Color = FyTema.warna.card, sudut: Dp = FySudut.m, jatuh: Dp = if (onClick != null) 5.dp else 4.dp, isi: Color = Color.Unspecified, content: @Composable BoxScope.() -> Unit) {
     val sumber = remember { MutableInteractionSource() }; val ditekan by sumber.collectIsPressedAsState()
-    val tekan by animateFloatAsState(if (ditekan) 1f else 0f, tween(90))
+    val tekan by tinggiStiker(sumber, ditekan, onClick != null)
     CompositionLocalProvider(LocalFyWarnaIsi provides isi.takeOrElse { FyTema.warna.ink }) {
-        Box(modifier.then(if (onClick != null) Modifier.clickable(sumber, null, role = Role.Button, onClick = onClick).fyFokus(sumber, sudut) else Modifier).fyStiker(warna, sudut, jatuh) { tekan }, content = content)
+        Box(modifier.then(if (onClick != null) Modifier.clickable(sumber, null, role = Role.Button, onClick = onClick).tangan().fyFokus(sumber, sudut) else Modifier).fyStiker(warna, sudut, jatuh) { tekan }, content = content)
     }
 }
 
@@ -102,7 +104,7 @@ fun FyLabelContoh(modifier: Modifier = Modifier, teks: String = "Data contoh") =
 @Composable
 fun FyChipPilih(teks: String, terpilih: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val w = FyTema.warna; val sumber = remember { MutableInteractionSource() }
-    Box(modifier.selectable(terpilih, sumber, null, role = Role.Checkbox, onClick = onClick).fyFokus(sumber, 99.dp).padding(vertical = 4.dp)
+    Box(modifier.selectable(terpilih, sumber, null, role = Role.Checkbox, onClick = onClick).tangan().fyFokus(sumber, 99.dp).padding(vertical = 4.dp)
         .drawBehind { kotakStiker(if (terpilih) w.blue else w.card, w.edge, 99.dp) }.defaultMinSize(minHeight = 40.dp).padding(horizontal = 15.dp), Alignment.Center) {
         FyTeks(teks, gaya = FyTema.teks.kecil, warna = if (terpilih) w.onDark else w.ink, maksBaris = 1)
     }
@@ -117,7 +119,7 @@ fun FyLencana(jumlah: Int, modifier: Modifier = Modifier) = Box(modifier.backgro
 @Composable
 fun FyTombolTeks(teks: String, onClick: () -> Unit, modifier: Modifier = Modifier, warna: Color = FyTema.warna.textBlueDeep) {
     val sumber = remember { MutableInteractionSource() }
-    Box(modifier.clickable(sumber, null, role = Role.Button, onClick = onClick).fyFokus(sumber, 12.dp).defaultMinSize(48.dp, 48.dp).padding(horizontal = 10.dp), Alignment.Center) {
+    Box(modifier.clickable(sumber, null, role = Role.Button, onClick = onClick).tangan().fyFokus(sumber, 12.dp).defaultMinSize(48.dp, 48.dp).padding(horizontal = 10.dp), Alignment.Center) {
         FyTeks(teks, gaya = FyTema.teks.kecil.copy(fontWeight = FyTema.teks.tebal.fontWeight, textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline), warna = warna, maksBaris = 1)
     }
 }
@@ -166,7 +168,7 @@ enum class FyPose(internal val gambar: DrawableResource) {
 }
 
 @Composable
-fun FyMaskot(pose: FyPose, modifier: Modifier = Modifier, tinggi: Dp = 160.dp, ket: String? = null) = Image(painterResource(pose.gambar), ket, modifier.height(tinggi))
+fun FyMaskot(pose: FyPose, modifier: Modifier = Modifier, tinggi: Dp = 160.dp, ket: String? = null) = imageResource(pose.gambar).let { g -> Image(remember(g) { BitmapPainter(g, filterQuality = FilterQuality.Medium) }, ket, modifier.height(tinggi)) }
 
 /** Gelembung bicara maskot, ditulis tangan. */
 @Composable

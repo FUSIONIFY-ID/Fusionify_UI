@@ -5,4 +5,4 @@ dependencyResolutionManagement {
     repositories { google(); mavenCentral() }
 }
 rootProject.name = "fusionify-native"
-include(":fusionify-ui", ":contoh", ":contoh-android")
+include(":fusionify-ui", ":contoh", ":contoh-android", ":contoh-desktop")

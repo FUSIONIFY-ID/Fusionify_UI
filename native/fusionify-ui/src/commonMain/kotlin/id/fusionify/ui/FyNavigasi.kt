@@ -7,6 +7,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -120,7 +121,7 @@ fun FySegmen(pilihan: List<String>, terpilih: Int, onPilih: (Int) -> Unit, modif
     Row(luar.then(if (gulir) Modifier.horizontalScroll(rememberScrollState()) else Modifier).penanda(s, terpilih, 99.dp).selectableGroup()) {
         pilihan.forEachIndexed { i, teks ->
             val sumber = remember { MutableInteractionSource() }
-            Box((if (gulir) Modifier else Modifier.weight(1f)).pilihan(s, i).selectable(i == terpilih, sumber, null, role = Role.Tab) { onPilih(i) }.fyFokus(sumber, 99.dp)
+            Box((if (gulir) Modifier else Modifier.weight(1f)).pilihan(s, i).selectable(i == terpilih, sumber, null, role = Role.Tab) { onPilih(i) }.tangan().fyFokus(sumber, 99.dp)
                 .defaultMinSize(minHeight = 46.dp).padding(horizontal = 14.dp), Alignment.Center) {
                 FyTeks(teks, gaya = FyTema.teks.kecil.copy(fontWeight = FyTema.teks.tebal.fontWeight), warna = if (i == terpilih) w.onDark else w.ink, rata = TextAlign.Center, maksBaris = 1)
             }
@@ -136,7 +137,7 @@ data class FyTujuan(val label: String, val ikon: FyGambar, val lencana: Int = 0)
 @Composable
 private fun ItemNavigasi(t: FyTujuan, i: Int, terpilih: Boolean, s: Penanda, onPilih: () -> Unit, modifier: Modifier, berlabel: Boolean = true) {
     val w = FyTema.warna; val sumber = remember { MutableInteractionSource() }
-    Column(modifier.selectable(terpilih, sumber, null, role = Role.Tab, onClick = onPilih).then(if (berlabel) Modifier else Modifier.semantics { contentDescription = t.label }).fyFokus(sumber, 16.dp).padding(vertical = 8.dp), Arrangement.spacedBy(4.dp), Alignment.CenterHorizontally) {
+    Column(modifier.selectable(terpilih, sumber, null, role = Role.Tab, onClick = onPilih).tangan().then(if (berlabel) Modifier else Modifier.semantics { contentDescription = t.label }).fyFokus(sumber, 16.dp).padding(vertical = 8.dp), Arrangement.spacedBy(4.dp), Alignment.CenterHorizontally) {
         Box(Modifier.size(62.dp, 34.dp).pilihan(s, i), Alignment.Center) {
             FyIkon(t.ikon, warna = if (terpilih) w.onDark else w.ink2, terisi = terpilih)
             if (t.lencana > 0) FyLencana(t.lencana, Modifier.align(Alignment.TopEnd))
@@ -165,6 +166,29 @@ fun FyRel(tujuan: List<FyTujuan>, terpilih: Int, onPilih: (Int) -> Unit, modifie
         Column(Modifier.verticalScroll(rememberScrollState()).padding(vertical = if (cukup) 12.dp else 4.dp).penanda(s, terpilih, 99.dp).selectableGroup(), Arrangement.spacedBy(if (cukup) 6.dp else 2.dp)) {
             tujuan.forEachIndexed { i, t -> ItemNavigasi(t, i, i == terpilih, s, { onPilih(i) }, Modifier.fillMaxWidth(), cukup) }
         }
+    }
+}
+
+/** Sidebar penuh untuk laptop, desktop, dan tablet mendatar (mulai 840dp). [kepala] dan [kaki] diam di tempat, daftarnya yang bergulir. */
+@Composable
+fun FySisi(tujuan: List<FyTujuan>, terpilih: Int, onPilih: (Int) -> Unit, modifier: Modifier = Modifier, kepala: (@Composable () -> Unit)? = null, kaki: (@Composable () -> Unit)? = null) {
+    val w = FyTema.warna; val s = remember { Penanda() }
+    Column(modifier.fillMaxHeight().background(w.card).drawBehind { val t = TebalGaris.toPx(); drawRect(w.edge, Offset(size.width - t, 0f), Size(t, size.height)) }
+        .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Vertical + WindowInsetsSides.Start)).width(236.dp).padding(horizontal = 12.dp, vertical = 14.dp), Arrangement.spacedBy(12.dp)) {
+        kepala?.invoke()
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(vertical = 4.dp).penanda(s, terpilih, FySudut.m).selectableGroup(), Arrangement.spacedBy(5.dp)) {
+            tujuan.forEachIndexed { i, t ->
+                val sumber = remember { MutableInteractionSource() }; val disorot by sumber.collectIsHoveredAsState(); val pilih = i == terpilih
+                val isi = if (pilih) w.onDark else if (disorot) w.ink else w.ink2
+                Row(Modifier.fillMaxWidth().pilihan(s, i).selectable(pilih, sumber, null, role = Role.Tab) { onPilih(i) }.tangan().fyFokus(sumber, FySudut.m)
+                    .drawBehind { if (disorot && !pilih) drawRoundRect(w.surface, cornerRadius = sudutPx(FySudut.m)) }.defaultMinSize(minHeight = 48.dp).padding(horizontal = 13.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+                    FyIkon(t.ikon, warna = isi, terisi = pilih)
+                    FyTeks(t.label, Modifier.weight(1f), if (pilih) FyTema.teks.tebal else FyTema.teks.isi.copy(lineHeight = FyTema.teks.tebal.lineHeight), isi, maksBaris = 1)
+                    if (t.lencana > 0) FyLencana(t.lencana)
+                }
+            }
+        }
+        kaki?.invoke()
     }
 }
 
@@ -198,15 +222,16 @@ private fun WadahSnackbar(s: FySnackbar, modifier: Modifier) {
 /* ---------- Rangka aplikasi ---------- */
 
 /**
- * Kerangka layar: navigasi bawah di HP, rel di layar 600dp ke atas. Bar bawah disembunyikan selama papan ketik terbuka.
+ * Kerangka layar: navigasi bawah di HP, rel mulai 600dp, sidebar penuh mulai 840dp. Bar bawah disembunyikan selama papan ketik terbuka.
  * [content] sudah berada di dalam area aman atas.
  */
 @Composable
-fun FyRangka(tujuan: List<FyTujuan>, terpilih: Int, onPilih: (Int) -> Unit, modifier: Modifier = Modifier, fab: (@Composable (lebar: Boolean) -> Unit)? = null, content: @Composable () -> Unit) {
+fun FyRangka(tujuan: List<FyTujuan>, terpilih: Int, onPilih: (Int) -> Unit, modifier: Modifier = Modifier, fab: (@Composable (lebar: Boolean) -> Unit)? = null,
+    kepalaSisi: (@Composable () -> Unit)? = null, kakiSisi: (@Composable () -> Unit)? = null, content: @Composable () -> Unit) {
     val w = FyTema.warna; val snackbar = remember { FySnackbar() }
     val mengetik = WindowInsets.ime.getBottom(LocalDensity.current) > 0
     BoxWithConstraints(modifier.fillMaxSize().background(w.paper)) {
-        val rel = maxWidth >= FyKelas.sedang
+        val rel = maxWidth >= FyKelas.sedang; val sisi = maxWidth >= FyKelas.lebar && maxHeight >= 480.dp
         val isi = @Composable { m: Modifier ->
             FyLayar(m) { Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(if (rel) WindowInsetsSides.Vertical + WindowInsetsSides.End else WindowInsetsSides.Top + WindowInsetsSides.Horizontal)).imePadding()) {
                 CompositionLocalProvider(LocalFySnackbar provides snackbar) {
@@ -218,7 +243,7 @@ fun FyRangka(tujuan: List<FyTujuan>, terpilih: Int, onPilih: (Int) -> Unit, modi
                 }
             } }
         }
-        if (rel) Row(Modifier.fillMaxSize()) { FyRel(tujuan, terpilih, onPilih); isi(Modifier.weight(1f).fillMaxHeight()) }
+        if (rel) Row(Modifier.fillMaxSize()) { if (sisi) FySisi(tujuan, terpilih, onPilih, kepala = kepalaSisi, kaki = kakiSisi) else FyRel(tujuan, terpilih, onPilih); isi(Modifier.weight(1f).fillMaxHeight()) }
         else Column(Modifier.fillMaxSize()) { isi(Modifier.weight(1f).fillMaxWidth()); if (!mengetik) FyBarBawah(tujuan, terpilih, onPilih) }
     }
 }

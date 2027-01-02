@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.26.0 · 2 Januari 2027
+
+**Windows dan Linux**: komponen dan aplikasi contoh yang sama dengan Android sekarang jalan di desktop (`native/`, tahap 3 Stiker Hidup).
+
+- **Jendela** (`FyJendela`, `FyBingkaiJendela`, `rememberFyJendela`): bilah judul FUSIONIFY. Diseret ke tepi layar, muncul garis putus-putus sebagai tempat kosong yang akan diisi, lalu jendelanya menempel di kiri, kanan, atau memenuhi layar. Ukuran dan posisinya diingat. Bisa juga memakai bilah judul bawaan sistem.
+- **Komponen baru untuk semua platform**: `FySisi` (sidebar penuh, otomatis di `FyRangka` mulai 840dp, termasuk tablet Android), `FyPalet` + `FyTombolPalet` (palet perintah), `FyMenu` + `FyWilayahMenu` (menu dan klik kanan), `FyTombolKeyboard`, `FyBilahGulir`.
+- **Tetikus dan papan ketik**: stiker terangkat saat disorot, tombol ikon punya petunjuk, cincin fokus hanya muncul untuk papan ketik dan bukan klik.
+- "Kurangi gerakan" ikut pengaturan Windows (Efek animasi) dan GNOME.
+- Maskot kecil di layar biasa (1x) lebih halus.
+- Aplikasi contoh desktop `native/contoh-desktop`: pemasang `.msi` dan `.deb`, serta versi tanpa pasang, dibuat GitHub Actions (workflow Native). Di sana aplikasinya dibuka dan difoto di Windows dan Linux.
+
 ## 1.25.0 · 2 Januari 2027
 
 - **Digambar ulang supaya lebih berciri FUSIONIFY**: `web` (garis lintang gelombang, titik menyala di tepi), `edit` (pensil menulis gelombang yang berakhir di titik), `folder` (isi bergelombang), dan `awan` (berlekuk seperti segel). Ikon turunannya ikut: `folder-tambah`, `folder-buka`, `awan-unduh`, `awan-unggah`, `awan-putus`, `hujan`, `berawan`. Nama tidak berubah.

@@ -192,7 +192,18 @@ Satu sistem, lima rasa. Warna, huruf, ikon, logo, dan komponen sama; yang beruba
 - Bilah offline: kapsul kuning di atas layar dengan kepala maskot tired.
 - Pemotong foto profil: jendela dengan area kotak bermotif papan catur, lingkaran putus-putus putih sebagai batas potong, slider zoom, tombol putar. Pratinjau foto bulat bergaris stiker.
 - Android (Compose) memakai komponen jadi di `native/`, dengan aturan dan bentuk yang sama.
+- Windows dan Linux memakai komponen yang sama dari `native/`, lihat "Aplikasi desktop".
 - Aplikasi native lain memakai token dari `tokens/` dengan tampilan yang sama: garis 2px, bayangan pejal tanpa blur, huruf yang sama.
+
+## Aplikasi desktop
+
+- **Bilah judul** 48px berwarna kartu dengan garis tinta 2px di bawahnya: logo dan nama aplikasi di kiri, pembuka palet perintah di tengah, tiga tombol jendela di kanan. Tombol tutup merah saat disorot. Jendela yang tidak aktif: nama aplikasinya abu.
+- **Jendela juga stiker.** Saat diseret ke tepi layar, muncul garis putus-putus biru muda (tempat kosong), lalu jendelanya menempel di sana. Diseret lepas, ukurannya kembali.
+- **Sidebar** 236px mulai 840px: tujuan aktif kapsul biru bergaris stiker dengan ikon terisi, yang disorot berlatar `--surface`. Kaki sidebar boleh diisi maskot kecil atau akun.
+- **Sorot**: tombol dan kartu stiker terangkat 2px, tombol ikon berlatar bulat biru muda dengan petunjuk gelap setelah setengah detik.
+- **Menu klik kanan**: kartu stiker, baris 44px, aksi berbahaya merah di paling bawah setelah garis pemisah. Semua isinya juga punya tombol yang kelihatan.
+- **Pintasan** ditulis di kapsul kecil seperti tombol papan ketik. Baku: Ctrl K palet, Ctrl 1 sampai 9 pindah menu, Ctrl N baru.
+- Jendela boleh dikecilkan sampai 360 x 480; di bawah 600px navigasinya jadi bar bawah seperti di HP.
 
 ## Layout
 
