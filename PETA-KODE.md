@@ -677,6 +677,17 @@ Uji: `KomponenTest.kt` (komponen), `AplikasiTest.kt` (alur aplikasi contoh, huru
 | `contoh-ios/` | Proyek Xcode, `Aplikasi/ContohApp.swift`, `Uji/UjiAplikasi.swift` (uji sentuh), `uji.sh` |
 | `FyTombol.kt`, `FyIsian.kt`, `FyNavigasi.kt`, `FyLepas.kt` | Getaran lewat `LocalHapticFeedback` |
 
+### Tambahan 1.29.0: tanggal, pilihan, dan kode di aplikasi
+
+| File | Isi |
+| --- | --- |
+| `commonMain/FyTanggal.kt` | `FyTanggal`, `FyRentang`, `FyRentangCepat`, `FyWaktu`; `tanggalPerangkat()` (expect) untuk tanggal hari ini di tiap sistem |
+| `commonMain/FyKalender.kt` | `FySegelBulan`, `FyKalender`, `FyPilihTanggal`, `FyPilihRentang` |
+| `commonMain/FyPilih.kt` | `FyPilihan`, `FyPilihCari`, `FyPilihJam` |
+| `commonMain/FyKode.kt` | `FyKodeOtp`, `FyKirimUlang`, `rapikanKode` |
+| `FyPermukaan.kt` `WadahPilih`, `FyIsian.kt` `KolomPilih` | Wadah (lembar di HP, kartu mulai 600dp) dan kolom yang dipakai semua pemilih |
+| `jvmTest/IsianTest.kt`, `GambarIsian.kt` | Uji (kalender dibandingkan dengan `java.time` selama 400 tahun) dan foto ke `build/gambar` |
+
 ### Tambahan 1.28.0: keluar dan belum disimpan
 
 | File | Isi |

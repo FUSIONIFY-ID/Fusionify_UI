@@ -194,6 +194,7 @@ Layar baru memasang `data-hidup` di `<html>`. Produk lama boleh menyusul; tanpa 
 
 - Aplikasi yang isinya HTML (PWA, Capacitor, WebView): mulai dari `templates/app-mobile.html`, tempel `snippets/pwa-head.html`, pakai `initApp()` (bukan `initFusionify`).
 - **Aplikasi Android baru: pakai `native/fusionify-ui` (Compose)**, jangan membangun ulang komponennya sendiri. Aturan dan contoh di `native/README.md`.
+- Tanggal, rentang, jam, pilihan panjang, dan kode OTP di aplikasi memakai `FyPilihTanggal`, `FyPilihRentang`, `FyPilihJam`, `FyPilihCari`, `FyKodeOtp`. Jangan memakai pemilih bawaan Android atau iOS, dan simpan nilainya sebagai `iso`.
 - **Aplikasi Windows atau Linux baru: pakai pustaka yang sama** dengan `FyJendela { FyTema { FyBingkaiJendela(...) { ... } } }`. Wajib punya palet perintah (`FyPalet`, Ctrl K) yang memuat semua menu dan aksi utama, dan setiap aksi di menu klik kanan juga harus punya tombol yang kelihatan. Aturan tampilan: DESIGN.md "Aplikasi desktop".
 - **Aplikasi iPhone atau iPad baru: pakai pustaka yang sama**, mulai dari `native/contoh-ios`. Panggil `FyTemaPerangkat(gelap)` di akar aplikasi. Jangan membuat ulang layarnya di SwiftUI.
 - Aplikasi native lain (Flutter, SwiftUI, React Native, Android Kotlin/Java dengan XML): CSS tidak dipakai. Ambil token dari `tokens/` dan bangun ulang komponennya dengan aturan yang sama. Jangan menulis hex sendiri di kode native.
@@ -509,12 +510,13 @@ Satu sistem, lima rasa. Warna, huruf, ikon, logo, dan komponen sama; yang beruba
 - FAB biru bergaya stiker (sudut 22px, bayangan pejal), satu per layar, melayang di atas navigation bar dan mengecil jadi ikon saat digulir.
 - Bottom sheet dengan pegangan di atas, bisa ditarik ke bawah untuk menutup. Picker tanggal/jam muncul dari bawah di HP dan sebagai popover di layar lebar.
 - Loading memakai segel FUSIONIFY yang berputar (`.spinner`), skeleton biru muda untuk isi yang sedang dimuat.
+- **Segel bulan** (aplikasi): memilih bulan lewat segel dua belas kelopak, Januari di arah jam 12, searah jarum jam, tahunnya di tengah. Kelopak sampai bulan terpilih berwarna biru muda, yang terpilih stiker biru. Dibuka dari nama bulan di kalender.
 - Pilihan dengan kolom cari: tampil seperti select biasa; daftar berupa kartu stiker di bawahnya, judul grup Exo 2 kapital, pilihan sekarang biru dengan centang.
 - Palet perintah: kartu stiker di sepertiga atas layar dengan kolom cari besar, isi dikelompokkan (Menu, Aksi), baris aktif berlatar `--surface` bergaris biru muda. Tombol pembukanya kapsul abu dengan "Ctrl K"; di HP hanya ikon.
 - Rentang tanggal: pilihan cepat di kiri (baris kapsul yang bisa digeser di HP), dua bulan berdampingan di layar lebar.
 - **Pertanyaan singkat** (`.modal.tanya`, `FyTanya`): maskot di atas, satu judul berupa pertanyaan, satu kalimat akibatnya, lalu tombol selebar kartu dari yang utama. Lembar dari bawah di HP, kartu 400px di layar lebar, tanpa maskot dan tombol berjajar di HP mendatar. Keluar akun memakai maskot shy, belum disimpan memakai confused, halaman pamit memakai welcome yang melambai. Keluar akun tidak merah karena bisa masuk lagi.
 - Snackbar berlatar gelap (terang di mode gelap) dengan tombol aksi seperti "Batalkan".
-- Kode OTP: kotak per digit bergaya stiker berhuruf Exo 2, dibagi 3-3 dengan tanda pisah; salah = garis merah dan getar pendek (mati saat kurangi gerakan).
+- Kode OTP: kotak per digit bergaya stiker berhuruf Exo 2, dibagi 3-3 dengan tanda pisah; salah = garis merah dan getar pendek (mati saat kurangi gerakan). Di Stiker Hidup, kotak kosong bergaris putus-putus dan yang terisi jadi stiker.
 - Upload: area biru muda bergaris putus-putus dengan ikon biru; berubah biru saat file diseret di atasnya. File tampil sebagai kartu stiker dengan pratinjau kecil.
 - Chat: gelembung pesan bergaya stiker; pesan sendiri biru di kanan, pesan orang lain kartu di kiri. Indikator mengetik tiga titik. Di HP isi obrolan layar penuh dan tombol kembali menutupnya. Stiker maskot boleh dikirim sebagai pesan.
 - Halaman/detail acara: poster biru persegi bergaya stiker dengan maskot dan segel, tanggal di kotak `.ev-date`, kartu pendaftaran dengan kuota lewat bottom sheet, tiket berkode setelah terdaftar. Di HP tombol daftar menempel di bawah layar.
@@ -3303,6 +3305,11 @@ td.bekas-sel { padding: calc(6 * var(--u)); }
 [data-hidup] .check input:not(:checked) { border-style: dashed; border-color: var(--ink-3); }
 @keyframes fy-tempel { from { transform: translateY(-35%) scale(1.35) rotate(-8deg); } 65% { transform: scale(0.94); } to { transform: none; } }
 [data-hidup] .check input:checked { animation: fy-tempel var(--dur-3) var(--ease); }
+
+/* Kode OTP: kotak kosong = tempat kosong, yang terisi = stiker yang sudah menempel */
+[data-hidup] .otp-box:not(.filled) { border-style: dashed; background: none; }
+[data-hidup] .otp-box:not(.filled):not(:focus) { box-shadow: none; }
+[data-hidup] .otp:not([aria-invalid="true"]):not(.done) .otp-box:not(.filled):not(:focus) { border-color: var(--ink-3); }
 
 @media (prefers-reduced-motion: reduce) {
   [data-hidup] .check input:checked { animation: none; }

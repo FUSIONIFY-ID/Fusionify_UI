@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.29.0 · 2 Januari 2027
+
+**Tanggal, jam, pilihan, dan kode OTP untuk aplikasi** (Android, iPhone, iPad, Windows, Linux).
+
+- **Pemilih bulan berbentuk segel** (`FySegelBulan`): dua belas kelopak, satu kelopak satu bulan. Ketuk nama bulan di kalender untuk membukanya.
+- `FyPilihTanggal` dan `FyKalender`: batas awal dan akhir, penanda acara, bisa digeser antarbulan, lengkap dengan papan ketik (panah, Page Up/Down, Home, End, Enter).
+- `FyPilihRentang`: rentang tanggal dengan pilihan cepat (hari ini, 7 hari terakhir, bulan lalu, dan lainnya). Dua bulan berdampingan di layar lebar.
+- `FyPilihJam`: jam dan menit, dengan batas jam buka.
+- `FyPilihCari`: daftar panjang dengan kolom cari, pengelompokan, dan kata lain (ketik "solo", ketemu Surakarta).
+- `FyKodeOtp` dan `FyKirimUlang`: kotak kosong bergaris putus-putus, yang terisi jadi stiker. Menerima kode dari SMS dan tempelan seperti "Kode kamu: 482 913". Sisa waktu kirim ulang dihitung segel.
+- Di HP semuanya muncul dari bawah, di layar lebar jadi kartu di tengah.
+- `FyTanggal`, `FyRentang`, `FyWaktu`: hitungan tanggal tanpa pustaka tambahan.
+- `FyTombolIkon` bisa dimatikan (`aktif = false`).
+- Web: kotak OTP yang kosong ikut bergaris putus-putus di halaman `data-hidup`.
+
 ## 1.28.0 · 2 Januari 2027
 
 **Keluar dengan tenang**, di web, Android, iPhone, Windows, dan Linux.

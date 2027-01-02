@@ -211,10 +211,10 @@ internal expect fun sifatLembar(): DialogProperties
 /** Lembar dari bawah layar. Ditutup dengan tarik ke bawah, tombol, sentuh di luar, atau tombol kembali. */
 @Composable
 fun FyLembar(terbuka: Boolean, onTutup: () -> Unit, judul: String, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) =
-    DasarLembar(terbuka, onTutup, judul, modifier, Alignment.Start, { Row(verticalAlignment = Alignment.CenterVertically) { FyJudul(judul, Modifier.weight(1f), FyTema.teks.judulS); FyTombolIkon(FyGambar.Tutup, FyTema.bahasa.tutup, onTutup) } }, content)
+    DasarLembar(terbuka, onTutup, judul, modifier, Alignment.Start, { Row(verticalAlignment = Alignment.CenterVertically) { FyJudul(judul, Modifier.weight(1f), FyTema.teks.judulS); FyTombolIkon(FyGambar.Tutup, FyTema.bahasa.tutup, onTutup) } }, content = content)
 
 @Composable
-private fun DasarLembar(terbuka: Boolean, onTutup: () -> Unit, judul: String, modifier: Modifier, rata: Alignment.Horizontal, kepala: @Composable () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+private fun DasarLembar(terbuka: Boolean, onTutup: () -> Unit, judul: String, modifier: Modifier, rata: Alignment.Horizontal, kepala: @Composable () -> Unit, gulir: Boolean = true, content: @Composable ColumnScope.() -> Unit) {
     var ada by remember { mutableStateOf(false) }; var naik by remember { mutableStateOf(false) }
     LaunchedEffect(terbuka) { if (terbuka) ada = true else naik = false }
     if (!ada) return
@@ -232,7 +232,24 @@ private fun DasarLembar(terbuka: Boolean, onTutup: () -> Unit, judul: String, mo
                         Box(Modifier.align(Alignment.CenterHorizontally).padding(top = 10.dp).size(46.dp, 5.dp).background(w.line, CircleShape))
                         kepala()
                     }
-                    Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).padding(bottom = 4.dp), Arrangement.spacedBy(14.dp), rata, content)
+                    Column(Modifier.weight(1f, fill = false).then(if (gulir) Modifier.verticalScroll(rememberScrollState()) else Modifier).padding(bottom = 4.dp), Arrangement.spacedBy(14.dp), rata, content)
+                }
+            }
+        }
+    }
+}
+
+/** Tempat memilih sesuatu: lembar dari bawah di HP, kartu di tengah mulai 600dp. [gulir] false kalau isinya punya daftar yang bergulir sendiri. */
+@Composable
+internal fun WadahPilih(terbuka: Boolean, onTutup: () -> Unit, judul: String, lebarMaks: Dp, gulir: Boolean = true, content: @Composable ColumnScope.() -> Unit) {
+    val k = LocalWindowInfo.current.containerSize; val lebar = with(LocalDensity.current) { k.width.toDp() }
+    val kepala: @Composable () -> Unit = { Row(verticalAlignment = Alignment.CenterVertically) { FyJudul(judul, Modifier.weight(1f), FyTema.teks.judulS); FyTombolIkon(FyGambar.Tutup, FyTema.bahasa.tutup, onTutup) } }
+    if (lebar < FyKelas.sedang) DasarLembar(terbuka, onTutup, judul, Modifier, Alignment.Start, kepala, gulir, content)
+    else if (terbuka) Dialog(onTutup, sifatLembar()) {
+        Box(Modifier.fillMaxSize().clickable(remember { MutableInteractionSource() }, null, onClick = onTutup).padding(24.dp), Alignment.Center) {
+            FyLayar(Modifier.widthIn(max = lebarMaks).clickable(remember { MutableInteractionSource() }, null) { }.semantics { paneTitle = judul }, sendiri = true) {
+                CompositionLocalProvider(LocalFyWarnaIsi provides FyTema.warna.ink) {
+                    Column(Modifier.fyStiker(FyTema.warna.card, FySudut.l, 6.dp).then(if (gulir) Modifier.verticalScroll(rememberScrollState()) else Modifier).padding(start = 22.dp, end = 22.dp, top = 12.dp, bottom = 20.dp), Arrangement.spacedBy(14.dp)) { kepala(); content() }
                 }
             }
         }
@@ -252,7 +269,7 @@ fun FyTanya(terbuka: Boolean, onTutup: () -> Unit, judul: String, isi: String, p
         // HP mendatar: tombolnya berjajar supaya semuanya terlihat
         if (tinggi >= 480.dp) Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp)) { tombol(Modifier.fillMaxWidth()) } else Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp)) { tombol(Modifier.weight(1f)) }
     }
-    if (lebar < FyKelas.sedang) DasarLembar(terbuka, onTutup, judul, Modifier, Alignment.CenterHorizontally, { Box(Modifier.height(8.dp)) }, badan)
+    if (lebar < FyKelas.sedang) DasarLembar(terbuka, onTutup, judul, Modifier, Alignment.CenterHorizontally, { Box(Modifier.height(8.dp)) }, content = badan)
     else if (terbuka) Dialog(onTutup, if (tinggi < 480.dp) sifatLembar() else DialogProperties()) {
         FyKartu(Modifier.widthIn(max = if (tinggi < 480.dp) 560.dp else 400.dp).semantics { paneTitle = judul }, sudut = FySudut.l, jatuh = 6.dp) { FyLayar(sendiri = true) { Column(Modifier.verticalScroll(rememberScrollState()).padding(22.dp), Arrangement.spacedBy(14.dp), Alignment.CenterHorizontally, badan) } }
     }

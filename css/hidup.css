@@ -79,6 +79,11 @@ td.bekas-sel { padding: calc(6 * var(--u)); }
 @keyframes fy-tempel { from { transform: translateY(-35%) scale(1.35) rotate(-8deg); } 65% { transform: scale(0.94); } to { transform: none; } }
 [data-hidup] .check input:checked { animation: fy-tempel var(--dur-3) var(--ease); }
 
+/* Kode OTP: kotak kosong = tempat kosong, yang terisi = stiker yang sudah menempel */
+[data-hidup] .otp-box:not(.filled) { border-style: dashed; background: none; }
+[data-hidup] .otp-box:not(.filled):not(:focus) { box-shadow: none; }
+[data-hidup] .otp:not([aria-invalid="true"]):not(.done) .otp-box:not(.filled):not(:focus) { border-color: var(--ink-3); }
+
 @media (prefers-reduced-motion: reduce) {
   [data-hidup] .check input:checked { animation: none; }
   .sudut::after, .segel-hitung .k, .titik-jalan { transition: none; }

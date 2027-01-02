@@ -71,16 +71,45 @@ class FyBahasa(
     val buang: String,
     val lanjutMengisi: String,
     val gagalSimpan: String,
+    /** Januari sampai Desember */
+    val bulan: List<String>,
+    /** Minggu sampai Sabtu */
+    val hari: List<String>,
+    val bulanLalu: String,
+    val bulanDepan: String,
+    val tahunLalu: String,
+    val tahunDepan: String,
+    val pilihBulan: String,
+    val hariIni: String,
+    val hapusPilihan: String,
+    val pakai: String,
+    val pilihMulai: String,
+    val pilihSelesai: String,
+    val sampai: String,
+    val jam: String,
+    val menit: String,
+    val cari: String,
+    val tidakAdaYangCocok: String,
+    val jumlahPilihan: (Int) -> String,
+    val belumDapatKode: String,
+    val kirimUlang: String,
+    val rentangCepat: List<String>,
 ) {
     companion object {
         val Indonesia = FyBahasa({ "$it dilepas" }, "Tempel lagi", { "Bisa ditempel lagi dalam $it detik" }, "Tutup", "Batal", "Lihat password", "Sembunyikan password", "Sedang diproses", "Hapus tulisan",
             "Cari menu atau perintah", "Tidak ketemu. Coba kata lain.", "Kecilkan", "Penuhi layar", "Kembalikan ukuran", "Tempel di kiri", "Tempel di kanan",
             "Keluar dari akun ini?", "Datamu tetap aman. Nanti kamu perlu masuk lagi di perangkat ini.", "Keluar", "Tetap di sini", "Kamu sudah keluar", "Akunmu sudah tertutup di perangkat ini.", "Dadah!", "Masuk lagi", "Tekan sekali lagi untuk keluar",
-            "Belum disimpan", "Ada isian yang belum kamu simpan. Kalau pergi sekarang, isinya hilang.", "Simpan", "Buang", "Lanjut mengisi", "Belum tersimpan. Coba lagi, atau lanjut mengisi dulu.")
+            "Belum disimpan", "Ada isian yang belum kamu simpan. Kalau pergi sekarang, isinya hilang.", "Simpan", "Buang", "Lanjut mengisi", "Belum tersimpan. Coba lagi, atau lanjut mengisi dulu.",
+            listOf("Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"), listOf("Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"),
+            "Bulan sebelumnya", "Bulan berikutnya", "Tahun sebelumnya", "Tahun berikutnya", "Pilih bulan", "Hari ini", "Hapus", "Pakai", "Pilih tanggal mulai", "Pilih tanggal selesai", "s.d.", "Jam", "Menit",
+            "Cari", "Tidak ada yang cocok", { "$it pilihan" }, "Belum dapat kode?", "Kirim ulang", listOf("Hari ini", "Kemarin", "7 hari terakhir", "30 hari terakhir", "Bulan ini", "Bulan lalu", "Tahun ini"))
         val Inggris = FyBahasa({ "$it removed" }, "Put it back", { "Can be put back within $it seconds" }, "Close", "Cancel", "Show password", "Hide password", "Working", "Clear text",
             "Search menus and commands", "Nothing found. Try another word.", "Minimize", "Maximize", "Restore size", "Snap to left", "Snap to right",
             "Sign out of this account?", "Your data stays safe. You will need to sign in again on this device.", "Sign out", "Stay here", "You are signed out", "Your account is closed on this device.", "Bye!", "Sign in again", "Press again to exit",
-            "Not saved yet", "You have changes that are not saved. If you leave now, they are gone.", "Save", "Discard", "Keep editing", "Not saved yet. Try again, or keep editing for now.")
+            "Not saved yet", "You have changes that are not saved. If you leave now, they are gone.", "Save", "Discard", "Keep editing", "Not saved yet. Try again, or keep editing for now.",
+            listOf("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"), listOf("Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"),
+            "Previous month", "Next month", "Previous year", "Next year", "Choose a month", "Today", "Clear", "Use", "Choose a start date", "Choose an end date", "to", "Hour", "Minute",
+            "Search", "No matches", { if (it == 1) "1 option" else "$it options" }, "No code yet?", "Send again", listOf("Today", "Yesterday", "Last 7 days", "Last 30 days", "This month", "Last month", "This year"))
         fun perangkat() = if (Locale.current.language in setOf("id", "in")) Indonesia else Inggris
     }
 }
