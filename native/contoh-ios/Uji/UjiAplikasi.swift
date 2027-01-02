@@ -21,6 +21,17 @@ final class UjiAplikasi: XCTestCase {
         if !e.waitForExistence(timeout: detik) { foto("gagal"); XCTFail("\(ket) tidak ada\n\(app.debugDescription)") }
     }
 
+    /// Ketik, lalu pastikan tulisannya benar-benar masuk. Kalau tidak, tekan satu tombol di layar supaya ketahuan yang macet simulatornya atau aplikasinya.
+    private func ketik(_ teks: String, _ kolom: XCUIElement) {
+        app.typeText(teks)
+        func isi() -> String { (kolom.value as? String) ?? "" }
+        for _ in 0..<10 { if isi().contains(teks) { return }; Thread.sleep(forTimeInterval: 0.5) }
+        let dulu = isi(); foto("gagal-ketik"); let t = app.keyboards.keys.matching(NSPredicate(format: "label ==[c] 'r'")).firstMatch
+        if t.exists { t.tap() }; Thread.sleep(forTimeInterval: 1); foto("gagal-ketik-tombol")
+        let tombol = isi(); app.typeText("abc"); Thread.sleep(forTimeInterval: 1)
+        XCTFail("ketikan hilang. isi: '\(dulu)', setelah tombol r: '\(tombol)', setelah ketik lagi: '\(isi())'")
+    }
+
     private func foto(_ nama: String) {
         Thread.sleep(forTimeInterval: 0.8)
         let s = XCUIScreen.main.screenshot()
@@ -45,7 +56,8 @@ final class UjiAplikasi: XCTestCase {
         ada(berisi("Nama wajib diisi"), "Pesan nama kosong"); foto("3-formulir-salah")
         let k = app.textFields.allElementsBoundByIndex + app.textViews.allElementsBoundByIndex
         XCTAssertGreaterThanOrEqual(k.count, 1, app.debugDescription)
-        k[0].tap(); ada(app.keyboards.firstMatch, "Papan ketik"); app.typeText("Rina Amelia"); foto("3-formulir-mengetik")
+        k[0].tap(); ada(app.keyboards.firstMatch, "Papan ketik")
+        ketik("Rina Amelia", k[0]); foto("3-formulir-mengetik")
         app.typeText("\n"); app.typeText("rina@contoh.id\n"); app.typeText("rahasia123\n")
         ada(berisi("Contoh pendaftaran berhasil"), "Layar selesai"); foto("3-formulir-selesai")
     }

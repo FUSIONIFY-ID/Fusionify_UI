@@ -158,11 +158,18 @@ fun FyBarBawah(tujuan: List<FyTujuan>, terpilih: Int, onPilih: (Int) -> Unit, mo
     }
 }
 
+/** Alas dan garis rel atau sidebar. Mulai di bawah bilah status, supaya garisnya tidak memotong jam dan tanggal di iPad dan tablet. */
+@Composable
+private fun Modifier.alasSisi(w: FyWarna): Modifier {
+    val atas = WindowInsets.safeDrawing.getTop(LocalDensity.current).toFloat()
+    return drawBehind { val t = TebalGaris.toPx(); val y = Offset(0f, atas); drawRect(w.card, y, Size(size.width, size.height - atas)); drawRect(w.edge, y + Offset(size.width - t, 0f), Size(t, size.height - atas)) }
+}
+
 /** Navigasi samping untuk tablet, HP lipat terbuka, dan HP mendatar. Kalau layarnya pendek, labelnya disembunyikan (tetap dibaca pembaca layar). */
 @Composable
 fun FyRel(tujuan: List<FyTujuan>, terpilih: Int, onPilih: (Int) -> Unit, modifier: Modifier = Modifier) {
     val w = FyTema.warna; val s = remember { Penanda() }
-    BoxWithConstraints(modifier.fillMaxHeight().background(w.card).drawBehind { val t = TebalGaris.toPx(); drawRect(w.edge, Offset(size.width - t, 0f), Size(t, size.height)) }
+    BoxWithConstraints(modifier.fillMaxHeight().alasSisi(w)
         .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Vertical + WindowInsetsSides.Start)).width(96.dp)) {
         val cukup = maxHeight >= (with(LocalDensity.current) { FyUkuranHuruf.label.toDp() } * 1.4f + 60.dp) * tujuan.size + 24.dp
         Column(Modifier.verticalScroll(rememberScrollState()).padding(vertical = if (cukup) 12.dp else 4.dp).penanda(s, terpilih, 99.dp).selectableGroup(), Arrangement.spacedBy(if (cukup) 6.dp else 2.dp)) {
@@ -175,7 +182,7 @@ fun FyRel(tujuan: List<FyTujuan>, terpilih: Int, onPilih: (Int) -> Unit, modifie
 @Composable
 fun FySisi(tujuan: List<FyTujuan>, terpilih: Int, onPilih: (Int) -> Unit, modifier: Modifier = Modifier, kepala: (@Composable () -> Unit)? = null, kaki: (@Composable () -> Unit)? = null) {
     val w = FyTema.warna; val s = remember { Penanda() }
-    Column(modifier.fillMaxHeight().background(w.card).drawBehind { val t = TebalGaris.toPx(); drawRect(w.edge, Offset(size.width - t, 0f), Size(t, size.height)) }
+    Column(modifier.fillMaxHeight().alasSisi(w)
         .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Vertical + WindowInsetsSides.Start)).width(236.dp).padding(horizontal = 12.dp, vertical = 14.dp), Arrangement.spacedBy(12.dp)) {
         kepala?.invoke()
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(vertical = 4.dp).penanda(s, terpilih, FySudut.m).selectableGroup(), Arrangement.spacedBy(5.dp)) {

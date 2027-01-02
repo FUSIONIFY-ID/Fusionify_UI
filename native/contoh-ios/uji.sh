@@ -34,4 +34,11 @@ while read -r PERAN UDID NAMA; do
   grep -E "Test Case .*(passed|failed)|error:" "build/$PERAN.log" | cut -c1-400 || true
   xcrun simctl shutdown "$UDID" || true
 done < build/alat.txt
+# ULANG=6 ./uji.sh : ulangi formulir di semua alat, untuk mencari kegagalan yang hanya kadang muncul
+if [ -n "${ULANG:-}" ]; then while read -r PERAN UDID NAMA; do
+  echo "== ulang $ULANG kali, $PERAN: $NAMA"; xcrun simctl boot "$UDID" 2>/dev/null || true; xcrun simctl bootstatus "$UDID" -b >/dev/null
+  mkdir -p "build/foto/ulang-$PERAN"
+  TEST_RUNNER_FOTO="$PWD/build/foto/ulang-$PERAN" xcodebuild test-without-building "${ATUR[@]}" -destination "id=$UDID" -test-iterations "$ULANG" -only-testing:Uji/UjiAplikasi/testMengisiFormulir > "build/ulang-$PERAN.log" 2>&1 || GAGAL=1
+  grep -E "Test Case .*(passed|failed)|error:" "build/ulang-$PERAN.log" | cut -c1-400 || true; xcrun simctl shutdown "$UDID" || true
+done < build/alat.txt; fi
 exit $GAGAL
