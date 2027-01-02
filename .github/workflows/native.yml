@@ -127,7 +127,7 @@ jobs:
       - name: Pakai aplikasinya di simulator
         run: ./contoh-ios/uji.sh
         env:
-          ULANG: 6
+          ULANG: 8
       - uses: actions/cache/save@v4
         if: always() && steps.konan.outputs.cache-hit != 'true'
         with:

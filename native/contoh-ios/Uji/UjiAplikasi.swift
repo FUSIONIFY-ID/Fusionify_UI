@@ -21,6 +21,16 @@ final class UjiAplikasi: XCTestCase {
         if !e.waitForExistence(timeout: detik) { foto("gagal"); XCTFail("\(ket) tidak ada\n\(app.debugDescription)") }
     }
 
+    /// Sentuh menu, lalu pastikan menunya benar-benar terpilih. Lamanya dicatat; lebih dari 10 detik berarti sentuhannya hilang.
+    private func pindah(_ menu: String) {
+        ada(cari(menu), "Menu \(menu)"); let t0 = Date(); cari(menu).tap(); let t1 = Date()
+        while !cari(menu).isSelected {
+            if Date().timeIntervalSince(t1) > 10 { foto("gagal-pindah"); XCTFail("sentuhan ke \(menu) hilang\n\(app.debugDescription)"); return }
+            Thread.sleep(forTimeInterval: 0.1)
+        }
+        print(String(format: "PINDAH %@ %.2f detik setelah disentuh (sentuhannya sendiri %.2f)", menu, Date().timeIntervalSince(t1), t1.timeIntervalSince(t0)))
+    }
+
     /// Ketik, lalu pastikan tulisannya benar-benar masuk. Kalau tidak, tekan satu tombol di layar supaya ketahuan yang macet simulatornya atau aplikasinya.
     private func ketik(_ teks: String, _ kolom: XCUIElement) {
         app.typeText(teks)
@@ -42,13 +52,13 @@ final class UjiAplikasi: XCTestCase {
     func testSemuaLayar() {
         buka()
         for (i, n) in ["Pesanan", "Komponen", "Ikon", "Formulir", "Setelan"].enumerated() {
-            ada(cari(n), "Menu \(n)"); cari(n).tap(); foto("\(i)-\(n.lowercased())-terang")
+            pindah(n); foto("\(i)-\(n.lowercased())-terang")
         }
     }
 
     func testGelap() {
         buka("--layar=0", "--gelap"); ada(berisi("Kopi susu"), "Pesanan"); foto("0-pesanan-gelap")
-        cari("Komponen").tap(); foto("1-komponen-gelap")
+        pindah("Komponen"); foto("1-komponen-gelap")
     }
 
     func testMengisiFormulir() {

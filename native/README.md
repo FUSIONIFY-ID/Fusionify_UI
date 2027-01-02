@@ -4,11 +4,11 @@ Komponen FUSIONIFY untuk aplikasi **Android, Windows, Linux, dan iPhone**, ditul
 
 | Folder | Isi | Status |
 | --- | --- | --- |
-| `fusionify-ui/` | Pustaka komponen. Android dan JVM (Windows, Linux) | siap dipakai |
+| `fusionify-ui/` | Pustaka komponen. Android, iOS, dan JVM (Windows, Linux) | siap dipakai |
 | `contoh/` | Isi aplikasi contoh, dipakai bersama semua platform | siap |
 | `contoh-android/` | Pembungkus Android, hasilnya APK | siap |
 | `contoh-desktop/` | Pembungkus Windows dan Linux, hasilnya `.msi`, `.deb`, atau folder tanpa pasang | siap |
-| iPhone | Target iOS dan pembungkusnya | belum, tahap 4, butuh Mac dengan Xcode |
+| `contoh-ios/` | Pembungkus iPhone dan iPad (Xcode), dengan uji sentuh di simulator | siap, belum dicoba di iPhone asli |
 
 Aplikasi Android lama yang memakai layout XML tetap bisa memakai `tokens/android/res/` (warna, gaya, ikon) tanpa Compose.
 
@@ -43,6 +43,27 @@ fun main() = application {
             FyPalet(palet, { palet = false }, perintah)
         }
     }
+}
+```
+
+## Membangun aplikasi iPhone dan iPad
+
+Butuh Mac dengan Xcode 16 atau lebih baru dan JDK 17 ke atas. Buka `contoh-ios/Contoh.xcodeproj`, pilih simulator, tekan Run; bagian Kotlin ikut dibangun sendiri. Bangun pertama lama karena mengunduh kompiler iOS.
+
+```bash
+./contoh-ios/uji.sh          # bangun, pakai di simulator iPhone dan iPad, foto ke contoh-ios/build/foto/
+ULANG=6 ./contoh-ios/uji.sh  # ulangi uji formulir, untuk mencari kegagalan yang kadang muncul
+```
+
+Tanpa Mac, semuanya dijalankan GitHub Actions (workflow **Native**, job iphone). Untuk memasang di iPhone asli, pilih Team di Xcode (Signing & Capabilities): akun Apple gratis cukup untuk iPhone sendiri, TestFlight dan App Store butuh Apple Developer Program. File `.ipa` di Artifacts belum ditandatangani, jadi tidak bisa langsung dipasang.
+
+Kompilasi Kotlin untuk iOS bisa dicek di Linux dan Windows: `./gradlew :contoh:compileKotlinIosSimulatorArm64`.
+
+```kotlin
+// iosMain
+fun layarUtama() = ComposeUIViewController {
+    FyTemaPerangkat(gelap)               // jam dan papan ketik ikut tema; null = ikut sistem
+    FyTema(gelap ?: isSystemInDarkTheme()) { FyRangka(...) { } }
 }
 ```
 
