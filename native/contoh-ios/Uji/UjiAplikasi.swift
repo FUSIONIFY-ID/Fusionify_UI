@@ -91,7 +91,7 @@ final class UjiAplikasi: XCTestCase {
 
     func testLembarBawah() {
         buka("--layar=1"); let t = cari("Buka lembar bawah")
-        for _ in 0..<6 where !(t.exists && t.isHittable) { app.swipeUp() }
+        gulirKe(t, "Tombol lembar bawah")
         t.tap(); ada(cari("Terapkan"), "Isi lembar"); foto("1-lembar")
         cari("Terapkan").tap(); XCTAssertTrue(cari("Terapkan").waitForNonExistence(timeout: 5))
     }
@@ -112,10 +112,12 @@ final class UjiAplikasi: XCTestCase {
     /// Gulir sampai tampil, tunggu sampai terlihat diam (kurang dari 1 titik dalam 0,3 detik). Setelah itu satu ketukan harus cukup: layar yang diam-diam masih meluncur akan menelannya.
     private func gulirKe(_ e: XCUIElement, _ ket: String) {
         func diam() { for _ in 0..<20 { let y = e.exists ? e.frame.minY : 0; Thread.sleep(forTimeInterval: 0.3); if e.exists && abs(e.frame.minY - y) < 1 { return } } }
-        for _ in 0..<14 {
+        for _ in 0..<26 {
             diam()
             if e.exists && e.isHittable && e.frame.minY > app.frame.height * 0.12 && e.frame.maxY < app.frame.height * 0.72 { return }
-            let a = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.62)); a.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.42)))
+            // Sudah terlewat = balik arah
+            let naik = e.exists && e.frame.minY < app.frame.height * 0.12; let dari = naik ? 0.45 : 0.68, ke = naik ? 0.6 : 0.38
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: dari)).press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: ke)))
         }
         foto("gagal-gulir"); XCTFail("\(ket) tidak ketemu saat digulir\n\(app.debugDescription)")
     }
@@ -136,6 +138,22 @@ final class UjiAplikasi: XCTestCase {
         app.typeText("123456"); let pesan = cari("Kodenya belum cocok. Coba cek lagi."); ada(pesan, "Pesan kode salah"); foto("1-kode-salah")
         XCTAssertLessThan(pesan.frame.maxY, app.keyboards.firstMatch.frame.minY, "pesan galat tertutup papan ketik")
         app.typeText("482913"); ada(berisi("Kode diterima"), "Kode diterima"); foto("1-kode-benar")
+    }
+
+    func testGrafikDanUnggah() {
+        buka("--layar=1"); let g = berisi("Pesanan per hari: Senin"); gulirKe(cari("Data contoh"), "Bagian grafik"); foto("1-grafik-kpi")
+        ada(g, "Grafik batang"); app.swipeUp(); Thread.sleep(forTimeInterval: 1.5); foto("1-grafik")
+        // Pemilih dokumen terbuka dan bisa dibatalkan
+        let file = cari("Bukti dan dokumen, Pilih file"); gulirKe(file, "Unggah file"); file.tap(); Thread.sleep(forTimeInterval: 8); foto("1-pemilih-file")
+        // Jendela pemilih milik iOS: tombolnya belum tentu terbaca dari sini, jadi ada cadangan lewat posisi
+        let batal = app.buttons.matching(NSPredicate(format: "label IN {'Cancel', 'Batal', 'Close', 'Tutup', 'close'}")).firstMatch
+        if batal.exists && batal.isHittable { batal.tap() } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.905, dy: 0.126)).tap() }
+        Thread.sleep(forTimeInterval: 2); foto("1-pemilih-file-ditutup")
+        // Foto dari galeri bawaan simulator
+        let foto1 = cari("Foto produk, Pilih file"); gulirKe(foto1, "Unggah foto"); foto1.tap(); Thread.sleep(forTimeInterval: 8); foto("1-galeri")
+        let gambar = app.images.matching(NSPredicate(format: "label BEGINSWITH 'Photo' OR label BEGINSWITH 'Foto'")).firstMatch
+        if gambar.exists && gambar.isHittable { gambar.tap() } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.17, dy: 0.33)).tap() }
+        ada(berisi("terunggah"), "Foto terunggah", 40); foto("1-unggah")
     }
 
     func testMendatar() {
