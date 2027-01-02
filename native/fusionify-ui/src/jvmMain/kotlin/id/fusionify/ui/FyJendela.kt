@@ -48,6 +48,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.window.FrameWindowScope
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.WindowDecoration
@@ -88,6 +89,12 @@ internal fun tempatTempel(area: Rectangle, t: FyTempel): Rectangle? = when (t) {
     FyTempel.Kanan -> Rectangle(area.x + area.width / 2, area.y, area.width - area.width / 2, area.height)
 }
 
+/** [b] dikecilkan dan digeser seperlunya supaya seluruhnya ada di dalam [area]. */
+internal fun muatkan(area: Rectangle, b: Rectangle): Rectangle {
+    val l = minOf(b.width, area.width); val t = minOf(b.height, area.height)
+    return Rectangle(b.x.coerceIn(area.x, area.x + area.width - l), b.y.coerceIn(area.y, area.y + area.height - t), l, t)
+}
+
 /** Tujuan tempel saat kursor menyentuh tepi [layar] sambil menyeret jendela. */
 internal fun zonaTempel(layar: Rectangle, m: Point): FyTempel? = when {
     m.x <= layar.x + 4 -> FyTempel.Kiri
@@ -106,13 +113,16 @@ class FyKeadaanJendela internal constructor(val dasar: WindowState, private val 
 
     init {
         // Dipulihkan sebelum jendelanya tampil, supaya tidak meloncat. Diabaikan kalau layarnya sudah tidak ada (mis. monitor kedua dicabut).
-        if (!GraphicsEnvironment.isHeadless()) muat(berkas)?.let { (b, t) ->
-            val layar = GraphicsEnvironment.getLocalGraphicsEnvironment().screenDevices.map { it.defaultConfiguration }.firstOrNull { val i = it.bounds.intersection(b); i.width >= 120 && i.height >= 60 } ?: return@let
-            val kini = tempatTempel(areaKerja(layar), t) ?: b
-            bebas = b; tempel = t
-            dasar.size = DpSize(kini.width.dp, kini.height.dp); dasar.position = WindowPosition(kini.x.dp, kini.y.dp)
+        // Di laptop kecil ukuran bawaannya bisa melebihi layar, jadi selalu dimuatkan dulu ke area kerja.
+        if (!GraphicsEnvironment.isHeadless()) {
+            val lingkungan = GraphicsEnvironment.getLocalGraphicsEnvironment(); val ingat = muat(berkas)
+            val layar = ingat?.let { (b) -> lingkungan.screenDevices.map { it.defaultConfiguration }.firstOrNull { val i = it.bounds.intersection(b); i.width >= 120 && i.height >= 60 } }
+            if (layar != null) { val a = areaKerja(layar); bebas = muatkan(a, ingat.first); tempel = ingat.second; taruh(tempatTempel(a, tempel) ?: bebas!!) }
+            else if (dasar.size.isSpecified) { val a = areaKerja(lingkungan.defaultScreenDevice.defaultConfiguration); val l = dasar.size.width.value.toInt(); val t = dasar.size.height.value.toInt(); taruh(muatkan(a, Rectangle(a.x + (a.width - l) / 2, a.y + (a.height - t) / 2, l, t))) }
         }
     }
+
+    private fun taruh(b: Rectangle) { dasar.size = DpSize(b.width.dp, b.height.dp); dasar.position = WindowPosition(b.x.dp, b.y.dp) }
 
     /** Tempelkan jendela, atau kembalikan ke ukuran semula dengan [FyTempel.Bebas]. */
     fun tempelkan(t: FyTempel) { val j = jendela ?: return; tempelkan(t, j.graphicsConfiguration) }

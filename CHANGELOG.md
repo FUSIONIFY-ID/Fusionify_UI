@@ -8,7 +8,8 @@
 - **Komponen baru untuk semua platform**: `FySisi` (sidebar penuh, otomatis di `FyRangka` mulai 840dp, termasuk tablet Android), `FyPalet` + `FyTombolPalet` (palet perintah), `FyMenu` + `FyWilayahMenu` (menu dan klik kanan), `FyTombolKeyboard`, `FyBilahGulir`.
 - **Tetikus dan papan ketik**: stiker terangkat saat disorot, tombol ikon punya petunjuk, cincin fokus hanya muncul untuk papan ketik dan bukan klik.
 - "Kurangi gerakan" ikut pengaturan Windows (Efek animasi) dan GNOME.
-- Maskot kecil di layar biasa (1x) lebih halus.
+- Maskot kecil di layar biasa (1x) lebih halus, termasuk di komputer tanpa kartu grafis (`ImageBitmap.diperkecil`).
+- Jendela selalu muat di layar saat dibuka, juga di laptop kecil atau setelah ganti monitor.
 - Aplikasi contoh desktop `native/contoh-desktop`: pemasang `.msi` dan `.deb`, serta versi tanpa pasang, dibuat GitHub Actions (workflow Native). Di sana aplikasinya dibuka dan difoto di Windows dan Linux.
 
 ## 1.25.0 · 2 Januari 2027

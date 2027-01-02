@@ -36,6 +36,17 @@ class DesktopTest {
         assertEquals(a.x + a.width, b.x); assertEquals(area.x + area.width, b.x + b.width); assertEquals(728, b.height); assertNull(tempatTempel(area, FyTempel.Bebas))
     }
 
+    @Test fun jendelaSelaluMuatDiLayar() {
+        val kecil = Rectangle(0, 0, 1024, 720)
+        assertEquals(Rectangle(0, 0, 1024, 720), muatkan(kecil, Rectangle(-48, -20, 1120, 760)))
+        assertEquals(Rectangle(324, 220, 700, 500), muatkan(kecil, Rectangle(900, 600, 700, 500)))
+        assertEquals(Rectangle(1930, 40, 800, 600), muatkan(Rectangle(1920, 30, 1366, 738), Rectangle(1930, 40, 800, 600)))
+    }
+
+    @Test fun gambarDikecilkanBertahap() {
+        val g = androidx.compose.ui.graphics.ImageBitmap(420, 600); assertEquals(600, g.diperkecil(400).height); val k = g.diperkecil(64); assertEquals(75, k.height); assertEquals(53, k.width)
+    }
+
     @Test fun ingatanJendelaRusakDiabaikan() {
         val f = File.createTempFile("jendela", ".properties")
         f.writeText("x=10\ny=20\nlebar=100\ntinggi=900\ntempel=Kanan\n"); assertEquals(Rectangle(10, 20, 360, 900) to FyTempel.Kanan, FyKeadaanJendela.muat(f))

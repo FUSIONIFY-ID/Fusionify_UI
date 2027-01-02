@@ -49,12 +49,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.graphics.takeOrElse
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -64,11 +68,12 @@ import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import id.fusionify.ui.aset.Res
 import id.fusionify.ui.aset.*
+import id.fusionify.ui.aset.Res
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.imageResource
@@ -168,7 +173,23 @@ enum class FyPose(internal val gambar: DrawableResource) {
 }
 
 @Composable
-fun FyMaskot(pose: FyPose, modifier: Modifier = Modifier, tinggi: Dp = 160.dp, ket: String? = null) = imageResource(pose.gambar).let { g -> Image(remember(g) { BitmapPainter(g, filterQuality = FilterQuality.Medium) }, ket, modifier.height(tinggi)) }
+fun FyMaskot(pose: FyPose, modifier: Modifier = Modifier, tinggi: Dp = 160.dp, ket: String? = null) {
+    val g = imageResource(pose.gambar); val px = with(LocalDensity.current) { tinggi.roundToPx() }
+    Image(remember(g, px) { BitmapPainter(g.diperkecil(px)) }, ket, modifier.height(tinggi))
+}
+
+/**
+ * Gambar dikecilkan setengah demi setengah sampai kurang dari dua kali [tinggi] piksel.
+ * Sekali kecil langsung jauh membuat garisnya putus-putus, terutama di komputer tanpa kartu grafis.
+ */
+fun ImageBitmap.diperkecil(tinggi: Int): ImageBitmap {
+    var g = this; val cat = Paint().apply { filterQuality = FilterQuality.Low }
+    while (tinggi > 0 && g.height >= tinggi * 2 && g.width > 1) {
+        val b = ImageBitmap((g.width + 1) / 2, (g.height + 1) / 2)
+        Canvas(b).drawImageRect(g, dstSize = IntSize(b.width, b.height), paint = cat); g = b
+    }
+    return g
+}
 
 /** Gelembung bicara maskot, ditulis tangan. */
 @Composable
