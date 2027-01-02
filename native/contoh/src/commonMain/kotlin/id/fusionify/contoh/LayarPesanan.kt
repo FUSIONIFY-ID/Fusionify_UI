@@ -54,7 +54,7 @@ internal fun FabPesanan(d: DaftarPesanan, lebar: Boolean) {
 internal fun LayarPesanan(d: DaftarPesanan, lepas: FyLepas<Int>) = FyLayar(Modifier.fillMaxSize()) {
     val w = FyTema.warna; val total = d.isi.size + d.selesai; val gulir = rememberLazyListState()
     Box(Modifier.fillMaxSize()) {
-    LazyColumn(Modifier.fillMaxSize(), gulir, contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 24.dp, bottom = 110.dp), verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    LazyColumn(Modifier.fillMaxSize(), gulir, flingBehavior = fyLuncur(), contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 24.dp, bottom = 110.dp), verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         item(key = "judul") {
             Row(Modifier.lebar(), Arrangement.SpaceBetween, Alignment.CenterVertically) { FyJudul("Pesanan"); FyLabelContoh() }
         }

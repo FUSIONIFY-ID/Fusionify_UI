@@ -40,6 +40,11 @@ import id.fusionify.ui.*
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
+private val KOTA = listOf(
+    "Jawa Barat" to "Bogor Depok Bekasi Bandung Cimahi Cirebon Sukabumi Tasikmalaya Banjar", "Banten" to "Tangerang Serang Cilegon", "Jawa Tengah" to "Semarang Surakarta Magelang Pekalongan Salatiga Tegal",
+    "Jawa Timur" to "Surabaya Malang Batu Blitar Kediri Madiun Mojokerto Pasuruan Probolinggo", "Sumatera Utara" to "Medan Binjai Padangsidimpuan Sibolga", "Sulawesi Selatan" to "Makassar Palopo Parepare",
+).flatMap { (prov, kota) -> kota.split(' ').map { FyPilihan(it, it, kelompok = prov, kata = if (it == "Surakarta") "solo" else "") } }
+
 @Composable
 private fun Bagian(judul: String, isi: @Composable () -> Unit) = Column(Modifier.fillMaxWidth().padding(top = 8.dp), Arrangement.spacedBy(12.dp)) { FyTeks(judul, gaya = FyTema.teks.judulS); isi() }
 
@@ -50,6 +55,9 @@ internal fun LayarKomponen() {
     var tab by rememberSaveable { mutableIntStateOf(0) }; var a by rememberSaveable { mutableStateOf(true) }; var b by rememberSaveable { mutableStateOf(false) }
     var c1 by rememberSaveable { mutableStateOf(true) }; var c2 by rememberSaveable { mutableStateOf(false) }; var saring by rememberSaveable { mutableIntStateOf(0) }
     var lembar by remember { mutableStateOf(false) }; var dialog by remember { mutableStateOf(false) }; var maju by rememberSaveable { mutableFloatStateOf(0.58f) }
+    val papan = LocalFocusManager.current
+    var tanggal by remember { mutableStateOf<FyTanggal?>(null) }; var rentang by remember { mutableStateOf<FyRentang?>(null) }; var jam by remember { mutableStateOf<FyWaktu?>(null) }
+    var kota by rememberSaveable { mutableStateOf<String?>(null) }; var kode by rememberSaveable { mutableStateOf("") }; var salah by remember { mutableStateOf<String?>(null) }
     LayarGulir("Komponen", "Coba sentuh semuanya. Yang melayang bisa ditekan, yang rata sedang dipakai.") {
         val simpan = rememberFyKerja(); val gagal = rememberFyKerja(); var pesan by remember { mutableStateOf<String?>(null) }
         Bagian("Tombol") {
@@ -64,7 +72,17 @@ internal fun LayarKomponen() {
         Bagian("Pilihan") {
             FySegmen(listOf("Hari", "Minggu", "Bulan"), tab, { tab = it })
             FyKartu { Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) { FySakelar(a, { a = it }, "Notifikasi pesanan"); FySakelar(b, { b = it }, "Suara"); FyCentang(c1, { c1 = it }, "Kirim struk lewat email"); FyCentang(c2, { c2 = it }, "Ingat pilihan ini") } }
-            Row(Modifier.horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) { listOf("Semua", "Baru", "Diproses", "Selesai").forEachIndexed { i, t -> FyChipPilih(t, i == saring, { saring = i }) } }
+            Row(Modifier.horizontalScroll(rememberScrollState(), flingBehavior = fyLuncur()), Arrangement.spacedBy(8.dp)) { listOf("Semua", "Baru", "Diproses", "Selesai").forEachIndexed { i, t -> FyChipPilih(t, i == saring, { saring = i }) } }
+        }
+        Bagian("Tanggal, jam, dan pilihan") {
+            FyPilihTanggal(tanggal, { tanggal = it }, "Tanggal acara", petunjuk = "Pilih tanggal", min = FyTanggal.hariIni(), bantuan = "Ketuk nama bulannya untuk pindah bulan lewat segel.")
+            FyPilihRentang(rentang, { rentang = it }, "Periode laporan", petunjuk = "Pilih periode", cepat = FyRentangCepat.entries)
+            FyPilihJam(jam, { jam = it }, "Jam mulai", petunjuk = "Pilih jam", min = FyWaktu(8, 0), maks = FyWaktu(21, 0))
+            FyPilihCari(KOTA, kota, { kota = it }, "Kota", petunjuk = "Pilih kota")
+        }
+        Bagian("Kode verifikasi") {
+            FyKodeOtp(kode, { kode = it; salah = null }, "Kode dari SMS", onLengkap = { if (it == "123456") { salah = "Kodenya belum cocok. Coba cek lagi."; kode = "" } else { papan.clearFocus(); snackbar.tampil("Kode diterima") } }, galat = salah, bantuan = "Contoh: 123456 dianggap salah, yang lain diterima.")
+            FyKirimUlang({ snackbar.tampil("Ini contoh, tidak ada SMS yang dikirim") })
         }
         Bagian("Status dan hitungan") {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { FyChip("Aktif", FyStatus.Aktif); FyChip("Beta", FyStatus.Beta); FyChip("Dalam pengembangan", FyStatus.Dikembangkan); FyChip("Direncanakan", FyStatus.Direncanakan); FyChip("Layanan berakhir", FyStatus.Berakhir) }
@@ -92,7 +110,7 @@ internal fun LayarIkon() = FyLayar(Modifier.fillMaxSize()) {
     val w = FyTema.warna; val snackbar = LocalFySnackbar.current; var cari by rememberSaveable { mutableStateOf("") }; var terisi by rememberSaveable { mutableStateOf(0) }
     val hasil = remember(cari, terisi) { val q = cari.trim().lowercase(); FyGambar.entries.filter { (q.isEmpty() || q in it.nama || q in it.kata) && (terisi == 0 || it.adaTerisi) } }
     val gulir = rememberLazyGridState()
-    LazyVerticalGrid(GridCells.Adaptive(92.dp), Modifier.fillMaxSize(), gulir, contentPadding = PaddingValues(20.dp, 24.dp, 20.dp, 40.dp), verticalArrangement = Arrangement.spacedBy(6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    LazyVerticalGrid(GridCells.Adaptive(92.dp), Modifier.fillMaxSize(), gulir, flingBehavior = fyLuncur(), contentPadding = PaddingValues(20.dp, 24.dp, 20.dp, 40.dp), verticalArrangement = Arrangement.spacedBy(6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         item(key = "atas", span = { GridItemSpan(maxLineSpan) }) {
             Column(Modifier.padding(bottom = 10.dp), Arrangement.spacedBy(14.dp)) { FyJudul("${FyGambar.entries.size} ikon"); FyKolomCari(cari, { cari = it }, "Cari, misalnya kopi atau kirim"); FySegmen(listOf("Garis", "Terisi"), terisi, { terisi = it }) }
         }

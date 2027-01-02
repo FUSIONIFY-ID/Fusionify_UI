@@ -1,8 +1,20 @@
 package id.fusionify.ui
 
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.IntSize
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -49,6 +61,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -76,7 +89,7 @@ fun FyKolom(
         LaunchedEffect(titik, fokus, galat != null) { titik.kolom(sasaran, fokus, galat != null) }
         DisposableEffect(titik) { onDispose { titik.lupakan(sasaran) } }
     }
-    Column(modifier.alpha(if (aktif) 1f else 0.5f), Arrangement.spacedBy(6.dp)) {
+    Column(modifier.tampilUtuh(fokus && satuBaris && labelTampil, galat).alpha(if (aktif) 1f else 0.5f), Arrangement.spacedBy(6.dp)) {
         if (labelTampil) Row(Modifier.clearAndSetSemantics { }, verticalAlignment = Alignment.CenterVertically) {
             FyTeks(label, gaya = g.tebal); Spacer(Modifier.width(7.dp)); Box(Modifier.size(11.dp).fySasaran(sasaran))
         }
@@ -101,10 +114,51 @@ fun FyKolom(
                 }
             },
         )
-        if (galat != null) Row(Modifier.semantics { liveRegion = LiveRegionMode.Polite }, Arrangement.spacedBy(6.dp), Alignment.CenterVertically) {
-            FyIkon(FyGambar.Galat, ukuran = 18.dp, warna = w.danger, titik = w.danger); FyTeks(galat, gaya = g.kecil, warna = w.danger)
-        } else if (bantuan != null) FyTeks(bantuan, gaya = g.kecil, warna = w.ink2)
+        PesanKolom(galat, bantuan)
     }
+}
+
+/** Kolom yang isinya dipilih, bukan diketik: seluruh kolomnya satu tombol. [terbuka] = tempat memilihnya sedang tampil. */
+@Composable
+internal fun KolomPilih(isi: String, petunjuk: String, label: String, ikon: FyGambar, terbuka: Boolean, onBuka: () -> Unit, modifier: Modifier, galat: String?, bantuan: String?, aktif: Boolean) {
+    val w = FyTema.warna; val g = FyTema.teks; val sumber = remember { MutableInteractionSource() }
+    val titik = LocalFyTitik.current; val sasaran = remember { FySasaran() }
+    if (titik != null) {
+        LaunchedEffect(titik, terbuka, galat != null) { titik.kolom(sasaran, terbuka, galat != null) }
+        DisposableEffect(titik) { onDispose { titik.lupakan(sasaran) } }
+    }
+    Column(modifier.alpha(if (aktif) 1f else 0.5f), Arrangement.spacedBy(6.dp)) {
+        Row(Modifier.clearAndSetSemantics { }, verticalAlignment = Alignment.CenterVertically) { FyTeks(label, gaya = g.tebal); Spacer(Modifier.width(7.dp)); Box(Modifier.size(11.dp).fySasaran(sasaran)) }
+        Row(
+            Modifier.fillMaxWidth().clickable(sumber, null, aktif, role = Role.DropdownList, onClick = onBuka).tangan(aktif).fyFokus(sumber, FySudut.m)
+                .semantics(mergeDescendants = true) { contentDescription = label; stateDescription = isi.ifEmpty { petunjuk }; if (galat != null) error(galat) }
+                .drawBehind { kotakStiker(w.field, if (galat != null) w.danger else if (terbuka) w.textBlue else w.edge, FySudut.m, if (terbuka) 3.dp else TebalGaris) }
+                .defaultMinSize(minHeight = 54.dp).padding(start = 16.dp, end = 14.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically,
+        ) {
+            FyTeks(isi.ifEmpty { petunjuk }, Modifier.weight(1f).clearAndSetSemantics { }, warna = if (isi.isEmpty()) w.placeholder else w.ink, maksBaris = 1)
+            FyIkon(ikon, warna = w.textBlue, ukuran = 22.dp)
+        }
+        PesanKolom(galat, bantuan)
+    }
+}
+
+/** Saat kolomnya dipakai, seluruhnya digulir masuk layar termasuk pesan di bawahnya. Tanpa ini pesan galatnya tertutup papan ketik, karena yang dijaga sistem cuma kotak isiannya. */
+@Composable
+internal fun Modifier.tampilUtuh(dipakai: Boolean, galat: String?): Modifier {
+    val bawa = remember { BringIntoViewRequester() }; var ukuran by remember { mutableStateOf(IntSize.Zero) }
+    val papan = WindowInsets.ime; val d = LocalDensity.current
+    LaunchedEffect(dipakai, galat) {
+        if (dipakai) snapshotFlow { papan.getBottom(d) to ukuran }.collectLatest { (_, u) -> delay(80); bawa.bringIntoView(Rect(0f, 0f, u.width.toFloat(), u.height + with(d) { 14.dp.toPx() })) }
+    }
+    return bringIntoViewRequester(bawa).onSizeChanged { ukuran = it }
+}
+
+@Composable
+internal fun PesanKolom(galat: String?, bantuan: String?) {
+    val w = FyTema.warna; val g = FyTema.teks
+    if (galat != null) Row(Modifier.semantics { liveRegion = LiveRegionMode.Polite }, Arrangement.spacedBy(6.dp), Alignment.CenterVertically) {
+        FyIkon(FyGambar.Galat, ukuran = 18.dp, warna = w.danger, titik = w.danger); FyTeks(galat, gaya = g.kecil, warna = w.danger)
+    } else if (bantuan != null) FyTeks(bantuan, gaya = g.kecil, warna = w.ink2)
 }
 
 /** Kolom cari satu baris, tanpa label yang terlihat. */

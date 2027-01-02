@@ -138,11 +138,11 @@ fun FyTombol(
 
 /** Tombol bulat berisi ikon saja. [terisi] = ikon terisi, misalnya hati yang sudah disukai. [ket] wajib karena tidak ada teksnya. */
 @Composable
-fun FyTombolIkon(ikon: FyGambar, ket: String, onClick: () -> Unit, modifier: Modifier = Modifier, warna: Color = Color.Unspecified, terisi: Boolean = false) {
+fun FyTombolIkon(ikon: FyGambar, ket: String, onClick: () -> Unit, modifier: Modifier = Modifier, warna: Color = Color.Unspecified, terisi: Boolean = false, aktif: Boolean = true) {
     val sumber = remember { MutableInteractionSource() }
     val ditekan by sumber.collectIsPressedAsState(); val disorot by sumber.collectIsHoveredAsState()
     val latar = FyTema.warna.surface2
-    Box(modifier.size(48.dp).clickable(sumber, null, role = Role.Button, onClick = onClick).tangan().semantics { contentDescription = ket }.fyFokus(sumber, 99.dp)
+    Box(modifier.size(48.dp).alpha(if (aktif) 1f else 0.35f).clickable(sumber, null, aktif, role = Role.Button, onClick = onClick).tangan(aktif).semantics { contentDescription = ket }.fyFokus(sumber, 99.dp)
         .drawWithContent { if (ditekan || disorot) drawCircle(latar); drawContent() }, Alignment.Center) { FyIkon(ikon, warna = warna, terisi = terisi); FyPetunjuk(ket, sumber) }
 }
 

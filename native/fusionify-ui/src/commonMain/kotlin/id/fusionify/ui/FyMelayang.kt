@@ -155,7 +155,7 @@ fun FyMenu(terbuka: Boolean, onTutup: () -> Unit, isi: List<FyIsiMenu>, titik: I
     Popup(remember(titik) { DiTitik(titik) }, onTutup, PopupProperties(focusable = true)) {
         LaunchedEffect(Unit) { runCatching { fokus.requestFocus() } }
         CompositionLocalProvider(LocalFyWarnaIsi provides w.ink) {
-            Column(Modifier.padding(4.dp).width(IntrinsicSize.Max).widthIn(min = 210.dp, max = 340.dp).fyStiker(w.card, FySudut.m, 5.dp).padding(6.dp).verticalScroll(rememberScrollState())
+            Column(Modifier.padding(4.dp).width(IntrinsicSize.Max).widthIn(min = 210.dp, max = 340.dp).fyStiker(w.card, FySudut.m, 5.dp).padding(6.dp).verticalScroll(rememberScrollState(), flingBehavior = fyLuncur())
                 .onPreviewKeyEvent { e ->
                     if (e.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
                     when (e.key) {
@@ -261,7 +261,7 @@ fun FyPalet(terbuka: Boolean, onTutup: () -> Unit, perintah: List<FyPerintah>, p
                         FyTombolKeyboard("Esc")
                     }
                     Box(Modifier.fillMaxWidth().height(1.dp).background(w.line))
-                    Column(Modifier.fillMaxWidth().weight(1f, fill = false).verticalScroll(gulir).padding(8.dp)) {
+                    Column(Modifier.fillMaxWidth().weight(1f, fill = false).verticalScroll(gulir, flingBehavior = fyLuncur()).padding(8.dp)) {
                         if (hasil.isEmpty()) FyTeks(FyTema.bahasa.tidakKetemu, Modifier.padding(14.dp), warna = w.ink2)
                         hasil.forEachIndexed { i, p ->
                             if (i == 0 || hasil[i - 1].kelompok != p.kelompok) FyTeks(p.kelompok.uppercase(), Modifier.padding(start = 11.dp, top = if (i == 0) 6.dp else 12.dp, bottom = 4.dp), FyTema.teks.label, w.ink3)

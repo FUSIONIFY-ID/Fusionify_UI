@@ -677,6 +677,23 @@ Uji: `KomponenTest.kt` (komponen), `AplikasiTest.kt` (alur aplikasi contoh, huru
 | `contoh-ios/` | Proyek Xcode, `Aplikasi/ContohApp.swift`, `Uji/UjiAplikasi.swift` (uji sentuh), `uji.sh` |
 | `FyTombol.kt`, `FyIsian.kt`, `FyNavigasi.kt`, `FyLepas.kt` | Getaran lewat `LocalHapticFeedback` |
 
+### Tambahan 1.29.0: tanggal, pilihan, dan kode di aplikasi
+
+| File | Isi |
+| --- | --- |
+| `commonMain/FyTanggal.kt` | `FyTanggal`, `FyRentang`, `FyRentangCepat`, `FyWaktu`; `tanggalPerangkat()` (expect) untuk tanggal hari ini di tiap sistem |
+| `commonMain/FyKalender.kt` | `FySegelBulan`, `FyKalender`, `FyPilihTanggal`, `FyPilihRentang` |
+| `commonMain/FyPilih.kt` | `FyPilihan`, `FyPilihCari`, `FyPilihJam` |
+| `commonMain/FyKode.kt` | `FyKodeOtp`, `FyKirimUlang`, `rapikanKode` |
+| `FyPermukaan.kt` `WadahPilih`, `FyIsian.kt` `KolomPilih` | Wadah (lembar di HP, kartu mulai 600dp) dan kolom yang dipakai semua pemilih |
+| `jvmTest/IsianTest.kt`, `GambarIsian.kt` | Uji (kalender dibandingkan dengan `java.time` selama 400 tahun) dan foto ke `build/gambar` |
+
+Temuan iOS: luncuran bawaan Compose (`0.998` per milidetik, berhenti saat sisa jaraknya 0,5 piksel) bergerak 3,3 detik untuk dorongan 262 titik per detik, padahal sudah terlihat diam jauh sebelumnya. Ketukan selama itu hanya menghentikan layar. `fyLuncur()` di `FyGulir.kt` mengakhirinya di 16 dp per detik.
+
+Temuan: sistem hanya menjaga kotak isian tetap terlihat saat papan ketik muncul, bukan pesan di bawahnya. `Modifier.tampilUtuh` di `FyIsian.kt` menggulir seluruh kolomnya; kolom baru wajib memakainya.
+
+Temuan: di Android, Compose menaruh `contentDescription` di simpul anak dan tanda terpilih di induknya. Uji adb harus melihat keduanya.
+
 ### Tambahan 1.28.0: keluar dan belum disimpan
 
 | File | Isi |

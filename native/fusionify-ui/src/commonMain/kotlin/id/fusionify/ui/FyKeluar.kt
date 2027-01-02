@@ -64,7 +64,7 @@ fun FyPamit(onMasuk: () -> Unit, modifier: Modifier = Modifier) {
     val b = FyTema.bahasa
     FyLayar(modifier.fillMaxSize().background(FyTema.warna.paper)) { BoxWithConstraints(Modifier.windowInsetsPadding(WindowInsets.safeDrawing)) {
         val pendek = maxHeight < 440.dp
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp), Arrangement.spacedBy(10.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) {
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState(), flingBehavior = fyLuncur()).padding(24.dp), Arrangement.spacedBy(10.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) {
             if (!pendek) FyGelembung(b.dadah); FyMaskot(FyPose.Sambut, tinggi = if (pendek) 120.dp else 200.dp)
             FyJudul(b.sudahKeluar); FyTeks(b.sudahKeluarIsi, Modifier.widthIn(max = 360.dp), warna = FyTema.warna.ink2, rata = TextAlign.Center)
             FyTombol(b.masukLagi, onMasuk, Modifier.padding(top = 8.dp).widthIn(min = 220.dp))

@@ -109,6 +109,9 @@ setContent {
 | Titik dan segel | `FyLayar`, `FyJudul`, `FyTitik`, `FySegelHitung`, `FyPemuat`, `FyKerja` |
 | Aksi | `FyTombol`, `FyTombolIkon`, `FyTombolTeks`, `FyFab` |
 | Isian | `FyKolom`, `FyKolomCari`, `FySakelar`, `FyCentang`, `FySegmen`, `FyChipPilih` |
+| Tanggal dan jam | `FyPilihTanggal`, `FyPilihRentang` + `FyRentangCepat`, `FyPilihJam`, `FyKalender`, `FySegelBulan`, `FyTanggal`, `FyRentang`, `FyWaktu` |
+| Pilihan dan kode | `FyPilihCari` + `FyPilihan` (lebih dari sekitar 10 pilihan), `FyKodeOtp`, `FyKirimUlang` |
+| Gulir | `fyLuncur()` untuk `flingBehavior` di semua daftar dan layar yang digulir, `FyBilahGulir` |
 | Navigasi | `FyRangka` (bar bawah di HP, rel mulai 600dp, sidebar mulai 840dp), `FyBarBawah`, `FyRel`, `FySisi`, `LocalFySnackbar` |
 | Tetikus dan papan ketik | `FyMenu`, `FyWilayahMenu` (klik kanan), `FyPalet`, `FyTombolPalet`, `FyTombolKeyboard`, `FyBilahGulir` |
 | Jendela (Windows, Linux) | `FyJendela`, `FyBingkaiJendela`, `rememberFyJendela`, `FyTempel` |
@@ -116,6 +119,17 @@ setContent {
 | Permukaan | `FyKartu`, `FyIsiBaris`, `FyBarisLepas` + `rememberFyLepas`, `FyLembar`, `FyDialog` |
 | Status | `FyChip`, `FyLabelContoh`, `FyLencana`, `FyKemajuan`, `FyAvatar` |
 | Maskot | `FyMaskot`, `FyGelembung`, `FyKeadaan` |
+
+Tanggal, pilihan, dan kode:
+
+```kotlin
+var tanggal by remember { mutableStateOf<FyTanggal?>(null) }
+FyPilihTanggal(tanggal, { tanggal = it }, "Tanggal acara", min = FyTanggal.hariIni())
+FyPilihCari(kota.map { FyPilihan(it.kode, it.nama, kelompok = it.provinsi) }, pilih, { pilih = it }, "Kota")
+FyKodeOtp(kode, { kode = it; galat = null }, "Kode dari SMS", onLengkap = { periksa(it) }, galat = galat)
+```
+
+Kirim ke server dengan `tanggal.iso` (`2027-08-17`) dan `jam.iso` (`09:30`), bukan teks yang tampil. Kalau kodenya salah, isi `galat` dan kosongkan `kode`.
 
 Proses dari tombol:
 
@@ -150,4 +164,4 @@ items(pesanan, key = { it.id }) { p ->
 
 ## Yang belum ada
 
-Pemilih tanggal dan jam, daftar pilihan dengan pencarian, kode OTP, unggah file, slider, carousel, dan grafik. Versi webnya ada di `css/controls.css`. Di desktop: pintasan Windows + panah tidak menempelkan jendela (pakai seret, klik dua kali, atau klik kanan di bilah judul), dan tema "ikut sistem" di Linux tergantung desktopnya. Pembagian layar di engsel HP lipat juga belum; yang sudah baru perpindahan bar bawah ke rel.
+Unggah file, slider, carousel, dan grafik. Versi webnya ada di `css/controls.css`. Di desktop: pintasan Windows + panah tidak menempelkan jendela (pakai seret, klik dua kali, atau klik kanan di bilah judul), dan tema "ikut sistem" di Linux tergantung desktopnya. Pembagian layar di engsel HP lipat juga belum; yang sudah baru perpindahan bar bawah ke rel.

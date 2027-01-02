@@ -6,7 +6,7 @@ final class UjiAplikasi: XCTestCase {
     let app = XCUIApplication()
     let jejak = NSTemporaryDirectory() + "jejak.txt"
 
-    override func setUp() { continueAfterFailure = false; XCUIDevice.shared.orientation = .portrait }
+    override func setUp() { continueAfterFailure = false }
 
     private func buka(_ arg: String...) { app.launchArguments = arg; app.launchEnvironment["JEJAK"] = jejak; app.launch() }
 
@@ -109,8 +109,37 @@ final class UjiAplikasi: XCTestCase {
         cari("Masuk lagi").tap(); ada(berisi("Kopi susu"), "Masuk lagi")
     }
 
+    /// Gulir sampai tampil, tunggu sampai terlihat diam (kurang dari 1 titik dalam 0,3 detik). Setelah itu satu ketukan harus cukup: layar yang diam-diam masih meluncur akan menelannya.
+    private func gulirKe(_ e: XCUIElement, _ ket: String) {
+        func diam() { for _ in 0..<20 { let y = e.exists ? e.frame.minY : 0; Thread.sleep(forTimeInterval: 0.3); if e.exists && abs(e.frame.minY - y) < 1 { return } } }
+        for _ in 0..<14 {
+            diam()
+            if e.exists && e.isHittable && e.frame.minY > app.frame.height * 0.12 && e.frame.maxY < app.frame.height * 0.72 { return }
+            let a = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.62)); a.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.42)))
+        }
+        foto("gagal-gulir"); XCTFail("\(ket) tidak ketemu saat digulir\n\(app.debugDescription)")
+    }
+
+    func testTanggalDanPilihan() {
+        buka("--layar=1"); let bulan = "Januari Februari Maret April Mei Juni Juli Agustus September Oktober November Desember".split(separator: " ")
+        let k = Calendar(identifier: .gregorian).dateComponents([.year, .month], from: Date()); let tahun = k.year! + 1
+        let tanggal = cari("Tanggal acara"); gulirKe(tanggal, "Kolom tanggal"); tanggal.tap()
+        let judul = cari("\(bulan[k.month! - 1]) \(k.year!), Pilih bulan"); ada(judul, "Kalender"); foto("1-tanggal"); judul.tap()
+        ada(cari("Tahun berikutnya"), "Segel bulan"); foto("1-segel-bulan"); cari("Tahun berikutnya").tap(); ada(cari("Maret \(tahun)"), "Kelopak Maret"); cari("Maret \(tahun)").tap()
+        ada(berisi(", 15 Maret \(tahun)"), "Hari 15"); berisi(", 15 Maret \(tahun)").tap(); ada(berisi("15 Mar \(tahun)"), "Tanggal terpilih")
+        let kota = cari("Kota"); gulirKe(kota, "Kolom kota"); kota.tap(); ada(cari("Cari"), "Kolom cari"); cari("Cari").tap(); ada(app.keyboards.firstMatch, "Papan ketik"); app.typeText("solo")
+        ada(cari("Surakarta"), "Surakarta"); foto("1-cari-kota"); cari("Surakarta").tap(); XCTAssertTrue(cari("Cari").waitForNonExistence(timeout: 5)); ada(berisi("Surakarta"), "Kota terpilih")
+    }
+
+    func testKodeVerifikasi() {
+        buka("--layar=1"); let kode = cari("Kode dari SMS, 6 digit"); gulirKe(kode, "Kolom kode"); kode.tap(); ada(app.keyboards.firstMatch, "Papan ketik")
+        app.typeText("123456"); let pesan = cari("Kodenya belum cocok. Coba cek lagi."); ada(pesan, "Pesan kode salah"); foto("1-kode-salah")
+        XCTAssertLessThan(pesan.frame.maxY, app.keyboards.firstMatch.frame.minY, "pesan galat tertutup papan ketik")
+        app.typeText("482913"); ada(berisi("Kode diterima"), "Kode diterima"); foto("1-kode-benar")
+    }
+
     func testMendatar() {
-        buka(); ada(berisi("Kopi susu"), "Pesanan"); XCUIDevice.shared.orientation = .landscapeLeft; Thread.sleep(forTimeInterval: 1.5)
+        buka(); ada(berisi("Kopi susu"), "Pesanan"); XCUIDevice.shared.orientation = .landscapeLeft; defer { XCUIDevice.shared.orientation = .portrait }; Thread.sleep(forTimeInterval: 1.5)
         foto("0-pesanan-mendatar"); XCTAssertTrue(cari("Setelan").isHittable || app.frame.height < 500)
     }
 }
