@@ -55,6 +55,7 @@ internal fun LayarKomponen() {
     var tab by rememberSaveable { mutableIntStateOf(0) }; var a by rememberSaveable { mutableStateOf(true) }; var b by rememberSaveable { mutableStateOf(false) }
     var c1 by rememberSaveable { mutableStateOf(true) }; var c2 by rememberSaveable { mutableStateOf(false) }; var saring by rememberSaveable { mutableIntStateOf(0) }
     var lembar by remember { mutableStateOf(false) }; var dialog by remember { mutableStateOf(false) }; var maju by rememberSaveable { mutableFloatStateOf(0.58f) }
+    val papan = LocalFocusManager.current
     var tanggal by remember { mutableStateOf<FyTanggal?>(null) }; var rentang by remember { mutableStateOf<FyRentang?>(null) }; var jam by remember { mutableStateOf<FyWaktu?>(null) }
     var kota by rememberSaveable { mutableStateOf<String?>(null) }; var kode by rememberSaveable { mutableStateOf("") }; var salah by remember { mutableStateOf<String?>(null) }
     LayarGulir("Komponen", "Coba sentuh semuanya. Yang melayang bisa ditekan, yang rata sedang dipakai.") {
@@ -80,7 +81,7 @@ internal fun LayarKomponen() {
             FyPilihCari(KOTA, kota, { kota = it }, "Kota", petunjuk = "Pilih kota")
         }
         Bagian("Kode verifikasi") {
-            FyKodeOtp(kode, { kode = it; salah = null }, "Kode dari SMS", onLengkap = { if (it == "123456") { salah = "Kodenya belum cocok. Coba cek lagi."; kode = "" } else snackbar.tampil("Kode diterima") }, galat = salah, bantuan = "Contoh: 123456 dianggap salah, yang lain diterima.")
+            FyKodeOtp(kode, { kode = it; salah = null }, "Kode dari SMS", onLengkap = { if (it == "123456") { salah = "Kodenya belum cocok. Coba cek lagi."; kode = "" } else { papan.clearFocus(); snackbar.tampil("Kode diterima") } }, galat = salah, bantuan = "Contoh: 123456 dianggap salah, yang lain diterima.")
             FyKirimUlang({ snackbar.tampil("Ini contoh, tidak ada SMS yang dikirim") })
         }
         Bagian("Status dan hitungan") {

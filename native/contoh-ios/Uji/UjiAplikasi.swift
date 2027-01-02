@@ -131,7 +131,8 @@ final class UjiAplikasi: XCTestCase {
 
     func testKodeVerifikasi() {
         buka("--layar=1"); let kode = cari("Kode dari SMS, 6 digit"); gulirKe(kode, "Kolom kode"); kode.tap(); ada(app.keyboards.firstMatch, "Papan ketik")
-        app.typeText("123456"); ada(berisi("Kodenya belum cocok"), "Pesan kode salah"); foto("1-kode-salah")
+        app.typeText("123456"); let pesan = cari("Kodenya belum cocok. Coba cek lagi."); ada(pesan, "Pesan kode salah"); foto("1-kode-salah")
+        XCTAssertLessThan(pesan.frame.maxY, app.keyboards.firstMatch.frame.minY, "pesan galat tertutup papan ketik")
         app.typeText("482913"); ada(berisi("Kode diterima"), "Kode diterima"); foto("1-kode-benar")
     }
 

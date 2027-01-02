@@ -1,5 +1,16 @@
 package id.fusionify.ui
 
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.IntSize
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -78,7 +89,7 @@ fun FyKolom(
         LaunchedEffect(titik, fokus, galat != null) { titik.kolom(sasaran, fokus, galat != null) }
         DisposableEffect(titik) { onDispose { titik.lupakan(sasaran) } }
     }
-    Column(modifier.alpha(if (aktif) 1f else 0.5f), Arrangement.spacedBy(6.dp)) {
+    Column(modifier.tampilUtuh(fokus && satuBaris && labelTampil, galat).alpha(if (aktif) 1f else 0.5f), Arrangement.spacedBy(6.dp)) {
         if (labelTampil) Row(Modifier.clearAndSetSemantics { }, verticalAlignment = Alignment.CenterVertically) {
             FyTeks(label, gaya = g.tebal); Spacer(Modifier.width(7.dp)); Box(Modifier.size(11.dp).fySasaran(sasaran))
         }
@@ -129,6 +140,17 @@ internal fun KolomPilih(isi: String, petunjuk: String, label: String, ikon: FyGa
         }
         PesanKolom(galat, bantuan)
     }
+}
+
+/** Saat kolomnya dipakai, seluruhnya digulir masuk layar termasuk pesan di bawahnya. Tanpa ini pesan galatnya tertutup papan ketik, karena yang dijaga sistem cuma kotak isiannya. */
+@Composable
+internal fun Modifier.tampilUtuh(dipakai: Boolean, galat: String?): Modifier {
+    val bawa = remember { BringIntoViewRequester() }; var ukuran by remember { mutableStateOf(IntSize.Zero) }
+    val papan = WindowInsets.ime; val d = LocalDensity.current
+    LaunchedEffect(dipakai, galat) {
+        if (dipakai) snapshotFlow { papan.getBottom(d) to ukuran }.collectLatest { (_, u) -> delay(80); bawa.bringIntoView(Rect(0f, 0f, u.width.toFloat(), u.height + with(d) { 14.dp.toPx() })) }
+    }
+    return bringIntoViewRequester(bawa).onSizeChanged { ukuran = it }
 }
 
 @Composable

@@ -104,7 +104,7 @@ hilang("Cari")
 
 print("== kode verifikasi")
 K = "Kode dari SMS, 6 digit"; gulirKe(K); sentuh(K); adb("shell", "input", "text", "123456"); ada("Kodenya belum cocok. Coba cek lagi."); foto("kode-salah")
-sentuh(K); adb("shell", "input", "text", "482913"); ada("Kode diterima", 4); foto("kode-benar"); hilang("Kodenya belum cocok. Coba cek lagi."); kembali(); time.sleep(0.8)
+sentuh(K); adb("shell", "input", "text", "482913"); ada("Kode diterima", 4); foto("kode-benar"); hilang("Kodenya belum cocok. Coba cek lagi."); time.sleep(0.8)  # papan ketik menutup sendiri setelah kodenya benar
 if not cari("Setelan"): gagal("bar bawah tidak kembali setelah papan ketik ditutup")
 
 print("== keluar akun")

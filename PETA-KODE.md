@@ -688,6 +688,10 @@ Uji: `KomponenTest.kt` (komponen), `AplikasiTest.kt` (alur aplikasi contoh, huru
 | `FyPermukaan.kt` `WadahPilih`, `FyIsian.kt` `KolomPilih` | Wadah (lembar di HP, kartu mulai 600dp) dan kolom yang dipakai semua pemilih |
 | `jvmTest/IsianTest.kt`, `GambarIsian.kt` | Uji (kalender dibandingkan dengan `java.time` selama 400 tahun) dan foto ke `build/gambar` |
 
+Temuan: sistem hanya menjaga kotak isian tetap terlihat saat papan ketik muncul, bukan pesan di bawahnya. `Modifier.tampilUtuh` di `FyIsian.kt` menggulir seluruh kolomnya; kolom baru wajib memakainya.
+
+Temuan: di Android, Compose menaruh `contentDescription` di simpul anak dan tanda terpilih di induknya. Uji adb harus melihat keduanya.
+
 ### Tambahan 1.28.0: keluar dan belum disimpan
 
 | File | Isi |

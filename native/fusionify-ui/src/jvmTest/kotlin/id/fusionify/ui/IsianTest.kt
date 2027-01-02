@@ -1,5 +1,9 @@
 package id.fusionify.ui
 
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.runtime.getValue
@@ -83,6 +87,14 @@ class IsianTest {
         var j by mutableStateOf<FyWaktu?>(null); layar { FyPilihJam(j, { j = it }, "Jam mulai", min = FyWaktu(9, 30), maks = FyWaktu(21, 0)) }
         r.onNodeWithContentDescription("Jam mulai").performClick(); r.waitForIdle(); r.onNodeWithText("Pakai 09.30").assertIsEnabled()
         r.onNodeWithContentDescription("Menit 25").assertIsNotEnabled(); r.onNodeWithContentDescription("Jam 10").performClick(); r.onNodeWithContentDescription("Menit 25").assertIsEnabled().performClick(); r.waitForIdle(); r.onNodeWithText("Pakai 10.25").performClick(); r.waitForIdle(); assertEquals("10:25", j?.iso)
+    }
+
+    /** Pesan galat pernah tersembunyi di balik papan ketik iPhone: yang digulir masuk layar cuma kotaknya. */
+    @Test fun pesanGalatIkutTampil() {
+        var galat by mutableStateOf<String?>(null)
+        layar { Column(Modifier.requiredSize(400.dp, 130.dp).verticalScroll(rememberScrollState())) { Spacer(Modifier.height(400.dp)); FyKodeOtp("", { }, "Kode", galat = galat); FyKolom("", { }, "Nama", galat = galat?.let { "Nama salah" }); Spacer(Modifier.height(600.dp)) } }
+        r.onNodeWithContentDescription("Kode, 6 digit").requestFocus(); r.waitForIdle(); galat = "Belum cocok"; r.mainClock.advanceTimeBy(1500); r.waitForIdle(); r.onNodeWithText("Belum cocok").assertIsDisplayed()
+        r.onNodeWithContentDescription("Nama").requestFocus(); r.mainClock.advanceTimeBy(1500); r.waitForIdle(); r.onNodeWithText("Nama salah").assertIsDisplayed()
     }
 
     @Test fun kodeOtp() {

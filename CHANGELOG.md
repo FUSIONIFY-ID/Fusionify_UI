@@ -13,6 +13,7 @@
 - Di HP semuanya muncul dari bawah, di layar lebar jadi kartu di tengah.
 - `FyTanggal`, `FyRentang`, `FyWaktu`: hitungan tanggal tanpa pustaka tambahan.
 - `FyTombolIkon` bisa dimatikan (`aktif = false`).
+- **Perbaikan**: pesan galat di bawah kolom tidak lagi tertutup papan ketik. Kolom yang sedang dipakai digulir utuh bersama pesannya.
 - Web: kotak OTP yang kosong ikut bergaris putus-putus di halaman `data-hidup`.
 
 ## 1.28.0 · 2 Januari 2027

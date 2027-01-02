@@ -67,7 +67,7 @@ fun FyKodeOtp(nilai: String, onUbah: (String) -> Unit, label: String, modifier: 
         LaunchedEffect(titik, fokus, galat != null) { titik.kolom(sasaran, fokus, galat != null) }
         DisposableEffect(titik) { onDispose { titik.lupakan(sasaran) } }
     }
-    Column(modifier.alpha(if (aktif) 1f else 0.5f), Arrangement.spacedBy(8.dp)) {
+    Column(modifier.tampilUtuh(fokus, galat).alpha(if (aktif) 1f else 0.5f), Arrangement.spacedBy(8.dp)) {
         Row(Modifier.clearAndSetSemantics { }, Arrangement.spacedBy(7.dp), Alignment.CenterVertically) { FyTeks(label, gaya = g.tebal); Box(Modifier.size(11.dp).fySasaran(sasaran)) }
         BasicTextField(
             TextFieldValue(nilai, TextRange(nilai.length)), { v -> val baru = rapikanKode(v.text, panjang, angka); if (baru != nilai) { onUbah(baru); if (baru.length == panjang) onLengkap(baru) } },
