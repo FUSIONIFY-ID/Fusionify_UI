@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.24.0 · 2 Januari 2027
+
+**Ikon terisi**: 219 ikon punya versi isi penuh untuk keadaan aktif atau terpilih. Badannya padat, detailnya jadi lubang, dan titik i tetap menyala dengan celah di sekelilingnya.
+
+- Bentuknya dihitung dari gambar garisnya (`ikon/terisi.mjs`, `scripts/ikon-terisi.mjs`), jadi kalau gambar garis berubah, versi terisinya ikut.
+- **Web**: `#ikon-<nama>-terisi` di `ikon/ikon-terisi.svg`, dan `.ikon-pilih` yang berganti sendiri mengikuti `aria-pressed`, `aria-current`, `aria-selected`, atau `:checked`.
+- **React**: `<IkonTerisi>` dan `<IkonPilih aktif>`. Datanya file terpisah, jadi tidak ikut termuat kalau tidak dipakai.
+- **Android**: `fy_ikon_<nama>_terisi` (XML) dan `FyIkon(..., terisi = true)` (Compose). Bar bawah dan rel samping memakainya otomatis untuk tujuan yang aktif.
+- Template `app-mobile.html` memakai ikon terisi di menu yang aktif. Katalog `templates/ikon.html` punya tampilan "Terisi".
+
 ## 1.23.0 · 2 Januari 2027
 
 - **Keluarga ikon VPN**: `vpn` digambar ulang jadi kunci berkepala segel, sama artinya dengan ikon VPN di bar status HP. Gambar lamanya (orang di dalam perisai) tetap ada dengan nama yang lebih tepat, `akun-aman`.

@@ -2,6 +2,9 @@
 //   npm run build:ikon
 // Hasil:
 //   ikon/svg/<nama>.svg            satu file per ikon (garis 2px, titik i biru muda)
+//   ikon/terisi/<nama>.svg          versi terisi untuk keadaan aktif (daftarnya di ikon/terisi.mjs)
+//   ikon/ikon-terisi.svg            sprite <symbol id="ikon-…-terisi">
+//   react/ikon-terisi-data.ts       data untuk <IkonTerisi> dan <IkonPilih>
 //   ikon/sosmed/<nama>.svg         logo sosmed satu warna (dari simple-icons, CC0)
 //   ikon/ikon.svg                  sprite <symbol id="ikon-…"> dan <symbol id="sosmed-…">
 //   ikon/ikon.json                 daftar nama, kategori, kata kunci (untuk pencarian dan Figma)
@@ -14,6 +17,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import * as SI from "simple-icons";
 import { IKON, SOSMED, KATEGORI, c } from "../ikon/sumber.mjs";
+import { TERISI } from "../ikon/terisi.mjs";
+import { pembuatTerisi } from "./ikon-terisi.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const tulis = (rel, isi) => { const p = path.join(ROOT, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, isi); };
@@ -25,8 +30,20 @@ const nama = Object.keys(IKON).sort((a, b) => a.localeCompare(b));
 for (const n of nama) if (!/^[a-z0-9-]+$/.test(n)) throw new Error(`Nama ikon tidak valid: ${n}`);
 const titikD = (i) => (i.t ? c(i.t[0], i.t[1], i.t[2] ?? 1.6) : null);
 
+// Versi terisi, dihitung dari gambar garisnya
+const hitungTerisi = await pembuatTerisi();
+const terisi = {};
+for (const n of nama) {
+  if (!(n in TERISI)) continue;
+  const h = hitungTerisi(IKON[n], TERISI[n]);
+  if (!h) throw new Error(`${n}: tidak punya badan tertutup, isi "badan" di ikon/terisi.mjs`);
+  if (IKON[`${n}-terisi`]) throw new Error(`${n}-terisi sudah dipakai ikon lain`);
+  terisi[n] = { d: h.d, t: titikD(h) };
+}
+for (const n of Object.keys(TERISI)) if (!IKON[n]) throw new Error(`ikon/terisi.mjs menyebut ikon yang tidak ada: ${n}`);
+
 // Bersihkan hasil lama supaya ikon yang dihapus ikut hilang
-for (const dir of ["ikon/svg", "ikon/sosmed", "ikon/png"]) fs.rmSync(path.join(ROOT, dir), { recursive: true, force: true });
+for (const dir of ["ikon/svg", "ikon/terisi", "ikon/sosmed", "ikon/png"]) fs.rmSync(path.join(ROOT, dir), { recursive: true, force: true });
 for (const f of fs.readdirSync(path.join(ROOT, "tokens/android/res/drawable")).filter((f) => /^fy_(ikon|sosmed)_/.test(f))) fs.rmSync(path.join(ROOT, "tokens/android/res/drawable", f));
 
 // 1. SVG satuan
@@ -34,6 +51,8 @@ for (const n of nama) {
   const i = IKON[n], t = titikD(i);
   tulis(`ikon/svg/${n}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" ${ATR}>${i.d.map((d) => `<path d="${d}"/>`).join("")}${t ? `<path d="${t}" fill="${BIRU_MUDA}" stroke="none"/>` : ""}</svg>\n`);
 }
+
+for (const [n, i] of Object.entries(terisi)) tulis(`ikon/terisi/${n}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="${i.d}"/>${i.t ? `<path d="${i.t}" fill="${BIRU_MUDA}"/>` : ""}</svg>\n`);
 
 // 2. Sosmed dari simple-icons
 const sosmed = Object.entries(SOSMED).map(([n, key]) => {
@@ -51,13 +70,17 @@ const simbol = [
   }),
   ...sosmed.map((s) => `<symbol id="sosmed-${s.nama}" viewBox="0 0 24 24"><path d="${s.path}" style="fill:currentColor;stroke:none"/></symbol>`),
 ];
+const simbolTerisi = Object.entries(terisi).map(([n, i]) => `<symbol id="ikon-${n}-terisi" viewBox="0 0 24 24"><path d="${i.d}" style="fill:currentColor;fill-rule:evenodd;stroke:none"/>${i.t ? `<path class="t" d="${i.t}" style="fill:var(--ikon-titik,${BIRU_MUDA});stroke:none"/>` : ""}</symbol>`);
+const KEPALA = ' width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"';
+const spriteTerisi = `<svg xmlns="http://www.w3.org/2000/svg"${KEPALA}>${simbolTerisi.join("")}</svg>`;
+tulis("ikon/ikon-terisi.svg", spriteTerisi.replace(KEPALA, "") + "\n");
 const sprite = `<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">${simbol.join("")}</svg>`;
 tulis("ikon/ikon.svg", sprite.replace(' width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"', "") + "\n");
 
 // 4. JSON
 const daftar = {
   versi: JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8")).version,
-  ikon: nama.map((n) => ({ nama: n, kategori: IKON[n].kat, kata: IKON[n].kata || "", titik: !!IKON[n].t })),
+  ikon: nama.map((n) => ({ nama: n, kategori: IKON[n].kat, kata: IKON[n].kata || "", titik: !!IKON[n].t, terisi: n in terisi })),
   sosmed: sosmed.map(({ nama, judul, warna, panduan }) => ({ nama, judul, warnaMerek: warna, panduanMerek: panduan })),
 };
 tulis("ikon/ikon.json", JSON.stringify(daftar, null, 2) + "\n");
@@ -68,6 +91,11 @@ export const IKON_DATA = ${JSON.stringify(Object.fromEntries(nama.map((n) => [n,
 export type NamaIkon = keyof typeof IKON_DATA;
 export const SOSMED_DATA = ${JSON.stringify(Object.fromEntries(sosmed.map((s) => [s.nama, { judul: s.judul, d: s.path }])))} as const;
 export type NamaSosmed = keyof typeof SOSMED_DATA;
+`);
+
+tulis("react/ikon-terisi-data.ts", `// Dibuat otomatis oleh scripts/build-ikon.mjs dari ikon/terisi.mjs. Jangan diedit langsung.
+export const IKON_TERISI_DATA = ${JSON.stringify(Object.fromEntries(Object.entries(terisi).map(([n, i]) => [n, { d: i.d, t: i.t || undefined }])))} as const;
+export type NamaIkonTerisi = keyof typeof IKON_TERISI_DATA;
 `);
 
 // 6. Android vector drawable
@@ -83,6 +111,7 @@ for (const n of nama) {
   if (t) p.push(`    <path android:pathData="${t}" android:fillColor="@color/fy_blue_light" />`);
   tulis(`tokens/android/res/drawable/fy_ikon_${n.replace(/-/g, "_")}.xml`, android(p.join("\n")));
 }
+for (const [n, i] of Object.entries(terisi)) tulis(`tokens/android/res/drawable/fy_ikon_${n.replace(/-/g, "_")}_terisi.xml`, android([`    <path android:pathData="${i.d}" android:fillColor="@color/fy_ink" android:fillType="evenOdd" />`, ...(i.t ? [`    <path android:pathData="${i.t}" android:fillColor="@color/fy_blue_light" />`] : [])].join("\n")));
 for (const s of sosmed) tulis(`tokens/android/res/drawable/fy_sosmed_${s.nama.replace(/-/g, "_")}.xml`, android("", s.path));
 
 /* ---------- Compose Multiplatform (native/fusionify-ui) ---------- */
@@ -90,9 +119,12 @@ const pascal = (n) => n.replace(/(^|-)([a-z0-9])/g, (_, __, h) => h.toUpperCase(
 tulis("native/fusionify-ui/src/commonMain/kotlin/id/fusionify/ui/FyIkonData.kt", `// FUSIONIFY UI · ${Object.keys(IKON).length} Ikon FUSIONIFY untuk komponen native. Dibuat otomatis dari ikon/sumber.mjs oleh npm run build:ikon. Jangan diedit manual.
 package id.fusionify.ui
 
-/** Kisi 24 x 24, garis 2, titik i di (tx, ty) berjari-jari tr (0 = tanpa titik). Gambar dengan [FyIkon]. */
-enum class FyGambar(val nama: String, val kategori: String, val kata: String, internal val garis: String, internal val tx: Float = 0f, internal val ty: Float = 0f, internal val tr: Float = 0f) {
-${Object.entries(IKON).map(([n, i]) => `    ${pascal(n)}("${n}", "${i.kat}", "${i.kata || ""}", "${i.d.join("")}"${i.t ? `, ${i.t[0]}f, ${i.t[1]}f, ${i.t[2] ?? 1.6}f` : ""}),`).join("\n")}
+/** Kisi 24 x 24, garis 2, titik i di (tx, ty) berjari-jari tr (0 = tanpa titik). [isi] = versi terisi (evenodd). Gambar dengan [FyIkon]. */
+enum class FyGambar(val nama: String, val kategori: String, val kata: String, internal val garis: String, internal val tx: Float = 0f, internal val ty: Float = 0f, internal val tr: Float = 0f, internal val isi: String = "", internal val titikIsi: Boolean = true) {
+${Object.entries(IKON).map(([n, i]) => `    ${pascal(n)}("${n}", "${i.kat}", "${i.kata || ""}", "${i.d.join("")}"${i.t ? `, ${i.t[0]}f, ${i.t[1]}f, ${i.t[2] ?? 1.6}f` : ""}${terisi[n] ? `, isi = "${terisi[n].d}"${i.t && !terisi[n].t ? ", titikIsi = false" : ""}` : ""}),`).join("\n").replace(/,$/, ";")}
+
+    /** Punya versi terisi untuk keadaan aktif? */
+    val adaTerisi: Boolean get() = isi.isNotEmpty()
 }
 `);
 
@@ -119,17 +151,17 @@ if (fs.existsSync(katalog)) {
     if (!re.test(h)) throw new Error(`Penanda ${tanda} tidak ada di templates/ikon.html`);
     h = h.replace(re, `$1\n${isi}\n$2`);
   };
-  ganti("IKON-SPRITE", sprite);
+  ganti("IKON-SPRITE", sprite + "\n" + spriteTerisi);
   const grup = Object.entries(KATEGORI).filter(([k]) => k !== "sosmed").map(([k, judul]) => {
     const isi = nama.filter((n) => IKON[n].kat === k).map((n) =>
-      `<li><button type="button" class="ikon-kartu" data-nama="${n}" data-kata="${esc(n + " " + (IKON[n].kata || ""))}" aria-label="Salin kode ikon ${n}"><span class="ikon-wadah"><svg class="ikon" aria-hidden="true"><use href="#ikon-${n}"/></svg></span><span>${n}</span></button></li>`).join("\n");
+      `<li><button type="button" class="ikon-kartu" data-nama="${n}"${terisi[n] ? " data-terisi" : ""} data-kata="${esc(n + " " + (IKON[n].kata || ""))}" aria-label="Salin kode ikon ${n}"><span class="ikon-wadah"><svg class="ikon" aria-hidden="true"><use href="#ikon-${n}"/></svg></span><span>${n}</span></button></li>`).join("\n");
     return `<section class="ikon-grup" data-grup="${k}" aria-labelledby="g-${k}"><h2 id="g-${k}">${judul}</h2><ul class="ikon-grid">\n${isi}\n</ul></section>`;
   });
   const sos = sosmed.map((s) =>
     `<li><button type="button" class="ikon-kartu" data-nama="${s.nama}" data-sosmed data-kata="${esc(s.nama + " " + s.judul + " sosmed media sosial")}" aria-label="Salin kode ikon ${esc(s.judul)}"><span class="ikon-wadah"><svg class="ikon" aria-hidden="true"><use href="#sosmed-${s.nama}"/></svg></span><span>${s.nama}</span></button></li>`).join("\n");
   grup.push(`<section class="ikon-grup" data-grup="sosmed" aria-labelledby="g-sosmed"><h2 id="g-sosmed">${KATEGORI.sosmed}</h2><ul class="ikon-grid">\n${sos}\n</ul></section>`);
   ganti("IKON-DAFTAR", grup.join("\n"));
-  h = h.replace(/data-jumlah-ikon>[^<]*</, `data-jumlah-ikon>${nama.length}<`).replace(/data-jumlah-sosmed>[^<]*</, `data-jumlah-sosmed>${sosmed.length}<`);
+  h = h.replace(/data-jumlah-ikon>[^<]*</, `data-jumlah-ikon>${nama.length}<`).replace(/data-jumlah-terisi>[^<]*</, `data-jumlah-terisi>${Object.keys(terisi).length}<`).replace(/data-jumlah-sosmed>[^<]*</, `data-jumlah-sosmed>${sosmed.length}<`);
   fs.writeFileSync(katalog, h);
 }
 // 9. Sprite per halaman: setiap template dan demo hanya membawa simbol yang dipakainya
@@ -144,7 +176,7 @@ const jelajahi = (dir) => {
 };
 jelajahi("templates");
 halaman.push(path.join("demo", "index.html"));
-const simbolDari = Object.fromEntries(simbol.map((x) => [x.match(/id="([^"]+)"/)[1], x]));
+const simbolDari = Object.fromEntries([...simbol, ...simbolTerisi].map((x) => [x.match(/id="([^"]+)"/)[1], x]));
 let jumlahHalaman = 0;
 for (const rel of halaman) {
   const file = path.join(ROOT, rel);
@@ -180,4 +212,4 @@ export const isi = (nama) => IKON_INLINE[nama].replace(/^<svg[^>]*>|<\\/svg>$/g,
 export const svgIkon = (dalam, kelas = "") => \`<svg class="ikon\${kelas ? " " + kelas : ""}" viewBox="0 0 24 24" ${ATR} aria-hidden="true">\${dalam}</svg>\`;
 `);
 
-console.log(`✓ ${nama.length} ikon, ${sosmed.length} logo sosmed, sprite ${(Buffer.byteLength(sprite) / 1024).toFixed(1)} KB, sprite per halaman di ${jumlahHalaman} halaman`);
+console.log(`✓ ${nama.length} ikon, ${Object.keys(terisi).length} versi terisi, ${sosmed.length} logo sosmed, sprite ${(Buffer.byteLength(sprite) / 1024).toFixed(1)} KB, sprite per halaman di ${jumlahHalaman} halaman`);

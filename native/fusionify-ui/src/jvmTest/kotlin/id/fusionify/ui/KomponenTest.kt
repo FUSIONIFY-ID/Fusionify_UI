@@ -32,6 +32,7 @@ class KomponenTest {
         for (i in FyGambar.entries) {
             val b = p.parsePathString(i.garis).toPath().getBounds()
             assertTrue(b.left >= 1.3f && b.top >= 1.3f && b.right <= 22.7f && b.bottom <= 22.7f, "${i.nama} keluar kisi: $b")
+            if (i.adaTerisi) { val s = p.parsePathString(i.isi).toPath().getBounds(); assertTrue(s.left >= .4f && s.top >= .4f && s.right <= 23.6f && s.bottom <= 23.6f && s.width > 6f, "${i.nama} terisi keluar kisi: $s") }
             if (i.tr > 0) assertTrue(i.tx - i.tr >= 1.5f && i.tx + i.tr <= 22.8f && i.ty - i.tr >= 1.5f && i.ty + i.tr <= 22.8f, "titik ${i.nama} keluar kisi")
         }
         assertEquals(FyGambar.entries.size, FyGambar.entries.map { it.nama }.toSet().size)
