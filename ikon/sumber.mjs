@@ -35,6 +35,19 @@ export const segel = (cx, cy, R, amp = 0.09) => {
   return d + "z";
 };
 
+/** Garis segel yang terbuka dari sudut a0 sampai a1 (derajat, searah jarum jam dari kanan) */
+const segelBuka = (cx, cy, R, amp, a0, a1) => {
+  let d = "";
+  const N = 80;
+  for (let i = 0; i <= N; i++) {
+    const a = ((a0 + ((a1 - a0) * i) / N) * Math.PI) / 180, rr = R * (1 + amp * Math.cos(12 * a));
+    d += (i ? "L" : "M") + n(cx + rr * Math.cos(a)) + " " + n(cy + rr * Math.sin(a));
+  }
+  return d;
+};
+/** Kunci VPN berkepala segel, versi kecil dengan ruang untuk tanda keadaan di bawahnya */
+const kunciVpn = [segel(7.6, 8.6, 4.8, 0.055), "M12.7 8.6H21", "M17 8.6v2.9", "M21 8.6v2.9"];
+
 /**
  * Daftar ikon. nama: { kat, d: [path…], t?: [x, y, r] (titik i), kata?: "kata kunci pencarian" }
  * Kategori: navigasi, aksi, status, komunikasi, dasbor, toko, acara, perangkat, tempat, sehat, alam, data, tema, khas
@@ -139,7 +152,16 @@ export const IKON = {
   awan: { kat: "data", kata: "cloud hosting", d: ["M6.5 19a4.5 4.5 0 0 1-.6-9 6.5 6.5 0 0 1 12.4 1.6A3.75 3.75 0 0 1 17.5 19z"] },
   "kunci-api": { kat: "data", kata: "key token akses", d: [c(8, 15.5, 4.5), "M11.2 12.3 19.5 4", "M16 7.5l2.5 2.5", "M13.8 9.7l2 2"], t: [8, 15.5, 1.5] },
   perisai: { kat: "data", kata: "keamanan shield proteksi", d: ["M12 3l8 3v6c0 4.6-3.4 8.3-8 9-4.6-.7-8-4.4-8-9V6z", "M9 12l2.2 2.2L15.5 10"] },
-  vpn: { kat: "data", kata: "tunnel aman koneksi", d: ["M12 3l8 3v6c0 4.6-3.4 8.3-8 9-4.6-.7-8-4.4-8-9V6z", "M8.5 16a3.5 3.5 0 0 1 7 0"], t: [12, 10, 1.8] },
+  "akun-aman": { kat: "data", kata: "akun terlindungi pengguna perisai privasi", d: ["M12 3l8 3v6c0 4.6-3.4 8.3-8 9-4.6-.7-8-4.4-8-9V6z", "M8.5 16a3.5 3.5 0 0 1 7 0"], t: [12, 10, 1.8] },
+  vpn: { kat: "data", kata: "kunci tunnel aman koneksi sistem bar status", d: [segel(7.9, 12, 5.1, 0.055), "M13.3 12H21", "M17 12v3.2", "M21 12v3.2"], t: [7.9, 12, 1.6] },
+  "vpn-aktif": { kat: "data", kata: "vpn tersambung terhubung connected", d: [...kunciVpn, "M13.2 18.2l2.4 2.4 4.8-4.9"], t: [7.6, 8.6, 1.5] },
+  "vpn-menyambung": { kat: "data", kata: "vpn menghubungkan connecting proses", d: [...kunciVpn, "M12.5 18.6h.01", "M16.5 18.6h.01", "M20.5 18.6h.01"], t: [7.6, 8.6, 1.5] },
+  "vpn-putus": { kat: "data", kata: "vpn terputus mati disconnected", d: [...kunciVpn, "M14.6 16l4.8 4.8", "M19.4 16l-4.8 4.8"], t: [7.6, 8.6, 1.5] },
+  terowongan: { kat: "data", kata: "tunnel tunneling jalur", d: ["M3 20.5V12a9 9 0 0 1 18 0v8.5", "M8 20.5l1.8-4.7", "M16 20.5l-1.8-4.7"], t: [12, 11.2, 1.9] },
+  "terowongan-terpisah": { kat: "data", kata: "split tunneling sebagian aplikasi jalur ganda", d: [k(10.5, 3.5, 10.5, 7, 3.5), "M3 12h1.5C7.5 12 6.8 7 10.5 7", "M4.5 12c3 0 2.5 5.5 6.5 5.5h9.5", "M17.8 14.8c.5 1.5 1.4 2.3 2.7 2.7-1.3.4-2.2 1.2-2.7 2.7"], t: [15.75, 7, 1.6] },
+  "lokasi-server": { kat: "data", kata: "pilih negara wilayah region server", d: ["M12 13.2S7.3 9.6 7.3 6.9a4.7 4.7 0 0 1 9.4 0c0 2.7-4.7 6.3-4.7 6.3z", k(3, 16, 18, 5, 2), "M7 18.5h.01", "M11 18.5h6"], t: [12, 6.9, 1.5] },
+  daya: { kat: "data", kata: "power nyala mati hidupkan sambungkan tombol", d: [segelBuka(12, 12.6, 8.1, 0.07, -58, 238), "M12 7v5.2"], t: [12, 3.8, 1.6] },
+  "sakelar-darurat": { kat: "data", kata: "kill switch putus internet blokir aman", d: ["M12 3l8 3v6c0 4.6-3.4 8.3-8 9-4.6-.7-8-4.4-8-9V6z", "M9.4 10a3.9 3.9 0 1 0 5.2 0", "M12 10.3v2"], t: [12, 7.9, 1.3] },
   bot: { kat: "data", kata: "robot otomatis telegram ai", d: [k(4, 8, 16, 12, 3.5), "M12 8V5.6", "M9 13.2v1.6", "M15 13.2v1.6", "M2.5 13v3", "M21.5 13v3"], t: [12, 3.6, 1.7] },
   ide: { kat: "data", kata: "lampu bohlam inspirasi", d: ["M9 18h6", "M10 21h4", "M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.1V16h5v-.1c0-.8.4-1.6 1.1-2.1A6 6 0 0 0 12 3z"], t: [12, 9, 1.6] },
 

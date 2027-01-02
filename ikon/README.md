@@ -60,6 +60,21 @@ Nama ikon diketik (`NamaIkon`, `NamaSosmed`), jadi salah ketik ketahuan saat bui
 
 Garis memakai `@color/fy_ink` (ikut mode gelap), titik memakai `@color/fy_blue_light`.
 
+### Aplikasi VPN
+
+| Ikon | Kapan |
+| --- | --- |
+| `vpn` | menu dan judul fitur VPN |
+| `vpn-aktif`, `vpn-menyambung`, `vpn-putus` | keadaan koneksi, di notifikasi dan layar utama |
+| `daya` | tombol besar sambungkan dan putuskan |
+| `lokasi-server`, `terowongan`, `terowongan-terpisah`, `sakelar-darurat` | pilih server, mode tunnel, split tunneling, kill switch |
+
+```kotlin
+NotificationCompat.Builder(ctx, kanal).setSmallIcon(R.drawable.fy_ikon_vpn_aktif)
+```
+
+Ikon kunci kecil yang muncul di bar status saat VPN menyala digambar oleh Android sendiri dan tidak bisa diganti aplikasi. Yang bisa diganti: ikon notifikasi, petak Setelan Cepat, dan ikon aplikasinya. Di notifikasi, Android mewarnai ikon jadi satu warna; lubang kuncinya tetap terbaca karena titiknya tidak menyentuh garis.
+
 ## Logo media sosial
 
 Diambil dari paket [simple-icons](https://simpleicons.org) (data CC0), bukan digambar ulang. Logonya tetap merek dagang pemilik masing-masing, jadi:
@@ -76,7 +91,7 @@ Semua ikon digambar sendiri, koordinat demi koordinat, di `sumber.mjs`. Tidak ad
 - tidak boleh ada path yang identik, dan
 - kemiripan gambar tanpa titik i harus di bawah 85%. Pengecualiannya hanya bentuk dasar `tambah`, `kurang`, dan `tutup`, karena tanda plus, minus, dan silang memang sama di mana pun.
 
-Hasil terakhir (2 Januari 2027, 324 ikon): tidak ada path identik, kemiripan tertinggi 84% (`database`). Jalankan lagi setiap kali menambah atau mengubah ikon.
+Hasil terakhir (2 Januari 2027, 333 ikon): tidak ada path identik, kemiripan tertinggi 84% (`database`). Jalankan lagi setiap kali menambah atau mengubah ikon.
 
 ## Menambah ikon baru
 
