@@ -32,16 +32,19 @@ fun AplikasiContoh(awal: Int = 0, temaAwal: Int = 0, kendali: KendaliContoh = re
     temaBerubah(gelap)
     val isiTema = @Composable {
         bingkai {
+            if (k.sudahKeluar) { FyPamit({ k.sudahKeluar = false; k.layar = 0 }); return@bingkai }
             val simpan = rememberSaveableStateHolder()
             LayarPesananState(k.pesanan) { lepas ->
-                FyRangka(TUJUAN, k.layar, { k.layar = it }, fab = if (k.layar == 0) { l -> FabPesanan(k.pesanan, l) } else null,
+                FyRangka(TUJUAN, k.layar, k::pindah, fab = if (k.layar == 0) { l -> FabPesanan(k.pesanan, l) } else null,
                     kakiSisi = { FyIsiBaris("Hai!", ket = "Semua isinya contoh", awal = { FyMaskot(FyPose.Kedip, tinggi = 64.dp) }) }) {
+                    FyTekanLagi(k.layar == 0) { k.pindah(0) }
                     simpan.SaveableStateProvider(k.layar) {
-                        when (k.layar) { 0 -> LayarPesanan(k.pesanan, lepas); 1 -> LayarKomponen(); 2 -> LayarIkon(); 3 -> LayarFormulir(); else -> LayarSetelan(k) }
+                        when (k.layar) { 0 -> LayarPesanan(k.pesanan, lepas); 1 -> LayarKomponen(); 2 -> LayarIkon(); 3 -> LayarFormulir(); else -> if (k.profil) LayarProfil(k) else LayarSetelan(k) }
                     }
                 }
             }
         }
+        FyKeluarAkun(k.tanyaKeluar, { k.tanyaKeluar = false }, { k.pindah(0); k.sudahKeluar = true }, k.nama, k.email)
         FyPalet(k.palet, { k.palet = false }, k.perintah(gelap))
     }
     // Isi contohnya Bahasa Indonesia semua, jadi teks bawaan komponen ikut dikunci supaya tidak campur
@@ -64,10 +67,12 @@ internal fun LayarGulir(judul: String, ket: String? = null, content: @Composable
 
 @Composable
 private fun LayarSetelan(k: KendaliContoh) = LayarGulir("Setelan") {
+    FyKartu(onClick = { k.profil = true }) { FyIsiBaris(k.nama, ket = "Ubah nama dan email", awal = { FyAvatar(k.nama) }, akhir = { FyIkon(FyGambar.ChevronKanan) }) }
     FyTeks("Tema", gaya = FyTema.teks.tebal)
     FySegmen(listOf("Ikut sistem", "Terang", "Gelap"), k.tema, { k.tema = it })
     FyKartu { Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) { FySakelar(k.diam, { k.diam = it }, "Kurangi gerakan", ket = "Semua langsung di posisi akhir. Artinya tetap sama.") } }
     FyTombol("Buka palet perintah", { k.palet = true }, rupa = FyRupa.Garis, ikon = FyGambar.Cari)
+    FyTombol("Keluar dari akun", { k.tanyaKeluar = true }, rupa = FyRupa.Garis, ikon = FyGambar.Keluar)
     FyKartu(warna = FyTema.warna.surface) {
         FyIsiBaris("Aplikasi contoh FUSIONIFY UI", ket = "Tidak memakai internet. Yang disimpan hanya ukuran jendela di komputer. Semua isinya contoh.", awal = { FyMaskot(FyPose.Kacamata, tinggi = 84.dp) })
     }

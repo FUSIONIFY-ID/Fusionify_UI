@@ -80,7 +80,7 @@
           <a role="menuitem" href="#"><svg class="ikon" aria-hidden="true"><use href="#ikon-pengguna"/></svg>Profil</a>
           <a role="menuitem" href="#"><svg class="ikon" aria-hidden="true"><use href="#ikon-terang"/></svg>Pengaturan</a>
           <hr>
-          <a role="menuitem" class="danger" href="auth/masuk.html"><svg class="ikon" aria-hidden="true"><use href="#ikon-keluar"/></svg>Keluar</a>
+          <a role="menuitem" class="danger" href="auth/keluar.html" data-open-modal="keluar"><svg class="ikon" aria-hidden="true"><use href="#ikon-keluar"/></svg>Keluar</a>
         </div>
       </div>
     </header>
@@ -198,6 +198,16 @@
 
 
 <!-- Palet perintah: Ctrl/⌘ + K. Ganti href="#" dengan alamat halaman asli -->
+<dialog class="modal tanya" id="keluar" aria-labelledby="keluar-t" aria-describedby="keluar-d">
+  <div class="m-body">
+    <img src="../mascot/shy-420.webp" alt="" width="341" height="420" loading="lazy">
+    <h2 id="keluar-t">Keluar dari akun ini?</h2>
+    <p id="keluar-d">Datamu tetap aman. Nanti kamu perlu masuk lagi di perangkat ini.</p>
+    <div class="m-akun"><span class="avatar sm">NA</span><span><b>Nama Akun</b><small>nama@email.com</small></span></div>
+  </div>
+  <!-- GANTI: tautan ini hanya contoh. Di aplikasi asli, keluar lewat <form method="post"> supaya tidak bisa dipicu situs lain. -->
+  <div class="m-foot"><a class="btn" href="auth/keluar.html">Keluar</a><button class="btn ghost" type="button" data-close>Tetap di sini</button></div>
+</dialog>
   <dialog class="palet" id="palet" data-palet aria-label="Cari menu dan aksi">
     <div class="palet-cari"><svg class="ikon" aria-hidden="true"><use href="#ikon-cari"/></svg><input type="search" placeholder="Cari menu atau aksi…"><button type="button" class="kbd" data-close aria-label="Esc, tutup">Esc</button></div>
     <div class="palet-list">
@@ -213,6 +223,7 @@
         <button type="button" data-kata="tambah user anggota" data-open-modal="undang"><svg class="ikon" aria-hidden="true"><use href="#ikon-tambah"/></svg><span>Undang pengguna</span></button>
         <button type="button" data-kata="unduh laporan" data-toast-msg="CSV disiapkan"><svg class="ikon" aria-hidden="true"><use href="#ikon-unduh"/></svg><span>Ekspor CSV</span></button>
         <button type="button" data-kata="dark mode malam" data-theme-toggle><svg class="ikon" aria-hidden="true"><use href="#ikon-gelap"/></svg><span>Ganti tema terang atau gelap</span></button>
+        <button type="button" data-kata="logout sign out" data-open-modal="keluar"><svg class="ikon" aria-hidden="true"><use href="#ikon-keluar"/></svg><span>Keluar dari akun</span></button>
       </div>
     </div>
   </dialog>

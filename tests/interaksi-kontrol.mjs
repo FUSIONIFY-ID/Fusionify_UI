@@ -147,7 +147,7 @@ await p.context().close();
 // regressions: admin modal + dashboard dropdown
 p = await ctx();
 await p.goto(U+'admin.html',{waitUntil:'networkidle'});
-const om = await p.$('[data-open-modal]'); await om.click(); await p.waitForTimeout(300);
+const om = await p.$('.page-head [data-open-modal]'); await om.click(); await p.waitForTimeout(300);
 T('admin modal open', await p.evaluate(()=>!!document.querySelector('dialog.modal[open]')));
 await p.keyboard.press('Escape'); await p.waitForTimeout(200);
 T('admin modal esc', await p.evaluate(()=>!document.querySelector('dialog.modal[open]')));

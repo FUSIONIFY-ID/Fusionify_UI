@@ -27,6 +27,14 @@ class KomponenTest {
         assertEquals(listOf(0, 1, 11, 12, 12, 0, 6), listOf(fyKelopak(0, 200), fyKelopak(1, 200), fyKelopak(199, 200), fyKelopak(200, 200), fyKelopak(250, 200), fyKelopak(5, 0), fyKelopak(50, 100)))
     }
 
+    /** Tombol bekerja di dalam dialog, sedangkan titiknya milik layar di belakangnya. */
+    @Test fun kerjaDariLayarLainTidakGalat() {
+        var hasil = ""
+        r.setContent { FyTema(bahasa = FyBahasa.Indonesia) { FyLayar { Column { FyJudul("Layar"); val kerja = rememberFyKerja(); val scope = rememberCoroutineScope()
+            androidx.compose.ui.window.Dialog(onDismissRequest = {}) { FyTombol("Kirim", { scope.launch { hasil = try { kerja.jalankan { delay(300) }; "selesai" } catch (e: Throwable) { "$e" } } }, kerja = kerja) } } } } }
+        r.onNodeWithText("Kirim").performClick(); r.waitUntil(5000) { hasil != "" }; assertEquals("selesai", hasil)
+    }
+
     @Test fun semuaIkonTerbaca() {
         val p = androidx.compose.ui.graphics.vector.PathParser()
         for (i in FyGambar.entries) {

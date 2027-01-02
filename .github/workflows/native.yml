@@ -44,6 +44,18 @@ jobs:
         run: ./gradlew jvmTest --no-daemon
       - name: Bangun APK contoh
         run: ./gradlew :contoh-android:assembleRelease --no-daemon
+      # Tombol kembali, papan ketik, dan keluar akun hanya bisa dibuktikan di Android sungguhan
+      - name: Pakai aplikasinya di emulator Android
+        timeout-minutes: 15
+        run: |
+          sudo chmod 666 /dev/kvm; S="$ANDROID_HOME/cmdline-tools/latest/bin"; GAMBAR="system-images;android-35;default;x86_64"
+          yes | "$S/sdkmanager" "platform-tools" "emulator" "$GAMBAR" >/dev/null
+          echo no | "$S/avdmanager" create avd -n fy -k "$GAMBAR" -d pixel_6 --force >/dev/null
+          "$ANDROID_HOME/emulator/emulator" -avd fy -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect >/tmp/emulator.log 2>&1 &
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"; adb wait-for-device
+          for i in $(seq 1 120); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 2; done
+          adb shell settings put global window_animation_scale 0; adb shell input keyevent 82
+          python3 -u contoh-android/uji.py contoh-android/build/outputs/apk/release/contoh-android-release.apk contoh-android/build/foto
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -51,6 +63,7 @@ jobs:
           path: |
             native/contoh-android/build/outputs/apk/release/*.apk
             native/contoh/build/gambar/*.png
+            native/contoh-android/build/foto/
           if-no-files-found: warn
 
   # Aplikasinya dibuka dan difoto (--foto). Gagal kalau jendelanya tidak tergambar.

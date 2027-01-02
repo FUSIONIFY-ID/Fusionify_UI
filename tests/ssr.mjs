@@ -7,7 +7,7 @@ import { pathToFileURL } from "node:url";
 import { ROOT } from "./_env.mjs";
 
 let ok = 0, fail = 0;
-for (const m of ["theme", "controls", "app", "kelas", "lisensi", "seal", "ikon-inline"]) {
+for (const m of ["theme", "controls", "app", "kelas", "lisensi", "seal", "ikon-inline", "hidup", "keluar"]) {
   try {
     const mod = await import(pathToFileURL(path.join(ROOT, "js", m + ".js")).href);
     if (Object.keys(mod).length) ok++; else { fail++; console.log(`FAIL: js/${m}.js tidak mengekspor apa pun`); }

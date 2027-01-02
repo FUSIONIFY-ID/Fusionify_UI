@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Pakai APK contoh di emulator atau HP yang tersambung (adb): tombol kembali, isian yang belum disimpan, keluar akun.
+Jalankan: python3 uji.py berkas.apk folder-foto"""
+import re, subprocess, sys, time, xml.etree.ElementTree as ET
+from pathlib import Path
+
+APK, FOTO = sys.argv[1], Path(sys.argv[2]); FOTO.mkdir(parents=True, exist_ok=True)
+PAKET = "id.fusionify.ui.contoh"
+
+def adb(*a, biner=False):
+    r = subprocess.run(["adb", *a], capture_output=True, timeout=90)
+    return r.stdout if biner else r.stdout.decode(errors="replace")
+
+def layar():
+    for _ in range(5):
+        x = adb("exec-out", "uiautomator", "dump", "/dev/tty"); m = re.search(r"<\?xml.*</hierarchy>", x, re.S)
+        if m: return list(ET.fromstring(m.group(0)).iter("node"))
+        time.sleep(1)
+    return []
+
+def cari(t, persis=True): return [n for n in layar() for v in (n.get("text"), n.get("content-desc")) if v and (v == t if persis else t in v)]
+def foto(n): (FOTO / f"{n}.png").write_bytes(adb("exec-out", "screencap", "-p", biner=True))
+def gagal(p): foto("gagal"); print("GAGAL:", p, [n.get("text") or n.get("content-desc") for n in layar() if n.get("text") or n.get("content-desc")]); sys.exit(1)
+
+def ada(t, detik=20, persis=True):
+    akhir = time.time() + detik
+    while time.time() < akhir:
+        n = cari(t, persis)
+        if n: print("ok   ", t); return n[-1]
+        time.sleep(0.5)
+    gagal(f"'{t}' tidak muncul")
+
+def hilang(t, detik=10):
+    akhir = time.time() + detik
+    while time.time() < akhir:
+        if not cari(t): print("ok   ", t, "hilang"); return
+        time.sleep(0.5)
+    gagal(f"'{t}' masih ada")
+
+def sentuh(t):
+    a, b, c, d = map(int, re.findall(r"\d+", ada(t).get("bounds"))); adb("shell", "input", "tap", str((a + c) // 2), str((b + d) // 2)); time.sleep(0.7)
+
+def kembali(): adb("shell", "input", "keyevent", "4")
+def terbuka(): return PAKET in "".join(l for l in adb("shell", "dumpsys", "activity", "activities").splitlines() if "ResumedActivity" in l)
+def buka(): adb("shell", "am", "start", "-W", "-n", f"{PAKET}/id.fusionify.contoh.android.UtamaActivity"); ada("2 dari 6 selesai", 60)
+def harus(x, p): print("ok   " if x else "", p) if x else gagal(p)
+def tertutup():
+    for _ in range(20):
+        if not terbuka(): return True
+        time.sleep(0.3)
+    return False
+
+print(adb("install", "-r", APK).strip()); adb("shell", "pm", "clear", PAKET); buka(); foto("0-pesanan")
+
+print("== tombol kembali di tujuan pertama")
+kembali(); ada("Tekan sekali lagi untuk keluar", 4); foto("kembali-sekali"); harus(terbuka(), "aplikasi masih terbuka setelah sekali tekan")
+hilang("Tekan sekali lagi untuk keluar"); kembali(); time.sleep(0.8); harus(terbuka(), "kabarnya sudah hilang, jadi tekanan berikutnya mulai dari awal")
+kembali(); harus(tertutup(), "tertutup setelah tekan dua kali berturut-turut")
+
+print("== kembali dari tujuan lain")
+buka(); sentuh("Setelan"); ada("Keluar dari akun"); kembali(); ada("2 dari 6 selesai", 6); harus(terbuka(), "pindah ke tujuan pertama, tidak tertutup")
+
+print("== isian yang belum disimpan")
+sentuh("Setelan"); sentuh("Nama Akun"); ada("Ubah profil"); kembali(); ada("Keluar dari akun", 6); print("ok    tidak ada yang berubah = tidak ditanya")
+sentuh("Nama Akun"); sentuh("Nama"); adb("shell", "input", "text", "Rina"); time.sleep(0.7); foto("mengetik")
+kembali(); time.sleep(1)  # yang pertama menutup papan ketik
+if not cari("Belum disimpan"): kembali()
+ada("Belum disimpan"); foto("belum-disimpan"); sentuh("Lanjut mengisi"); hilang("Belum disimpan"); harus(any("Rina" in (n.get("text") or "") for n in layar()), "ketikannya masih ada")
+kembali(); ada("Belum disimpan"); sentuh("Buang"); ada("Keluar dari akun"); ada("Nama Akun")
+
+print("== keluar akun")
+sentuh("Keluar dari akun"); ada("Keluar dari akun ini?"); foto("keluar-akun"); kembali(); hilang("Keluar dari akun ini?"); ada("Keluar dari akun")
+sentuh("Keluar dari akun"); sentuh("Keluar"); ada("Kamu sudah keluar"); foto("pamit"); sentuh("Masuk lagi"); ada("2 dari 6 selesai")
+g = adb("logcat", "-d", "-s", "AndroidRuntime:E"); harus("FATAL" not in g, "tidak pernah berhenti tiba-tiba"); print("SEMUA LOLOS")

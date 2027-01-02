@@ -207,16 +207,17 @@ private val LocalFyJendela = staticCompositionLocalOf<Pair<FyKeadaanJendela, () 
 
 /**
  * Jendela aplikasi dengan bilah judul FUSIONIFY. Isinya wajib dibungkus [FyTema], lalu [FyBingkaiJendela].
+ * Menutup jendela bertanya dulu kalau ada isian yang dijaga [rememberFyPenjaga] dan belum disimpan.
  * [onTombol] menerima semua tombol papan ketik lebih dulu, untuk pintasan seperti Ctrl K.
  * [bingkaiSistem] = pakai bilah judul bawaan Windows atau Linux, mis. untuk orang yang memakai pengatur jendela petak.
  */
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun FyJendela(onTutup: () -> Unit, judul: String, keadaan: FyKeadaanJendela = rememberFyJendela(), ikon: Painter? = null, bingkaiSistem: Boolean = false, onTombol: (KeyEvent) -> Boolean = { false }, content: @Composable FrameWindowScope.() -> Unit) {
-    val tutup = { keadaan.simpan(); onTutup() }
+    val pintu = remember { FyPintu() }; val tutup = { pintu.lewat { keadaan.simpan(); onTutup() } }
     Window(tutup, keadaan.dasar, title = judul, icon = ikon, decoration = if (bingkaiSistem) WindowDecoration.SystemDefault else WindowDecoration.Undecorated(if (keadaan.tempel == FyTempel.Penuh) 0.dp else 6.dp), onPreviewKeyEvent = onTombol) {
         DisposableEffect(window) { keadaan.pasang(window); onDispose { keadaan.lepas() } }
-        CompositionLocalProvider(LocalFyJendela provides if (bingkaiSistem) null else keadaan to tutup) { content() }
+        CompositionLocalProvider(LocalFyPintu provides pintu, LocalFyJendela provides if (bingkaiSistem) null else keadaan to tutup) { content() }
     }
 }
 

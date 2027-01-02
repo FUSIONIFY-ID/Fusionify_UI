@@ -44,6 +44,27 @@ class AplikasiTest {
         r.onNodeWithText("Hapus akun").performScrollTo().performClick(); r.onNodeWithText("Hapus akun?").assertExists(); r.onNodeWithText("Batal").performClick(); r.onNodeWithText("Hapus akun?").assertDoesNotExist()
     }
 
+    private fun klik(t: String) { r.onNode(hasText(t) and hasClickAction()).performScrollTo().performClick(); r.waitForIdle() }
+    private fun ada(t: String) = r.onNodeWithText(t).assertExists()
+    private fun tidakAda(t: String) = r.onNodeWithText(t).assertDoesNotExist()
+
+    @Test fun keluarAkunLaluMasukLagi() {
+        val k = KendaliContoh(4); r.setContent { Box(Modifier.requiredSize(390.dp, 760.dp)) { AplikasiContoh(kendali = k) } }
+        klik("Keluar dari akun"); ada("Keluar dari akun ini?"); ada("nama@contoh.id"); r.onNodeWithText("Tetap di sini").performClick(); r.waitForIdle(); tidakAda("Keluar dari akun ini?"); assertEquals(false, k.sudahKeluar)
+        klik("Keluar dari akun"); r.onNodeWithText("Keluar").performClick(); r.waitForIdle(); r.onNodeWithContentDescription("Kamu sudah keluar").assertExists(); r.onNodeWithText("Masuk lagi").performClick(); r.waitForIdle(); ada("2 dari 6 selesai")
+    }
+
+    @Test fun isianBelumDisimpanDitanya() {
+        val k = KendaliContoh(4); k.profil = true; r.setContent { Box(Modifier.requiredSize(390.dp, 760.dp)) { AplikasiContoh(kendali = k) } }
+        r.runOnIdle { k.pindah(0) }; r.waitForIdle(); tidakAda("Belum disimpan"); assertEquals(0, k.layar)
+        r.runOnIdle { k.layar = 4; k.profil = true }; r.waitForIdle(); r.onNodeWithContentDescription("Nama").performTextReplacement("Rina")
+        r.onNode(hasText("Ikon") and hasClickAction()).performClick(); r.waitForIdle(); ada("Belum disimpan"); assertEquals(4, k.layar)
+        r.onNodeWithText("Lanjut mengisi").performClick(); r.waitForIdle(); tidakAda("Belum disimpan"); assertEquals(true, k.profil)
+        klik("Kembali"); r.onNodeWithText("Buang").performClick(); r.waitForIdle(); assertEquals("Nama Akun", k.nama); assertEquals(false, k.profil)
+        r.runOnIdle { k.profil = true }; r.waitForIdle(); r.onNodeWithContentDescription("Nama").performTextReplacement("Rina"); klik("Kembali")
+        r.onNode(hasText("Simpan") and hasClickAction() and hasAnyAncestor(isDialog())).performClick(); r.waitUntil(8000) { k.nama == "Rina" && !k.profil }
+    }
+
     /** HP mendatar: semua tujuan tetap terlihat walau layarnya pendek. */
     @Test fun relDiLayarPendek() {
         r.setContent { Box(Modifier.requiredSize(800.dp, 340.dp)) { AplikasiContoh() } }

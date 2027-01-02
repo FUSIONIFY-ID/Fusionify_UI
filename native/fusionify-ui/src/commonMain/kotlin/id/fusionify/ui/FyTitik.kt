@@ -26,6 +26,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.findRootCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -82,6 +83,8 @@ class FyTitik internal constructor(private val scope: CoroutineScope) {
     private fun pusat(s: FySasaran): Offset? {
         val w = wadah ?: return null; val k = s.koordinat ?: return null
         if (!w.isAttached || !k.isAttached) return null
+        // Dialog dan lembar punya jendela sendiri: titik layar ini tidak bisa sampai ke sana
+        if (w.findRootCoordinates() !== k.findRootCoordinates()) return null
         return w.localPositionOf(k, Offset(k.size.width / 2f, k.size.height / 2f))
     }
 

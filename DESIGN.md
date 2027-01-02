@@ -104,7 +104,7 @@ Karakter chibi rambut putih-biru, hoodie hitam. File di `mascot/`: badan penuh `
 | confused | FAQ, 404, produk yang masih dikembangkan |
 | cry | produk yang sudah berakhir |
 | glasses | layanan profesional, perawatan |
-| welcome | layar pertama, selesai daftar |
+| welcome | layar pertama, selesai daftar, sampai jumpa setelah keluar akun |
 | loading | proses lama, data sedang disiapkan |
 | empty | belum ada data, hasil pencarian kosong |
 | paid | pembayaran berhasil |
@@ -181,6 +181,7 @@ Satu sistem, lima rasa. Warna, huruf, ikon, logo, dan komponen sama; yang beruba
 - Pilihan dengan kolom cari: tampil seperti select biasa; daftar berupa kartu stiker di bawahnya, judul grup Exo 2 kapital, pilihan sekarang biru dengan centang.
 - Palet perintah: kartu stiker di sepertiga atas layar dengan kolom cari besar, isi dikelompokkan (Menu, Aksi), baris aktif berlatar `--surface` bergaris biru muda. Tombol pembukanya kapsul abu dengan "Ctrl K"; di HP hanya ikon.
 - Rentang tanggal: pilihan cepat di kiri (baris kapsul yang bisa digeser di HP), dua bulan berdampingan di layar lebar.
+- **Pertanyaan singkat** (`.modal.tanya`, `FyTanya`): maskot di atas, satu judul berupa pertanyaan, satu kalimat akibatnya, lalu tombol selebar kartu dari yang utama. Lembar dari bawah di HP, kartu 400px di layar lebar, tanpa maskot dan tombol berjajar di HP mendatar. Keluar akun memakai maskot shy, belum disimpan memakai confused, halaman pamit memakai welcome yang melambai. Keluar akun tidak merah karena bisa masuk lagi.
 - Snackbar berlatar gelap (terang di mode gelap) dengan tombol aksi seperti "Batalkan".
 - Kode OTP: kotak per digit bergaya stiker berhuruf Exo 2, dibagi 3-3 dengan tanda pisah; salah = garis merah dan getar pendek (mati saat kurangi gerakan).
 - Upload: area biru muda bergaris putus-putus dengan ikon biru; berubah biru saat file diseret di atasnya. File tampil sebagai kartu stiker dengan pratinjau kecil.

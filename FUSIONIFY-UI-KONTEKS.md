@@ -26,7 +26,7 @@ Baca **`DESIGN.md`** sebelum mengubah tampilan apa pun. Library Figma resminya: 
 | `css/components.css` | Tombol, chip status, nav, menu HP, seksi, kartu stiker, statistik, kartu karya, foto bersegel, gelembung maskot, panggung maskot, marquee partner, FAQ, gelombang, footer, toast, kursor, transisi halaman, status reveal, jeda `.idle`, ikon (`.ikon`, `.ikon-stiker`, `.ikon-segel`, `.sosmed`) |
 | `css/product.css` | Komponen web produk: form (`.field`, `.input`, `.select`, `.textarea`, `.check`, `.form-grid`), kartu layanan `.svc`, daftar fitur `.ticks`, langkah `.steps`, harga `.plans`/`.plan` (`.featured`, `.ribbon`), testimoni `.quote`, ajakan `.cta-band`, catatan `.note` (`ok`, `warn`, `danger`), tabel `.table-wrap`/`.table`, tag `.tags`/`.tag`, keadaan kosong/404 `.empty`, `.prod-head`, tab segmen `.segment`, halaman acara (`.event`, `.event-cover` + `.poster`, `.fact`, `.reg`, `.agenda`, `.hosts`, `.event-bar`), label `.sample-note`, halaman bayar `.pay` (`data-pay-state`, `.qr`, `.pay-timer`, `.pay-result`), status layanan (`.status-banner`, `.uptime`, `.uptime-bars`, `.incidents`), dokumentasi (`.docs`, `.docs-nav`, `.code-block`, `.endpoint`, `.method`, `.docs-pager`), daftar isi `.toc`, halaman legal (`.legal`, `.legal-switch`), katalog ikon (`.ikon-grid`, `.ikon-kartu`), linimasa `.timeline` (`.done`, `.now`, `.fail`), tombol keyboard `.kbd`, harga `.harga` (+ `<s>` harga coret), kartu produk `.product-grid` + `.product-card` (`.pc-media`, `.pc-diskon`, `.pc-body`, `.pc-title`, `.pc-actions`, `.habis`), hitung mundur `.countdown` |
 | `css/app.css` | Komponen aplikasi (muat **tambahan** di halaman aplikasi saja): kerangka `.app` + `.side` + `.topbar`, `.page-head`, `.panel`, `.dash-grid` (`.span-4/5/6/7/8/12`), `.kpis`/`.kpi`, grafik `.bars`/`.linechart`/`.donut` + `.legend`, `.feed`, `.toolbar`, `.pager`, `.row-actions`, `.avatar`, `.user-chip`, `.switch`, `.settings-row`, halaman masuk `.auth`/`.auth-art`/`.auth-card`, `.pw-field`, `.pw-meter`, `.divider`, `.btn.block`, `.btn.social`, chat (`.chat`, `.chat-list`, `.convo`, `.thread`, `.msgs`, `.msg.me/.them`, `.typing`, `.composer`), `.ev-date` |
-| `css/controls.css` | Komponen kontrol untuk web, aplikasi, dan **aplikasi HP**: dropdown/`.menu`, `.modal` (`.full` di HP), `.btn.danger`, `.tabs`, `.progress` (garis; `.go`, `.warn`, `.indeterminate`), `.badge`, `.btn-group`, `.split-btn`, `.fab` + `.fab-dock` + `.fab-menu`, `.appbar`, `.navbar` (navigasi bawah HP) + `.with-navbar`, `.rail` (tablet) + `.with-rail`, `.m-app` (bar bawah otomatis jadi rail mulai 600px, kelas sedang), `.sheet` (bottom sheet) dan `.side-sheet`, `.carousel`, `.slider` dan `.range2`, `.tip-wrap` (tooltip), `.list`/`.li`, `.chip-btn` (filter/aksi) dan `.chip-input`, `.spinner` (segel), `.ring` (progres lingkaran; tidak berlaku untuk `.cursor .ring` dan `.ph .ring`), `.skel` (skeleton), `.snackbar`, `.search-bar` + `.suggest`, `.picker` (date/time picker; rentang `data-range` + `data-preset` + `data-dua-bulan`), `.combo` (dari `select[data-cari]`), `.palet` + `.palet-btn` (palet perintah), `.float-bar` (floating toolbar), `.otp` (kode OTP) + `.resend`, `.upload` + `.drop` + `.upload-list` (upload file), `.stepper` + `.wizard-step` (form bertahap), `.sort-btn` (tabel bisa diurutkan), `.notif` + `.notif-panel` (pusat notifikasi), `.state` (keadaan kosong/error/offline), `.offline-bar`, `.avatar-crop` + `.crop-modal` (foto profil dengan pemotong bulat), `.breadcrumb`, `.pagination`, `.accordion`, `.input-group` + `.addon` (awalan/akhiran input), `.qty` (jumlah), `.rating` dan `.rating-input`, `.gallery` + `.lightbox`, `.announce` (pengumuman), `.consent` (persetujuan cookie) |
+| `css/controls.css` | Komponen kontrol untuk web, aplikasi, dan **aplikasi HP**: dropdown/`.menu`, `.modal` (`.full` di HP, `.tanya` = pertanyaan singkat), `.btn.danger`, `.tabs`, `.progress` (garis; `.go`, `.warn`, `.indeterminate`), `.badge`, `.btn-group`, `.split-btn`, `.fab` + `.fab-dock` + `.fab-menu`, `.appbar`, `.navbar` (navigasi bawah HP) + `.with-navbar`, `.rail` (tablet) + `.with-rail`, `.m-app` (bar bawah otomatis jadi rail mulai 600px, kelas sedang), `.sheet` (bottom sheet) dan `.side-sheet`, `.carousel`, `.slider` dan `.range2`, `.tip-wrap` (tooltip), `.list`/`.li`, `.chip-btn` (filter/aksi) dan `.chip-input`, `.spinner` (segel), `.ring` (progres lingkaran; tidak berlaku untuk `.cursor .ring` dan `.ph .ring`), `.skel` (skeleton), `.snackbar`, `.search-bar` + `.suggest`, `.picker` (date/time picker; rentang `data-range` + `data-preset` + `data-dua-bulan`), `.combo` (dari `select[data-cari]`), `.palet` + `.palet-btn` (palet perintah), `.float-bar` (floating toolbar), `.otp` (kode OTP) + `.resend`, `.upload` + `.drop` + `.upload-list` (upload file), `.stepper` + `.wizard-step` (form bertahap), `.sort-btn` (tabel bisa diurutkan), `.notif` + `.notif-panel` (pusat notifikasi), `.state` (keadaan kosong/error/offline), `.offline-bar`, `.avatar-crop` + `.crop-modal` (foto profil dengan pemotong bulat), `.breadcrumb`, `.pagination`, `.accordion`, `.input-group` + `.addon` (awalan/akhiran input), `.qty` (jumlah), `.rating` dan `.rating-input`, `.gallery` + `.lightbox`, `.announce` (pengumuman), `.consent` (persetujuan cookie) |
 | `css/hidup.css` | **Stiker Hidup** (ikut di `fusionify.css`): `.segel-hitung` (`.sm`, `.lg`, `.xl`), `[data-titik]` + `.titik-jalan`, `[data-lepas]` + `.sudut` + `.bekas`, `.btn.tempel`; dan gaya tab, segmen, menu, sakelar, centang yang hanya aktif di `<html data-hidup>` |
 | `css/gaya.css` | **Gaya per kategori** lewat `data-gaya` di `<html>` (atau satu bagian halaman): `toko`, `tenang`, `jasa`, `teknis`; tanpa atribut = `stiker` (bawaan). Hanya mengubah token (`--edge-width`, `--edge`, `--angkat`, `--shadow-*`, `--r-*`, `--h-hero`, `--h-sec`, `--sec-y`), tanpa hex |
 | `css/fusionify.css` | Satu file yang mengimpor tokens, base, components, product, controls, hidup, gaya (tanpa app.css) |
@@ -34,6 +34,7 @@ Baca **`DESIGN.md`** sebelum mengubah tampilan apa pun. Library Figma resminya: 
 | `js/app.js` | `initApp()` untuk halaman aplikasi: tema, sidebar HP, dropdown, modal, tab, tampil/sembunyi password, meter kekuatan password, validasi form (`data-validate`, pesan sama dengan stepper: required, email, minlength, pattern, min/max, `data-match`), pilih semua baris, toast, tombol salin `data-copy`, jeda animasi tanpa henti di luar layar (`.idle`). Tanpa GSAP |
 | `js/controls.js` | `initControls()` dan `snackbar()`: interaksi semua komponen di `controls.css` (sheet bisa ditarik, picker dengan keyboard, carousel, slider, tooltip, saran pencarian). Dipanggil otomatis oleh `initFusionify()` dan `initApp()`. OTP (`[data-otp]`, `otpError()`), hitung mundur kirim ulang (`[data-countdown]`), upload (`[data-upload]`), chat (`[data-chat]`), tambah ke kalender (`[data-ics]`, unduh .ics), bagikan (`[data-share]`). Stepper (`form[data-wizard]`), tabel urut (`table[data-sort]` + `th[data-sort-key]`), notifikasi (`[data-notif]`), bilah offline (`[data-offline-bar]`), pemotong foto profil (`[data-avatar-crop]`), daftar isi yang mengikuti bacaan (`[data-toc]`), jumlah (`[data-qty]`), galeri + lightbox (`[data-gallery]`), pengumuman (`[data-announce]`), persetujuan cookie (`[data-consent]`, `pilihanCookie()`), hitung mundur ke tanggal (`[data-tenggat]`), pilihan dengan kolom cari (`select[data-cari]`), palet perintah (`dialog[data-palet]`, Ctrl/⌘ + K, `[data-open-palet]`). Event: `fy:change`, `fy:remove`, `fy:select`, `fy:palet`, `fy:complete`, `fy:files`, `fy:send`, `fy:thread`, `fy:resend`, `fy:step`, `fy:sort`, `fy:read`, `fy:crop`, `fy:close`, `fy:ics`, `fy:snackbar-action`, dan `fy:online`/`fy:offline`/`fy:consent` di window (`fy:theme` di `<html>` dikirim `theme.js`). Teks antarmuka buatan JS (snackbar, lightbox, bagikan, hitung mundur, picker) mengikuti `<html lang>` id/en dan bisa ditimpa lewat `data-label-*` |
 | `js/hidup.js`, `js/hidup.d.ts` | `initHidup()` (dipanggil otomatis `initControls()`), `kerjakan(btn, tugas)`, `titik(el)`, `lepaskan(el)`, `isiSegel()`, `kelopak()`, `segelSvg()`. Event `fy:lepas`, `fy:tempel`, `fy:hapus` (ketiganya di barisnya, `fy:lepas` dan `fy:hapus` bisa dibatalkan) |
+| `js/keluar.js`, `js/keluar.d.ts` | Isian yang belum disimpan: `<form data-jaga>` (dipanggil otomatis `initControls()`), `jagaIsian(form)`, `tanyaSimpan(form)`, `sudahDisimpan(form)`, `adaPerubahan(form)`. Event `fy:simpan` (`detail.tunggu(janji)`), `fy:berubah` |
 | `js/ikon-inline.js` | Dibuat `npm run build:ikon`: Ikon FUSIONIFY lengkap (tanpa sprite) untuk elemen yang dibuat JavaScript, `ikon(nama, kelas)`, plus `isi()` dan `svgIkon()` untuk ikon gabungan. Dipakai `controls.js` |
 | `js/lisensi.js` | Kunci domain: kit hanya berjalan di domain di `DOMAIN_RESMI` (fusionify.id, fusionify.biz.id, domain partner yang diizinkan, serta subdomainnya; daftar lengkap di file itu) plus localhost. Dipanggil di awal `initFusionify()`, `initApp()`, `initControls()`. Jangan dihapus atau diakali |
 | `js/kelas.js` | `initKelas()`: `data-kelas` (ringkas, sedang, lebar, besar, sangat-besar) dan `data-lipat` (kiri-kanan, atas-bawah; hanya saat layar HP lipat terbagi engsel) di `<html>`, event `fy:kelas`. Dipanggil otomatis oleh `initFusionify()` dan `initApp()` |
@@ -63,7 +64,7 @@ Baca **`DESIGN.md`** sebelum mengubah tampilan apa pun. Library Figma resminya: 
 | `templates/halaman-perusahaan.html` | Bagian halaman perusahaan yang sama persis dengan fusionify.id: angka `.stats`, perjalanan `.journey` (garis terisi dan kepala maskot ikut scroll), visi dan misi `.purpose`, tim `.team` (4 + 3), FAQ dengan maskot `.faq-grid`, kontak langsung `.contact-direct` (salin email, jam `[data-clock-time]`), footer dengan wordmark `.big` dan `.fsocial`. Isi contoh berlabel |
 | `templates/halaman-karya.html` | Halaman detail karya (studi kasus): `.page-hero` + `.crumbs`, `.case-cover`, `.case-grid` (`.case-facts`, `.case-body`, `.metrics`), `.next-case`, daftar kabar `.posts` + `.post-card`, keadaan kosong `.empty.catatan` |
 | `templates/500.html`, `offline.html`, `maintenance.html` | Halaman error server, offline (muat ulang sendiri saat tersambung), dan perawatan, semuanya dengan maskot |
-| `templates/auth/masuk.html`, `daftar.html`, `lupa-password.html`, `atur-ulang-password.html`, `verifikasi.html` | Halaman masuk, daftar, lupa password, atur ulang password, verifikasi kode OTP. Validasi dan keadaan berhasil sudah jalan; sambungkan ke backend sendiri |
+| `templates/auth/masuk.html`, `daftar.html`, `lupa-password.html`, `atur-ulang-password.html`, `verifikasi.html`, `keluar.html` | Halaman masuk, daftar, lupa password, atur ulang password, verifikasi kode OTP, dan setelah keluar akun. Validasi dan keadaan berhasil sudah jalan; sambungkan ke backend sendiri |
 | `templates/dashboard.html` | Dashboard pengguna (ringkasan, grafik, pesanan, aktivitas), mode `data-kepadatan="padat"` |
 | `templates/komponen.html` | Katalog semua komponen kontrol dengan contoh hidup |
 | `templates/app-mobile.html` | Template aplikasi HP: app bar, pencarian, chip filter, carousel, list, FAB, navigation bar bawah (jadi rail di tablet), bottom sheet |
@@ -180,6 +181,14 @@ Layar baru memasang `data-hidup` di `<html>`. Produk lama boleh menyusul; tanpa 
 - Dashboard dan admin memasang palet perintah (`#palet`): semua menu samping dan aksi utama wajib ada di dalamnya. Satu palet per halaman.
 - Laporan berperiode memakai rentang tanggal dengan `data-preset`.
 - Login dengan Google hanya dipasang kalau OAuth-nya benar-benar tersedia.
+
+## Keluar akun dan isian yang belum disimpan (wajib)
+
+- Keluar akun selalu ditanya sekali dengan `.modal.tanya` (`FyKeluarAkun`), menampilkan akun mana yang akan keluar, lalu sampai di halaman pamit (`FyPamit`). Di web, keluarnya lewat `<form method="post">`, bukan tautan biasa.
+- Halaman berisi form yang bisa hilang memasang `data-jaga` (`rememberFyPenjaga`). **Jangan bertanya kalau tidak ada yang berubah**, dan jangan pasang di form pencarian, filter, atau masuk.
+- Jawaban yang aman ("Tetap di sini", "Lanjut mengisi") selalu ada, sama dengan Esc atau ketuk di luar, dan mendapat fokus pertama. "Buang" tidak pernah jadi tombol utama.
+- Panggil `sudahDisimpan(form)` hanya setelah server menjawab berhasil. Gagal menyimpan = orangnya tetap di halaman itu dengan pesan.
+- Aplikasi Android memanggil `FyTekanLagi` sekali di dalam `FyRangka`. iPhone tidak diberi tombol tutup aplikasi.
 
 ## Aplikasi HP (web HP, PWA, iOS, Android)
 
@@ -426,7 +435,7 @@ Karakter chibi rambut putih-biru, hoodie hitam. File di `mascot/`: badan penuh `
 | confused | FAQ, 404, produk yang masih dikembangkan |
 | cry | produk yang sudah berakhir |
 | glasses | layanan profesional, perawatan |
-| welcome | layar pertama, selesai daftar |
+| welcome | layar pertama, selesai daftar, sampai jumpa setelah keluar akun |
 | loading | proses lama, data sedang disiapkan |
 | empty | belum ada data, hasil pencarian kosong |
 | paid | pembayaran berhasil |
@@ -503,6 +512,7 @@ Satu sistem, lima rasa. Warna, huruf, ikon, logo, dan komponen sama; yang beruba
 - Pilihan dengan kolom cari: tampil seperti select biasa; daftar berupa kartu stiker di bawahnya, judul grup Exo 2 kapital, pilihan sekarang biru dengan centang.
 - Palet perintah: kartu stiker di sepertiga atas layar dengan kolom cari besar, isi dikelompokkan (Menu, Aksi), baris aktif berlatar `--surface` bergaris biru muda. Tombol pembukanya kapsul abu dengan "Ctrl K"; di HP hanya ikon.
 - Rentang tanggal: pilihan cepat di kiri (baris kapsul yang bisa digeser di HP), dua bulan berdampingan di layar lebar.
+- **Pertanyaan singkat** (`.modal.tanya`, `FyTanya`): maskot di atas, satu judul berupa pertanyaan, satu kalimat akibatnya, lalu tombol selebar kartu dari yang utama. Lembar dari bawah di HP, kartu 400px di layar lebar, tanpa maskot dan tombol berjajar di HP mendatar. Keluar akun memakai maskot shy, belum disimpan memakai confused, halaman pamit memakai welcome yang melambai. Keluar akun tidak merah karena bisa masuk lagi.
 - Snackbar berlatar gelap (terang di mode gelap) dengan tombol aksi seperti "Batalkan".
 - Kode OTP: kotak per digit bergaya stiker berhuruf Exo 2, dibagi 3-3 dengan tanda pisah; salah = garis merah dan getar pendek (mati saat kurangi gerakan).
 - Upload: area biru muda bergaris putus-putus dengan ikon biru; berubah biru saat file diseret di atasnya. File tampil sebagai kartu stiker dengan pratinjau kecil.
@@ -2290,6 +2300,34 @@ a.svc:hover { transform: translateY(calc(-4 * var(--u))); box-shadow: 0 calc(10 
 .modal .m-foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: calc(10 * var(--u)); padding: calc(16 * var(--u)) calc(26 * var(--u)) calc(22 * var(--u)); }
 .modal .m-close { position: absolute; top: calc(12 * var(--u)); right: calc(12 * var(--u)); }
 .btn.danger { --bg: var(--danger-fill); --fg: var(--on-dark); }
+
+/* Pertanyaan singkat: <dialog class="modal tanya">. Kartu kecil di layar lebar, lembar dari bawah di HP.
+   Tombol utama ditulis pertama. Jawaban yang aman selalu ada dan bisa juga lewat Esc atau ketuk di luar. */
+.modal.tanya { width: min(calc(400 * var(--u)), calc(100vw - 32 * var(--u))); }
+.modal.tanya .m-body { justify-items: center; text-align: center; gap: calc(10 * var(--u)); padding: calc(26 * var(--u)) calc(24 * var(--u)) calc(6 * var(--u)); }
+.modal.tanya .m-body > img { width: auto; height: calc(124 * var(--u)); }
+.modal.tanya .m-foot { display: grid; grid-template-columns: minmax(0, 1fr); justify-content: stretch; gap: calc(12 * var(--u)); padding: calc(14 * var(--u)) calc(24 * var(--u)) calc(24 * var(--u)); }
+.modal.tanya .m-foot .btn { justify-content: center; width: 100%; }
+.modal.tanya .m-akun { display: inline-flex; align-items: center; gap: calc(10 * var(--u)); max-width: 100%; padding: calc(7 * var(--u)) calc(16 * var(--u)) calc(7 * var(--u)) calc(8 * var(--u)); border-radius: 999px; background: var(--surface); text-align: left; overflow-wrap: anywhere; }
+.modal.tanya .m-akun b, .modal.tanya .m-akun small { display: block; line-height: 1.3; }
+.modal.tanya .m-akun small { color: var(--ink-3); font-size: calc(13.5 * var(--u)); }
+.tanya-galat { color: var(--danger) !important; font-weight: 700; font-size: calc(14.5 * var(--u)); }
+.tanya-galat:empty { display: none; }
+/* HP mendatar: tanpa maskot dan tombolnya berjajar, supaya pertanyaannya terlihat utuh */
+@media (max-height: 480px) {
+  .modal.tanya { width: min(calc(560 * var(--u)), calc(100vw - 32 * var(--u))); }
+  .modal.tanya .m-body { padding-top: calc(20 * var(--u)); }
+  .modal.tanya .m-body > img { display: none; }
+  .modal.tanya .m-foot { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding-bottom: calc(18 * var(--u)); }
+}
+/* Pilihan ketiga yang jarang dipakai: tulisan saja, tetap 44px */
+.btn.polos { background: none; border-color: transparent; box-shadow: none; color: var(--ink-2); text-decoration: underline; text-underline-offset: 0.2em; }
+.btn.polos:hover { color: var(--danger); box-shadow: none; transform: none; }
+@media (max-width: 599px) {
+  .modal.tanya { width: 100%; max-width: 100%; margin: auto 0 0; border-bottom: 0; border-radius: var(--r-l) var(--r-l) 0 0; box-shadow: none; }
+  .modal.tanya[open] { animation: fy-sheet-up 0.42s var(--ease); }
+  .modal.tanya .m-foot { padding-bottom: calc(20 * var(--u) + env(safe-area-inset-bottom)); }
+}
 
 /* =========================================================
    TAB · <div class="tabs" data-tabs><div role="tablist">..</div><div role="tabpanel">..</div></div>
