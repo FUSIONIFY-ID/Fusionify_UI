@@ -1,5 +1,5 @@
 {
-  "versi": "1.24.0",
+  "versi": "1.25.0",
   "ikon": [
     {
       "nama": "acak",
@@ -61,7 +61,7 @@
       "nama": "awan",
       "kategori": "data",
       "kata": "cloud hosting",
-      "titik": false,
+      "titik": true,
       "terisi": true
     },
     {
@@ -217,6 +217,13 @@
       "kata": "favorit star rating",
       "titik": false,
       "terisi": true
+    },
+    {
+      "nama": "bluetooth",
+      "kategori": "perangkat",
+      "kata": "nirkabel headset speaker sambungkan",
+      "titik": true,
+      "terisi": false
     },
     {
       "nama": "bola",
@@ -394,6 +401,13 @@
       "terisi": true
     },
     {
+      "nama": "data-seluler",
+      "kategori": "perangkat",
+      "kata": "mobile data kuota paket internet",
+      "titik": true,
+      "terisi": false
+    },
+    {
       "nama": "database",
       "kategori": "data",
       "kata": "basis data db penyimpanan",
@@ -516,7 +530,7 @@
       "nama": "folder",
       "kategori": "data",
       "kata": "map direktori",
-      "titik": false,
+      "titik": true,
       "terisi": true
     },
     {
@@ -660,6 +674,13 @@
       "terisi": true
     },
     {
+      "nama": "hotspot",
+      "kategori": "perangkat",
+      "kata": "tethering bagikan internet",
+      "titik": true,
+      "terisi": true
+    },
+    {
       "nama": "hujan",
       "kategori": "alam",
       "kata": "rain cuaca basah",
@@ -793,6 +814,13 @@
       "terisi": false
     },
     {
+      "nama": "kabel-lan",
+      "kategori": "perangkat",
+      "kata": "ethernet port rj45 jaringan kabel",
+      "titik": true,
+      "terisi": true
+    },
+    {
       "nama": "kaget",
       "kategori": "komunikasi",
       "kata": "surprised emoji wow",
@@ -845,6 +873,13 @@
       "nama": "kartu-identitas",
       "kategori": "komunikasi",
       "kata": "id card ktp ktm kyc",
+      "titik": true,
+      "terisi": true
+    },
+    {
+      "nama": "kartu-sim",
+      "kategori": "perangkat",
+      "kata": "sim card operator provider esim",
       "titik": true,
       "terisi": true
     },
@@ -1318,6 +1353,13 @@
       "terisi": false
     },
     {
+      "nama": "nfc",
+      "kategori": "perangkat",
+      "kata": "tap dekatkan bayar kartu",
+      "titik": true,
+      "terisi": true
+    },
+    {
       "nama": "obat",
       "kategori": "sehat",
       "kata": "pill medicine kapsul farmasi",
@@ -1687,6 +1729,13 @@
       "kata": "rotate putar gambar foto",
       "titik": true,
       "terisi": false
+    },
+    {
+      "nama": "router",
+      "kategori": "perangkat",
+      "kata": "modem wifi rumah akses poin",
+      "titik": true,
+      "terisi": true
     },
     {
       "nama": "rss",
@@ -2249,6 +2298,13 @@
       "terisi": false
     },
     {
+      "nama": "usb",
+      "kategori": "perangkat",
+      "kata": "kabel data colokan flashdisk",
+      "titik": true,
+      "terisi": false
+    },
+    {
       "nama": "video",
       "kategori": "komunikasi",
       "kata": "video call panggilan rapat meeting",
@@ -2308,7 +2364,7 @@
       "nama": "web",
       "kategori": "komunikasi",
       "kata": "globe internet situs bahasa",
-      "titik": false,
+      "titik": true,
       "terisi": true
     },
     {

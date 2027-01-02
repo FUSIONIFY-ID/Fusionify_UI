@@ -11,19 +11,19 @@
 //   tempel : tanda yang ditempel di atas badan dengan celah di sekelilingnya (tambah, cek, coret). Bentuk tertutup ikut diisi.
 //   akhir  : garis yang dilubangi paling akhir, di atas tempel
 //   t      : titik i khusus versi isi; null = tanpa titik
-import { IKON, c, k, segel } from "./sumber.mjs";
+import { IKON, awan, c, k, segel } from "./sumber.mjs";
 
 const g = (nama, ...i) => i.map((x) => IKON[nama].d[x]);
 const KALENDER = k(3.5, 5, 17, 16, 2.5);
 const DOKUMEN = "M7 3h6.5L19 8.5V19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z";
-const AWAN = "M6.6 7.1a5.5 5.5 0 0 1 10.6 1.1 3.7 3.7 0 0 1 .3 7.3H7a4.2 4.2 0 0 1-.4-8.4z";
+const AWAN = awan(15.5, 0.88, "tutup");
 const LONCENG = "M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z";
 const CORET = "M3.5 3.5l17 17";
 const orang = (nama, bahu, ...lain) => ({ badan: [IKON[nama].d[0], IKON[nama].d[1] + bahu], tempel: g(nama, ...lain) });
 
 const OTOMATIS = `perbesar perkecil cari jelajah edit salin simpan arsip filter setelan berhasil info peringatan galat bantuan
 kunci buka-kunci lihat jam kalender bintang suka email pesan kirim lokasi dasbor grafik-donat kartu uang struk paket truk tiket label
-laporan folder dokumen gambar server awan kunci-api perisai akun-aman vpn vpn-aktif vpn-menyambung vpn-putus 
+laporan folder dokumen gambar server kunci-api perisai akun-aman vpn vpn-aktif vpn-menyambung vpn-putus 
 lokasi-server sakelar-darurat bot ide terang gelap suara senyap putar kamera awas larang bulat berhenti kerja target pengumuman kotak-masuk
 ponsel layar terminal prosesor memori penyimpanan petir cetak kilau sakelar tabungan lapisan buku dokumen-kode lembar-kerja hadiah kupon tas
 koin pengembalian langganan mahkota wisuda buku-terbuka papan-tulis catatan kopi piala medali peta roket api mikrofon video tutup-telepon
@@ -31,13 +31,15 @@ sematkan senyum diskusi jempol jempol-turun tabel laptop tablet jam-tangan tv pa
 jendela-pulihkan bilah-samping lewati-maju lewati-mundur galeri palet-warna kuas webhook hujan berawan suhu payung tetes gelas kue
 obat olahraga bola mobil bus kereta pesawat parkir sekolah masjid pintu kartu-identitas kontak surat-terbuka koran sedih datar kaget marah
 tertawa zip folder-buka kalkulator brankas penghitung-waktu alarm kisi kolom klik penghapus penggaris jaringan wadah otomatis cookie
-plugin kata-sandi rekam film takarir gambar-dalam-gambar permainan dadu segel fusi stiker maskot`.split(/\s+/);
+hotspot nfc kabel-lan router plugin kata-sandi rekam film takarir gambar-dalam-gambar permainan dadu segel fusi stiker maskot`.split(/\s+/);
 
 export const TERISI = {
   ...Object.fromEntries(OTOMATIS.map((n) => [n, {}])),
   beranda: { badan: ["M5 9.3 12 3.5l7 5.8V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"], luar: g("beranda", 0), buka: ["M10.2 23v-6.3a1 1 0 0 1 1-1h1.6a1 1 0 0 1 1 1V23z"] },
   database: { badan: ["M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3v12c0 1.7-3.6 3-8 3s-8-1.3-8-3z"], lubang: ["M4 6.5c0 1.7 3.6 3 8 3s8-1.3 8-3", "M4 14.5c1.3.8 2.7 1.1 4 .7s2.7-1.1 4-.7 2.7 1.1 4 .7 2.7-.7 4-.4"] },
-  web: { badan: g("web", 0), lubang: g("web", 1, 2, 3) },
+  web: { badan: [c(12, 12, 8.8)], lubang: g("web", 1, 2) },
+  "kartu-sim": { badan: g("kartu-sim", 0), buka: [k(8, 10.5, 8, 7, 1.8)] },
+  awan: { badan: [awan(19, 1, "tutup")] },
   pengguna: orang("pengguna", "z"),
   tim: { badan: [IKON.tim.d[0], IKON.tim.d[1] + "z"], luar: g("tim", 2, 3) },
   "tambah-pengguna": { badan: [c(10, 8, 3.8), "M3.5 20.5a6.5 6.5 0 0 1 13 0z"], tempel: g("tambah-pengguna", 2, 3) },
@@ -59,7 +61,7 @@ export const TERISI = {
   "dokumen-tambah": { badan: [DOKUMEN], lubang: g("dokumen-tambah", 1), tempel: g("dokumen-tambah", 2, 3) },
   "dokumen-cek": { badan: [DOKUMEN], lubang: g("dokumen-cek", 1), tempel: g("dokumen-cek", 2) },
   "dokumen-cari": { badan: [DOKUMEN], lubang: g("dokumen-cari", 1), tempel: g("dokumen-cari", 2, 3) },
-  "folder-tambah": { badan: ["M5 5h4l2.2 2.5H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"], tempel: g("folder-tambah", 1, 2) },
+  "folder-tambah": { badan: ["M5 5h3c2.6 0 2.6 2.7 5.2 2.7H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"], tempel: g("folder-tambah", 1, 2) },
   gedung: { badan: ["M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16z", "M18 10a2 2 0 0 1 2 2v9h-2z"], lubang: g("gedung", 3, 4), luar: g("gedung", 2) },
   kasur: { badan: ["M7.5 5h9a2 2 0 0 1 2 2v1h-13V7a2 2 0 0 1 2-2z", "M5.5 11h13a2.5 2.5 0 0 1 2.5 2.5V16H3v-2.5A2.5 2.5 0 0 1 5.5 11z"], luar: ["M3 19.5V16", "M21 19.5V16"] },
   daun: { badan: [IKON.daun.d[0] + "z"], lubang: g("daun", 1) },

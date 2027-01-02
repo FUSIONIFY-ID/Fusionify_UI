@@ -107,7 +107,7 @@ Semua ikon digambar sendiri, koordinat demi koordinat, di `sumber.mjs`. Tidak ad
 - tidak boleh ada path yang identik, dan
 - kemiripan gambar tanpa titik i harus di bawah 85%. Pengecualiannya hanya bentuk dasar `tambah`, `kurang`, dan `tutup`, karena tanda plus, minus, dan silang memang sama di mana pun.
 
-Hasil terakhir (2 Januari 2027, 333 ikon): tidak ada path identik, kemiripan tertinggi 84% (`database`). Versi terisi dibandingkan dengan 1.156 ikon terisi Tabler dan Heroicons: tidak ada path identik. Siluet polos benda yang sama (hati, bintang, folder) memang mirip di semua set, jadi kemiripannya hanya dilaporkan. Jalankan lagi setiap kali menambah atau mengubah ikon.
+Hasil terakhir (2 Januari 2027, 341 ikon): tidak ada path identik, kemiripan tertinggi 84% (`database`). Versi terisi dibandingkan dengan 1.156 ikon terisi Tabler dan Heroicons: tidak ada path identik. Lambang di `bluetooth` adalah merek Bluetooth SIG: pakai hanya untuk menunjukkan fungsi Bluetooth, bukan sebagai logo atau klaim sertifikasi. Siluet polos benda yang sama (hati, bintang, folder) memang mirip di semua set, jadi kemiripannya hanya dilaporkan. Jalankan lagi setiap kali menambah atau mengubah ikon.
 
 ## Menambah ikon baru
 

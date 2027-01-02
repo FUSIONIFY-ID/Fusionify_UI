@@ -45,6 +45,15 @@ const segelBuka = (cx, cy, R, amp, a0, a1) => {
   }
   return d;
 };
+/** Awan berlekuk seperti segel. akhir: "titik" (dasar terbuka, berakhir di titik i), "buka" (dasar kosong), "tutup" */
+export const awan = (y, s, akhir = "titik", cx = 12) => {
+  const x = (v) => n(cx + (v - 12) * s), v = (a, b) => `${n(a * s)} ${n(b * s)}`, r = (j) => `${n(j * s)} ${n(j * s)} 0 0 1`;
+  const atas = `a${r(4)} ${v(-1.5, -7.7)} ${r(3.5)} ${v(4.1, -4.3)} ${r(4.1)} ${v(7.5, 0.9)} ${r(3.4)} ${v(2.5, 4.2)}`;
+  return akhir === "titik" ? `M${x(12.7)} ${y}H${x(7)}${atas} ${r(3.6)} ${v(0.6, 5.4)}` : `M${x(7)} ${y}${atas} ${r(3.7)} ${v(-2, 6.9)}${akhir === "tutup" ? "z" : ""}`;
+};
+/** Titik di lingkaran globe, untuk celah tempat titik i menyala */
+const globe = (a, r = 8.8) => [n(12 + r * Math.cos((a * Math.PI) / 180)), n(12 + r * Math.sin((a * Math.PI) / 180))];
+
 /** Kunci VPN berkepala segel, versi kecil dengan ruang untuk tanda keadaan di bawahnya */
 const kunciVpn = [segel(7.6, 8.6, 4.8, 0.055), "M12.7 8.6H21", "M17 8.6v2.9", "M21 8.6v2.9"];
 
@@ -74,7 +83,7 @@ export const IKON = {
   // ---------- Aksi ----------
   tambah: { kat: "aksi", kata: "plus baru add", d: ["M12 5v14", "M5 12h14"] },
   kurang: { kat: "aksi", kata: "minus", d: ["M5 12h14"] },
-  edit: { kat: "aksi", kata: "ubah pensil tulis", d: ["M4 20h4L18.6 9.4a2.8 2.8 0 0 0-4-4L4 16z", "M13.2 6.8l4 4"], t: [19.6, 19.6, 1.6] },
+  edit: { kat: "aksi", kata: "ubah pensil tulis", d: ["M4.5 17.5l.9-4.6 8.9-8.9a2.5 2.5 0 0 1 3.5 0l.2.2a2.5 2.5 0 0 1 0 3.5l-8.9 8.9z", "M12.2 6.1l3.7 3.7", "M9.8 20.7c1.9-1.6 3.7 1.3 5.6 0"], t: [19.4, 20.1, 1.6] },
   hapus: { kat: "aksi", kata: "delete buang sampah", d: ["M4 7h16", "M9.5 3.5h5", "M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13", "M10 11v5.5", "M14 11v5.5"] },
   salin: { kat: "aksi", kata: "copy duplikat", d: [k(8.5, 8.5, 12, 12, 2.5), "M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"], t: [14.5, 14.5, 1.6] },
   unduh: { kat: "aksi", kata: "download simpan", d: ["M12 3.5v11", "M7 10c1.9.9 3.6 2.4 5 4.5 1.4-2.1 3.1-3.6 5-4.5", "M4 20h12"], t: [19.6, 20, 1.6] },
@@ -115,7 +124,7 @@ export const IKON = {
   telepon: { kat: "komunikasi", kata: "phone hp telpon", d: ["M5 3.5h3.5l2 5L8 10a11 11 0 0 0 6 6l1.5-2.5 5 2V19a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 2-2"], t: [18.4, 5.6, 1.6] },
   kirim: { kat: "komunikasi", kata: "send pesawat kertas", d: ["M20.5 3.5 10 14", "M20.5 3.5 14 20.5l-4-6.5-6.5-4z"] },
   lokasi: { kat: "komunikasi", kata: "alamat pin peta map", d: ["M12 21s-7-6-7-11.5a7 7 0 0 1 14 0C19 15 12 21 12 21z"], t: [12, 9.5, 2.3] },
-  web: { kat: "komunikasi", kata: "globe internet situs bahasa", d: [c(12, 12, 9), "M3 12h18", "M12 3a14 14 0 0 1 0 18", "M12 3a14 14 0 0 0 0 18"] },
+  web: { kat: "komunikasi", kata: "globe internet situs bahasa", d: [`M${globe(-21).join(" ")}A8.8 8.8 0 1 1 ${globe(-69).join(" ")}`, "M3.4 12c2.87 2 5.73-2 8.6 0s5.73 2 8.6 0", "M12 3.2c-4.8 5-4.8 12.6 0 17.6 3.7-3.8 4.6-8.6 2.9-13"], t: [...globe(-45), 1.7] },
   lampiran: { kat: "komunikasi", kata: "attach klip lampirkan file", d: ["M16 8.5v8a4 4 0 0 1-8 0V6.5a2.5 2.5 0 0 1 5 0v9.5a1 1 0 0 1-2 0V8.5"] },
   tautan: { kat: "komunikasi", kata: "link url sambungan", d: ["M9.5 8H7a4 4 0 0 0 0 8h2.5", "M14.5 8H17a4 4 0 0 1 0 8h-2.5"], t: [12, 12, 1.6] },
   "tanda-tangan": { kat: "komunikasi", kata: "signature paraf", d: ["M3.5 17c2.5 0 3.5-9 6-9 2 0 0 7 2.5 7 1.6 0 2-3 3.5-3 1 0 1.4 1.5 2.5 1.5", "M3.5 20.5h12"], t: [19.6, 20.5, 1.5] },
@@ -143,15 +152,24 @@ export const IKON = {
   laporan: { kat: "dasbor", kata: "report papan klip", d: [k(5, 4.5, 14, 16.5, 2.5), "M9 3h6v3H9z", "M8.5 11h7", "M8.5 15h4"], t: [15.6, 15, 1.4] },
 
   // ---------- Data dan teknis ----------
-  folder: { kat: "data", kata: "map direktori", d: ["M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"] },
+  folder: { kat: "data", kata: "map direktori", d: ["M3 7a2 2 0 0 1 2-2h3c2.6 0 2.6 2.7 5.2 2.7H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z", "M3 12.2c3-2 6 2 9 0s6-2 9 0"], t: [16.8, 16.2, 1.5] },
   dokumen: { kat: "data", kata: "file berkas halaman", d: ["M19 14.5V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7.5z", "M19 14.5h-3.5a1.5 1.5 0 0 0-1.5 1.5v5", "M8.5 8h7", "M8.5 11.5h3.5"], t: [15.2, 11.5, 1.3] },
   gambar: { kat: "data", kata: "foto image galeri", d: [k(3, 4, 18, 16, 2.5), "M3.5 17l5-5 4 4 2.5-2.5 5.5 5.5"], t: [15.5, 9, 1.8] },
   kode: { kat: "data", kata: "code developer api", d: ["M8 7l-5 5 5 5", "M16 7l5 5-5 5", "M13.5 5l-3 14"] },
   server: { kat: "data", kata: "hosting vps mesin", d: [k(3, 3.5, 18, 7.5, 2.5), k(3, 13, 18, 7.5, 2.5), "M7 16.75h.01", "M11 7.25h6", "M11 16.75h6"], t: [7, 7.25, 1.3] },
   database: { kat: "data", kata: "basis data db penyimpanan", d: ["M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z", "M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6", "M4 12.5c1.3.8 2.7 1.1 4 .7s2.7-1.1 4-.7 2.7 1.1 4 .7 2.7-.7 4-.4"], t: [12, 6, 1.3] },
-  awan: { kat: "data", kata: "cloud hosting", d: ["M6.5 19a4.5 4.5 0 0 1-.6-9 6.5 6.5 0 0 1 12.4 1.6A3.75 3.75 0 0 1 17.5 19z"] },
+  awan: { kat: "data", kata: "cloud hosting", d: [awan(19, 1)], t: [16.7, 19, 1.7] },
   "kunci-api": { kat: "data", kata: "key token akses", d: [c(8, 15.5, 4.5), "M11.2 12.3 19.5 4", "M16 7.5l2.5 2.5", "M13.8 9.7l2 2"], t: [8, 15.5, 1.5] },
   perisai: { kat: "data", kata: "keamanan shield proteksi", d: ["M12 3l8 3v6c0 4.6-3.4 8.3-8 9-4.6-.7-8-4.4-8-9V6z", "M9 12l2.2 2.2L15.5 10"] },
+  // ---------- Tambahan 1.25: koneksi perangkat ----------
+  bluetooth: { kat: "perangkat", kata: "nirkabel headset speaker sambungkan", d: ["M4.5 8.2l8 7.6-4 3.7v-15l4 3.7-8 7.6", "M15.9 9.3a4.6 4.6 0 0 1 0 5.4"], t: [20.7, 12, 1.6] },
+  usb: { kat: "perangkat", kata: "kabel data colokan flashdisk", d: [k(8, 8.5, 8, 7.5, 2), "M9.8 8.5V4a1 1 0 0 1 1-1h2.4a1 1 0 0 1 1 1v4.5", "M12 16v1.3c0 2.6-4 1.5-4 3.7"], t: [12, 12.25, 1.5] },
+  "kartu-sim": { kat: "perangkat", kata: "sim card operator provider esim", d: ["M10.5 3H17a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8.5z", k(8.5, 10.5, 7, 7, 1.5), "M12 10.5v2"], t: [12, 15, 1.3] },
+  hotspot: { kat: "perangkat", kata: "tethering bagikan internet", d: [k(8.5, 10.5, 7, 10.5, 2), "M4.7 12.5a8 8 0 0 1 2.8-6.5", "M19.3 12.5a8 8 0 0 0-2.8-6.5", "M10.2 4.4c1.2-.4 2.4-.4 3.6 0"], t: [12, 17.6, 1.4] },
+  "data-seluler": { kat: "perangkat", kata: "mobile data kuota paket internet", d: ["M7.5 20V5", "M3.5 8.8C5.2 8 6.5 6.7 7.5 5c1 1.7 2.3 3 4 3.8", "M16.5 4v11", "M12.5 15.2c1.7.8 3 2.1 4 3.8 1-1.7 2.3-3 4-3.8"], t: [12.4, 20.4, 1.5] },
+  nfc: { kat: "perangkat", kata: "tap dekatkan bayar kartu", d: [k(3, 3.5, 9.5, 17, 2.5), "M16 8.5a6 6 0 0 1 0 7", "M19 6a10.5 10.5 0 0 1 0 12"], t: [7.75, 16.7, 1.4] },
+  "kabel-lan": { kat: "perangkat", kata: "ethernet port rj45 jaringan kabel", d: ["M5 20.5V9.5a2 2 0 0 1 2-2h1.5V5.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2H17a2 2 0 0 1 2 2v11z", "M9 20.5v-3.5", "M15 20.5v-3.5", "M12 20.5v-3.5"], t: [12, 11.5, 1.5] },
+  router: { kat: "perangkat", kata: "modem wifi rumah akses poin", d: [k(3, 13.5, 18, 7, 2.2), "M7 13.5V10", "M17 13.5V10", "M9.5 6.8c1.4-1.7 3.6-1.7 5 0", "M7 17h.01", "M10.5 17h.01"], t: [16.8, 17, 1.4] },
   "akun-aman": { kat: "data", kata: "akun terlindungi pengguna perisai privasi", d: ["M12 3l8 3v6c0 4.6-3.4 8.3-8 9-4.6-.7-8-4.4-8-9V6z", "M8.5 16a3.5 3.5 0 0 1 7 0"], t: [12, 10, 1.8] },
   vpn: { kat: "data", kata: "kunci tunnel aman koneksi sistem bar status", d: [segel(7.9, 12, 5.1, 0.055), "M13.3 12H21", "M17 12v3.2", "M21 12v3.2"], t: [7.9, 12, 1.6] },
   "vpn-aktif": { kat: "data", kata: "vpn tersambung terhubung connected", d: [...kunciVpn, "M13.2 18.2l2.4 2.4 4.8-4.9"], t: [7.6, 8.6, 1.5] },
@@ -285,7 +303,7 @@ export const IKON = {
   "rata-kanan": { kat: "aksi", kata: "align right editor", d: ["M4 5h16", "M11 9.7h9", "M6 14.3h14", "M14 19h6"], t: [10.2, 19, 1.5] },
   tabel: { kat: "aksi", kata: "table kolom baris editor", d: [k(3.5, 4.5, 17, 15.5, 2.5), "M3.5 9.7h17", "M9.5 9.7V20", "M13 14.8h4"], t: [6.5, 14.8, 1.2] },
   "dokumen-tambah": { kat: "aksi", kata: "new file berkas baru", d: ["M19 11.5v-3L13.5 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4.5", "M13.5 3v5.5H19", "M17.5 15v6", "M14.5 18h6"], t: [9, 13, 1.5] },
-  "folder-tambah": { kat: "aksi", kata: "new folder baru", d: ["M21 12V9.5a2 2 0 0 0-2-2h-7.8L9 5H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h7", "M18 15.5V21", "M15.2 18.2h5.6"], t: [7.4, 12, 1.5] },
+  "folder-tambah": { kat: "aksi", kata: "new folder baru", d: ["M21 12V9.7a2 2 0 0 0-2-2h-5.8C10.6 7.7 10.6 5 8 5H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h7", "M18 15.5V21", "M15.2 18.2h5.6"], t: [7.4, 12.4, 1.5] },
 
   // ---------- Tambahan 1.20: perangkat dan jendela desktop ----------
   laptop: { kat: "perangkat", kata: "notebook komputer jinjing", d: [k(4.5, 4.5, 15, 10.5, 2), "M2.8 19h13"], t: [19.4, 19, 1.7] },
@@ -324,8 +342,8 @@ export const IKON = {
   wajah: { kat: "data", kata: "face id biometrik verifikasi muka", d: ["M3.5 8.8A5.3 5.3 0 0 1 8.8 3.5", "M15.2 3.5a5.3 5.3 0 0 1 5.3 5.3", "M20.5 15.2a5.3 5.3 0 0 1-5.3 5.3", "M8.8 20.5a5.3 5.3 0 0 1-5.3-5.3", "M9 9.6v1.2", "M8.6 14.6c2 1.9 4.8 1.9 6.8 0"], t: [15, 10.2, 1.4] },
 
   // ---------- Tambahan 1.21: cuaca dan alam ----------
-  hujan: { kat: "alam", kata: "rain cuaca basah", d: ["M7 14.5a4 4 0 0 1-.3-8 5.5 5.5 0 0 1 10.6 1.1 3.5 3.5 0 0 1-.3 6.9z", "M8 18v2.5", "M16 18v2.5"], t: [12, 19.2, 1.6] },
-  berawan: { kat: "alam", kata: "cloudy cerah mendung cuaca", d: ["M8 20a3.8 3.8 0 0 1-.3-7.6 5 5 0 0 1 9.7 1 3.3 3.3 0 0 1-.3 6.6z", "M11.6 5.8a4.4 4.4 0 0 1 7.6 4.2"], t: [20, 4.2, 1.7] },
+  hujan: { kat: "alam", kata: "rain cuaca basah", d: [awan(14.5, .8, "tutup"), "M8 18v2.5", "M16 18v2.5"], t: [12, 19.2, 1.6] },
+  berawan: { kat: "alam", kata: "cloudy cerah mendung cuaca", d: [awan(20, .78, "tutup", 11), "M12.6 5.3a4.4 4.4 0 0 1 7.3 4.3"], t: [20.9, 3.9, 1.4] },
   badai: { kat: "alam", kata: "storm petir hujan cuaca", d: ["M7.5 15a4.2 4.2 0 0 1-.6-8.4 5.5 5.5 0 0 1 10.6 1.1 3.7 3.7 0 0 1 0 7.3", "M12.8 11.5 10 16h4l-2.6 4.8"], t: [17.4, 19.2, 1.6] },
   salju: { kat: "alam", kata: "snow dingin beku es", d: ["M12 3v18", "M4.2 7.5l15.6 9", "M19.8 7.5l-15.6 9", "M9.3 4 12 6.4 14.7 4", "M9.3 20l2.7-2.4 2.7 2.4"], t: [12, 12, 2.1] },
   angin: { kat: "alam", kata: "wind cuaca udara", d: ["M3 9h10.5a2.8 2.8 0 1 0-2.7-3.6", "M3 13.5h14.5a2.8 2.8 0 1 1-2.7 3.6", "M3 18h5"], t: [11.2, 18, 1.5] },
@@ -382,7 +400,7 @@ export const IKON = {
   zip: { kat: "data", kata: "archive kompres rar berkas", d: ["M13.5 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5z", "M13.5 3v5.5H19", "M9.6 3v1.6", "M8.2 7.8h2.8", "M8.2 11.2h2.8", "M9.6 11.2v3"], t: [9.6, 16.6, 1.8] },
   "dokumen-cek": { kat: "data", kata: "file disetujui verified berkas", d: ["M19 11.5v-3L13.5 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4", "M13.5 3v5.5H19", "M14 18l2.4 2.5 4.6-5.2"], t: [9, 13, 1.5] },
   "dokumen-cari": { kat: "data", kata: "file search tinjau audit", d: ["M19 10.5v-2L13.5 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5", "M13.5 3v5.5H19", c(16, 16.4, 2.8), "M18.2 18.6 20.6 21"], t: [9, 12.5, 1.5] },
-  "folder-buka": { kat: "data", kata: "open folder direktori", d: ["M3.5 17V7a2 2 0 0 1 2-2h3.7l2.2 2.5H17a2 2 0 0 1 2 2V11", "M6.6 11h14.6l-2.3 7.6a2 2 0 0 1-1.9 1.4H4.6a1 1 0 0 1-1-1.3z"], t: [12.4, 15.5, 1.5] },
+  "folder-buka": { kat: "data", kata: "open folder direktori", d: ["M3.5 17V7a2 2 0 0 1 2-2H8c2.4 0 2.4 2.5 4.8 2.5H17a2 2 0 0 1 2 2V11", "M6.6 11h14.6l-2.3 7.6a2 2 0 0 1-1.9 1.4H4.6a1 1 0 0 1-1-1.3z"], t: [12.4, 15.5, 1.5] },
   kalkulator: { kat: "toko", kata: "calculator hitung", d: [k(5, 3, 14, 18, 2.5), "M8.7 7.5h6.6", "M8.7 12.4h.01", "M12 12.4h.01", "M15.3 12.4h.01", "M8.7 16.6h.01", "M12 16.6h.01"], t: [15.3, 16.6, 1.4] },
   setor: { kat: "toko", kata: "deposit isi saldo top up", d: ["M4 14.5V18a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 18v-3.5", "M12 9.5V16", "M8.5 12.5c1.5.7 2.7 1.9 3.5 3.5.8-1.6 2-2.8 3.5-3.5"], t: [12, 5.2, 2.2] },
   "tarik-dana": { kat: "toko", kata: "withdraw pencairan cairkan saldo", d: ["M4 14.5V18a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 18v-3.5", "M12 16.5V9", "M8.5 12.5C10 11.8 11.2 10.6 12 9c.8 1.6 2 2.8 3.5 3.5"], t: [12, 4.4, 2.2] },
@@ -396,9 +414,9 @@ export const IKON = {
   "jam-pasir": { kat: "status", kata: "hourglass menunggu tunggu", d: ["M6 3.5h12", "M6 20.5h12", "M7.5 3.5v3C7.5 9.1 12 10.1 12 12s-4.5 2.9-4.5 5.5v3", "M16.5 3.5v3c0 2.6-4.5 3.6-4.5 5.5s4.5 2.9 4.5 5.5v3"], t: [12, 17.5, 1.5] },
   "penghitung-waktu": { kat: "status", kata: "stopwatch timer durasi", d: [c(12, 13.5, 7.3), "M9.5 2.8h5", "M12 13.5v-4"], t: [19, 5.4, 1.6] },
   alarm: { kat: "status", kata: "weker pengingat bangun reminder", d: [c(12, 13, 7), "M12 9.2V13", "M3.2 6.6 6 4", "M20.8 6.6 18 4"], t: [14.4, 14.4, 1.4] },
-  "awan-unduh": { kat: "data", kata: "cloud download", d: ["M7 15.5a4.2 4.2 0 0 1-.4-8.4 5.5 5.5 0 0 1 10.6 1.1 3.7 3.7 0 0 1 .3 7.3", "M12 10.5v7", "M8.8 14.4c1.4.6 2.5 1.6 3.2 3.1.7-1.5 1.8-2.5 3.2-3.1"], t: [12, 20.6, 1.4] },
-  "awan-unggah": { kat: "data", kata: "cloud upload cadangan backup", d: ["M7 15.5a4.2 4.2 0 0 1-.4-8.4 5.5 5.5 0 0 1 10.6 1.1 3.7 3.7 0 0 1 .3 7.3", "M12 17.5v-6.5", "M8.8 14.1c1.4-.6 2.5-1.6 3.2-3.1.7 1.5 1.8 2.5 3.2 3.1"], t: [12, 20.6, 1.4] },
-  "awan-putus": { kat: "data", kata: "cloud off offline tidak sinkron", d: ["M10 5.4a5.5 5.5 0 0 1 7.5 3.4 4.1 4.1 0 0 1 2.9 5.8", "M6.5 8.2A4.7 4.7 0 0 0 7 17.5h9", "M3.5 3.5l17 17"], t: [10.5, 12.8, 1.4] },
+  "awan-unduh": { kat: "data", kata: "cloud download", d: [awan(15.5, .88, "buka"), "M12 10.5v7", "M8.8 14.4c1.4.6 2.5 1.6 3.2 3.1.7-1.5 1.8-2.5 3.2-3.1"], t: [12, 20.6, 1.4] },
+  "awan-unggah": { kat: "data", kata: "cloud upload cadangan backup", d: [awan(15.5, .88, "buka"), "M12 17.5v-6.5", "M8.8 14.1c1.4-.6 2.5-1.6 3.2-3.1.7 1.5 1.8 2.5 3.2 3.1"], t: [12, 20.6, 1.4] },
+  "awan-putus": { kat: "data", kata: "cloud off offline tidak sinkron", d: ["M15 19H7a4 4 0 0 1-1.5-7.7", "M9.6 7a4.1 4.1 0 0 1 7.5.9 3.4 3.4 0 0 1 2.5 4.2 3.7 3.7 0 0 1 1.1 3.4", "M3.5 3.5l17 17"], t: [9.3, 14.8, 1.4] },
 
   // ---------- Tambahan 1.21: desain dan antarmuka ----------
   kisi: { kat: "aksi", kata: "grid tampilan kotak", d: [k(3.5, 3.5, 7, 7, 2), k(13.5, 3.5, 7, 7, 2), k(3.5, 13.5, 7, 7, 2)], t: [17, 17, 3.2] },
