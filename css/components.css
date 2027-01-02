@@ -343,6 +343,14 @@ a.card:hover { transform: translateY(calc(-4 * var(--u))); box-shadow: 0 calc(10
 .ikon.polos { --ikon-titik: currentColor; }   /* satu warna, mis. di atas foto */
 .ikon-16 { width: calc(16 * var(--u)); height: calc(16 * var(--u)); } .ikon-20 { width: calc(20 * var(--u)); height: calc(20 * var(--u)); } .ikon-24 { width: calc(24 * var(--u)); height: calc(24 * var(--u)); } .ikon-32 { width: calc(32 * var(--u)); height: calc(32 * var(--u)); }
 
+/* Garis jadi terisi saat aktif: <span class="ikon-pilih"><svg class="ikon"><use href="#ikon-suka"/></svg><svg class="ikon"><use href="#ikon-suka-terisi"/></svg></span>
+   Ikut aria-pressed, aria-current, aria-selected, atau :checked milik induknya; atau kelas .aktif. */
+.ikon-pilih { display: inline-grid; flex: none; vertical-align: -0.25em; }
+.ikon-pilih > .ikon { grid-area: 1 / 1; vertical-align: 0; }
+.ikon-pilih > .ikon + .ikon { display: none; }
+:is([aria-pressed="true"], [aria-selected="true"], [aria-current]:not([aria-current="false"]), input:checked + *) .ikon-pilih > .ikon, input:checked + .ikon-pilih > .ikon, .ikon-pilih.aktif > .ikon { display: none; }
+:is([aria-pressed="true"], [aria-selected="true"], [aria-current]:not([aria-current="false"]), input:checked + *) .ikon-pilih > .ikon + .ikon, input:checked + .ikon-pilih > .ikon + .ikon, .ikon-pilih.aktif > .ikon + .ikon { display: inline-block; }
+
 /* Ikon dalam ubin stiker (kartu fitur, KPI dasbor) */
 .ikon-stiker { display: inline-grid; place-items: center; flex: none; width: calc(52 * var(--u)); height: calc(52 * var(--u)); border-radius: calc(16 * var(--u)); border: var(--edge-width) solid var(--edge); background: var(--card); color: var(--ink); box-shadow: 0 calc(4 * var(--u) * var(--angkat)) 0 var(--edge-shadow); }
 .ikon-stiker .ikon { width: calc(26 * var(--u)); height: calc(26 * var(--u)); }

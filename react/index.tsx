@@ -11,8 +11,10 @@ import type { AnchorHTMLAttributes, ButtonHTMLAttributes, HTMLAttributes, ImgHTM
 import { SEAL_PATH } from "../js/seal.js";
 import { kelopak, segelSvg } from "../js/hidup.js";
 import { IKON_DATA, SOSMED_DATA } from "./ikon-data";
+import { IKON_TERISI_DATA, type NamaIkonTerisi } from "./ikon-terisi-data";
 import type { NamaIkon, NamaSosmed } from "./ikon-data";
 export type { NamaIkon, NamaSosmed } from "./ikon-data";
+export type { NamaIkonTerisi } from "./ikon-terisi-data";
 
 const cx = (...c: Array<string | false | null | undefined>) => c.filter(Boolean).join(" ");
 
@@ -194,6 +196,23 @@ export function Ikon({ nama, label, polos = false, className, ...p }: PropsIkon 
       {i.t ? <path className="t" d={i.t} style={{ fill: "var(--ikon-titik)", stroke: "none" }} /> : null}
     </svg>
   );
+}
+
+/** Versi terisi, untuk keadaan aktif atau terpilih. Datanya terpisah supaya tidak ikut termuat kalau tidak dipakai. */
+export function IkonTerisi({ nama, label, polos = false, className, ...p }: PropsIkon & { nama: NamaIkonTerisi }) {
+  const i = IKON_TERISI_DATA[nama] as { d: string; t?: string };
+  return (
+    <svg viewBox="0 0 24 24" className={cx("ikon", polos && "polos", className)} role={label ? "img" : undefined}
+      aria-label={label} aria-hidden={label ? undefined : true} focusable="false" {...p}>
+      <path d={i.d} style={{ fill: "currentColor", fillRule: "evenodd", stroke: "none" }} />
+      {i.t ? <path className="t" d={i.t} style={{ fill: "var(--ikon-titik)", stroke: "none" }} /> : null}
+    </svg>
+  );
+}
+
+/** Ikon yang berganti dari garis ke terisi, mis. tombol suka. Keadaannya tetap wajib dibaca pembaca layar (aria-pressed di tombolnya). */
+export function IkonPilih({ aktif, ...p }: PropsIkon & { nama: NamaIkonTerisi; aktif: boolean }) {
+  return aktif ? <IkonTerisi {...p} /> : <Ikon {...p} />;
 }
 
 export function IkonSosmed({ nama, label, className, ...p }: PropsIkon & { nama: NamaSosmed }) {

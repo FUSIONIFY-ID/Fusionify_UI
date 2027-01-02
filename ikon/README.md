@@ -17,6 +17,8 @@ Set ikon resmi FUSIONIFY, digambar sendiri untuk web company, web produk, dasbor
 | --- | --- |
 | `sumber.mjs` | Satu-satunya tempat menggambar ikon. Ubah di sini, lalu `npm run build:ikon` |
 | `svg/<nama>.svg` | Satu file per ikon (untuk Figma, desainer, atau impor langsung) |
+| `terisi.mjs` | Daftar ikon yang punya versi terisi, dan bentuk badannya kalau tidak bisa dihitung otomatis |
+| `terisi/<nama>.svg`, `ikon-terisi.svg` | Versi terisi satuan dan spritenya (`#ikon-<nama>-terisi`) |
 | `sosmed/<nama>.svg` | Logo media sosial satu warna |
 | `ikon.svg` | Sprite semua ikon (`#ikon-<nama>`) dan logo sosmed (`#sosmed-<nama>`) |
 | `ikon.json` | Daftar nama, kategori, kata kunci |
@@ -39,6 +41,20 @@ Tempel isi `ikon.svg` sekali di awal `<body>` (atau sisipkan lewat server/kompon
 - Ukuran ikut `font-size` (1.25em) atau kelas `.ikon-16/-20/-24/-32`. Warna garis ikut `color`, warna titik lewat `--ikon-titik`. `.ikon.polos` = satu warna.
 - `.ikon-stiker` (putih, `.biru`, `.tint`, `.kecil`) untuk kartu fitur, KPI, dan menu dasbor. `.ikon-segel` (`.biru`) untuk kartu layanan.
 - Tombol yang isinya hanya ikon wajib `aria-label`. Ikon di samping teks cukup `aria-hidden="true"`.
+
+## Versi terisi
+
+Untuk keadaan aktif atau terpilih saja (menu yang dibuka, suka, simpan). Di web, pasangkan dua-duanya dan biarkan CSS yang menukar:
+
+```html
+<button class="icon-btn" aria-label="Suka" aria-pressed="false"><span class="ikon-pilih">
+  <svg class="ikon" aria-hidden="true"><use href="#ikon-suka"/></svg>
+  <svg class="ikon" aria-hidden="true"><use href="#ikon-suka-terisi"/></svg></span></button>
+```
+
+React: `<IkonPilih nama="suka" aktif={disukai} />`. Compose: `FyIkon(FyGambar.Suka, terisi = disukai)`. XML: `@drawable/fy_ikon_suka_terisi`.
+
+Menambah versi terisi: tulis namanya di `OTOMATIS` (`terisi.mjs`). Kalau badannya tidak tertutup di gambar garis, tulis bentuk badannya sendiri; kuncinya dijelaskan di awal file. Ikon yang versi terisinya sulit dibedakan dari garisnya ditolak `tests/ikon.mjs`.
 
 ## Pakai di React
 
@@ -91,7 +107,7 @@ Semua ikon digambar sendiri, koordinat demi koordinat, di `sumber.mjs`. Tidak ad
 - tidak boleh ada path yang identik, dan
 - kemiripan gambar tanpa titik i harus di bawah 85%. Pengecualiannya hanya bentuk dasar `tambah`, `kurang`, dan `tutup`, karena tanda plus, minus, dan silang memang sama di mana pun.
 
-Hasil terakhir (2 Januari 2027, 333 ikon): tidak ada path identik, kemiripan tertinggi 84% (`database`). Jalankan lagi setiap kali menambah atau mengubah ikon.
+Hasil terakhir (2 Januari 2027, 333 ikon): tidak ada path identik, kemiripan tertinggi 84% (`database`). Versi terisi dibandingkan dengan 1.156 ikon terisi Tabler dan Heroicons: tidak ada path identik. Siluet polos benda yang sama (hati, bintang, folder) memang mirip di semua set, jadi kemiripannya hanya dilaporkan. Jalankan lagi setiap kali menambah atau mengubah ikon.
 
 ## Menambah ikon baru
 

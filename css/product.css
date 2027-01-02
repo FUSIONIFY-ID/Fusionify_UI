@@ -450,6 +450,7 @@ a.svc:hover { transform: translateY(calc(-4 * var(--u))); box-shadow: 0 calc(10 
 .ikon-katalog { display: grid; gap: calc(28 * var(--u)); }
 .ikon-katalog > * { min-width: 0; }
 .ikon-alat { display: flex; flex-wrap: wrap; align-items: center; gap: calc(14 * var(--u)); }
+@media (max-width: 599px) { .ikon-alat .segment { width: 100%; gap: 0; } .ikon-alat .segment label { flex: 1 1 auto; text-align: center; } .ikon-alat .segment span { padding-inline: calc(6 * var(--u)); } }
 .ikon-daftar { display: grid; gap: calc(32 * var(--u)); }
 .ikon-grup h2 { margin: 0 0 calc(12 * var(--u)); font-family: var(--f-num); font-size: calc(13 * var(--u)); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); }
 .ikon-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(112 * var(--u)), 1fr)); gap: calc(12 * var(--u)); }

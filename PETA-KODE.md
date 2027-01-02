@@ -32,7 +32,7 @@ Folder aset biner (hanya dihitung):
 | `brand/` | 9 file + `brand/kit/` 12 + `brand/app-icons/` 5 |
 | `mascot/` | 53 file (badan penuh `.webp` + `-420.webp`, kepala `head-*.webp` + `-120.webp`, `sign`, 4 stiker bot, `POSE-BARU.md`) |
 | `badge/` | 4 PNG (id/en × light/dark) |
-| `ikon/` | `svg/` 324, `sosmed/` 13, `png/` 17, `ikon.svg`, `ikon.json`, `sumber.mjs`, `README.md` |
+| `ikon/` | `svg/` 333, `terisi/` 219, `sosmed/` 13, `png/` 17, `ikon.svg`, `ikon-terisi.svg`, `ikon.json`, `sumber.mjs`, `terisi.mjs`, `README.md` |
 | `tokens/` | json, Dart, Swift, Kotlin, RN, `fonts-ttf/` 8, `android/res/` (drawable 153, font 12, values 3, values-night 1) |
 | `dokumen/` | `cetak/` 13, `contoh/` 10 PDF, `office/` 5 + `office/aset/` 11 PNG |
 | `email/` | `aset/` 13 PNG, `contoh/` 20 (10 html + 10 txt) |
@@ -361,7 +361,7 @@ Ekspor `IKON_INLINE` (subset ikon yang dipakai JS: chevron, tutup, dibaca, cari,
 ### 4.8 React (`react/`)
 - `index.tsx` (316 baris): `FyAset`/`useFyAset` (base path aset, bawaan `/fusionify-ui`), `Wrap`, `Seksi` (`nada`), `Kicker`, `Judul` (`besar`, `titik`), `Lead`, `Tombol` (`varian` utama/ghost/danger, `kecil`, `penuh`, `href`), `Chip` (label bawaan ID), `Kartu`, `Segel`, `Maskot`, `KepalaMaskot`, `Gelembung`, `PanggungMaskot`, `Keadaan` (kosong/memuat/error/offline/bayar-berhasil/bayar-gagal), `BadgeProduk`, `Ikon`, `IkonSosmed`, `IkonStiker`, `IkonSegel`, `TautanSosmed`, `rupiah`, `Remah`, `Rating`, `Harga`, `KartuProduk`, `Linimasa`, `HitungMundur`, `Kbd`; tipe `NamaIkon`, `NamaSosmed`, `Status`, `Ekspresi`, `EkspresiKepala`, `JenisKeadaan`.
 - `lucide.tsx` (171 baris): `buatIkon(nama, tampil)`, `Ikon`, dan ±139 alias nama lucide-react (Activity … Zap) yang menggambar Ikon FUSIONIFY.
-- `ikon-data.ts` (hasil generate): `IKON_DATA`, `SOSMED_DATA`, tipe nama.
+- `ikon-data.ts` (hasil generate): `IKON_DATA`, `SOSMED_DATA`, tipe nama. `ikon-terisi-data.ts` (hasil generate): `IKON_TERISI_DATA` untuk `<IkonTerisi>` dan `<IkonPilih>`.
 - `tailwind-preset.js` (v3) dan `tailwind-v4.css` (`@theme inline`): warna, font, radius, bayangan, easing dari `var(--…)`.
 
 ---
@@ -398,6 +398,7 @@ Gaya inline per halaman: `demo/index.html` (`.hero-demo`), `landing-produk.html`
 | Pipeline | Input | Output | Catatan |
 | --- | --- | --- | --- |
 | **Ikon** `build-ikon.mjs` | `ikon/sumber.mjs` (`IKON`, `SOSMED`, `KATEGORI`, helper `c`, `k`, `segel`) + paket `simple-icons` | `ikon/svg/*.svg` (333), `ikon/sosmed/*.svg` (13), `ikon/ikon.svg` (sprite `#ikon-*`, `#sosmed-*`), `ikon/ikon.json`, `ikon/png/*.png` (17, 64px), `react/ikon-data.ts`, `js/ikon-inline.js`, `tokens/android/res/drawable/fy_ikon_*`, `fy_sosmed_*`, sprite di `templates/ikon.html` dan sprite per halaman di setiap template/demo | Menolak nama tidak valid dan ikon yang tidak ada (`:146`). Hapus hasil lama dulu (`:29-30`) |
+| **Ikon terisi** `ikon-terisi.mjs` (dipanggil `build-ikon.mjs`) | `ikon/terisi.mjs` (`TERISI`: kosong = otomatis, atau `badan`, `lubang`, `potong`, `buka`, `luar`, `tempel`, `akhir`, `t`) + `pathkit-wasm` | `ikon/terisi/*.svg` (219), `ikon/ikon-terisi.svg`, `react/ikon-terisi-data.ts`, `fy_ikon_*_terisi.xml`, kolom `isi` di `FyIkonData.kt` | Nama `<ikon>-terisi` yang bentrok dengan ikon lain ditolak |
 | **Cek keaslian ikon** `cek-orisinal-ikon.mjs` | `IKON` + Lucide 0.460, Tabler 3.22, Heroicons 2.1.5, Feather (diunduh ke `.cache/`) | laporan | Gagal bila path identik atau IoU ≥ 0,85 (kecuali `tambah`, `kurang`, `tutup`) |
 | **Token native** `build-tokens.mjs` | `css/tokens.css` (blok `:root` + `[data-theme=dark]`) | `tokens/tokens.json`, `flutter/fusionify_tokens.dart`, `swift/FusionifyTokens.swift`, `android/FusionifyTokens.kt`, `react-native/fusionify-tokens.ts`, `android/res/values(-night)/fy_colors.xml`, `fy_dimens.xml`, `font/*.xml`, drawable stiker, `fy_themes.xml` | Dicek di CI (`git diff --exit-code`) |
 | **Dokumen PDF** `build-dokumen.mjs` | `dokumen/cetak/*.html` (+ `cetak.css` yang mengimpor tokens, `dokumen.js`: `terbilang`, `kalimatRupiah`, `rupiah`, `tanggalIndonesia`, `pasangSegel`, `hitung`) | `dokumen/contoh/*.pdf` atau `--keluar` | Selalu gagal kalau isi keluar `.halaman`/`.slide`; `--final` juga menolak `.ganti` |

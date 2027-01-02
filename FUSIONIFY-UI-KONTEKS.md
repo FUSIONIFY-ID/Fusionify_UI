@@ -81,7 +81,7 @@ Baca **`DESIGN.md`** sebelum mengubah tampilan apa pun. Library Figma resminya: 
 | `scripts/build-dokumen.mjs`, `scripts/dokumen/` | Pembuat PDF (`--final` menolak teks "ganti" dan isi yang keluar halaman) dan generator template Office (`npm run build:office`) |
 | `email/` | Template email transaksional: `fy-email.js` (`renderEmail`, tabel inline, aman di Gmail/Outlook), `templates.js` (kode verifikasi, atur ulang password, selamat datang, pengajuan disetujui/ditolak, pembayaran berhasil/gagal, status penarikan, pemberitahuan), `tandaTangan()` untuk tanda tangan email karyawan/produk, `aset/` PNG maskot, `contoh/` pratinjau (`npm run build:email`). Panduan: `email/README.md` |
 | `react/` | Untuk produk React + Tailwind: `index.tsx` (komponen tipis di atas kelas kit: `Tombol`, `Chip`, `Kartu`, `Judul`, `Maskot`, `PanggungMaskot`, `Keadaan`, `BadgeProduk`, `Ikon`, `IkonStiker`, `IkonSegel`, `IkonSosmed`, `TautanSosmed`, `Remah`, `Rating`, `Harga`, `KartuProduk`, `Linimasa`, `HitungMundur`, `Kbd`, dll.), `lucide.tsx` (nama komponen ala lucide-react yang menggambar Ikon FUSIONIFY, untuk memindahkan produk lama), `ikon-data.ts` (dibuat otomatis), `tailwind-preset.js` (v3), `tailwind-v4.css`. Panduan: `react/README.md` |
-| `ikon/` | **Ikon FUSIONIFY**: 333 ikon garis 2px dengan ciri khas titik i biru muda (navigasi, aksi, status, komunikasi, dasbor, toko, kampus dan acara, perangkat, tempat, makanan dan kesehatan, cuaca, data, tema, khas) plus 13 logo sosmed satu warna (dari simple-icons). Sumber satu-satunya `ikon/sumber.mjs`; `npm run build:ikon` membuat `svg/`, `sosmed/`, sprite `ikon.svg`, `ikon.json`, PNG email, `react/ikon-data.ts`, dan drawable Android `fy_ikon_*`/`fy_sosmed_*`. Katalog: `templates/ikon.html`. Panduan: `ikon/README.md` |
+| `ikon/` | **Ikon FUSIONIFY**: 333 ikon garis 2px dengan ciri khas titik i biru muda (navigasi, aksi, status, komunikasi, dasbor, toko, kampus dan acara, perangkat, tempat, makanan dan kesehatan, cuaca, data, tema, khas) (219 di antaranya punya versi terisi, daftarnya di `ikon/terisi.mjs`) plus 13 logo sosmed satu warna (dari simple-icons). Sumber satu-satunya `ikon/sumber.mjs`; `npm run build:ikon` membuat `svg/`, `sosmed/`, sprite `ikon.svg`, `ikon.json`, PNG email, `react/ikon-data.ts`, dan drawable Android `fy_ikon_*`/`fy_sosmed_*`. Katalog: `templates/ikon.html`. Panduan: `ikon/README.md` |
 | `rencana/` | Rencana yang belum dikerjakan. `rencana/ui-fusionify-id.md`: situs dokumentasi ui.fusionify.id ala m3.material.io (dikunci login, watermark per orang) plus aplikasi desktop dan Android anti-screenshot. Baca dulu sebelum mengerjakannya |
 
 ## Cara memakai di proyek baru atau lama
@@ -153,6 +153,7 @@ Layar baru memasang `data-hidup` di `<html>`. Produk lama boleh menyusul; tanpa 
 ## Ikon (wajib)
 
 - Pakai Ikon FUSIONIFY dari `ikon/` (sprite `#ikon-<nama>`, React `<Ikon>`, Android `fy_ikon_*`). Jangan menulis SVG ikon sendiri di halaman atau memakai set ikon lain (Material, Lucide, Font Awesome, emoji).
+- **Versi terisi** (`#ikon-<nama>-terisi`, `<IkonTerisi>`, `fy_ikon_<nama>_terisi`, `FyIkon(terisi = true)`) hanya untuk keadaan aktif atau terpilih: menu yang dibuka, suka, simpan, bintang. Jangan dicampur dengan ikon garis sebagai hiasan. Berganti otomatis lewat `.ikon-pilih`; keadaannya tetap wajib ada di `aria-pressed`/`aria-current`.
 - Ikon belum ada? Gambar di `ikon/sumber.mjs` mengikuti aturan di `ikon/README.md` (kisi 24, garis 2px bulat, titik i bila bermakna), lalu `npm run build:ikon` dan `npm run cek:ikon` (menolak ikon yang path-nya identik atau mirip 85% atau lebih dengan Lucide, Tabler, Heroicons, Feather).
 - Template dan demo membawa sprite sendiri yang hanya berisi ikon yang dipakai (penanda `IKON-SPRITE`, diisi `npm run build:ikon`). Habis menambah `#ikon-…` di template, jalankan build itu lagi.
 - Logo sosmed hanya untuk menautkan akun resmi yang benar-benar ada, satu warna, bentuk tidak diubah.
@@ -405,6 +406,7 @@ Semua berlisensi SIL OFL, di-host sendiri dari `fonts/` (subset latin, `font-dis
 - **Lingkaran segel** untuk ikon status (info, berhasil, galat, bantuan, jam) dan matahari; **mata panah melengkung** dengan ekor berakhir di titik i untuk semua panah.
 - Garis ikut warna teks; titik tetap biru muda, kecuali `.ikon.polos` (satu warna, mis. di atas foto).
 - Wadah: `.ikon-stiker` (ubin bergaris 2px dengan bayangan pejal; putih, biru, atau tint) untuk kartu fitur dan dasbor, `.ikon-segel` untuk kartu layanan.
+- **Versi terisi** untuk keadaan aktif: badan padat warna teks, detail jadi lubang selebar garis, titik i tetap biru muda dengan celah di sekelilingnya. Garis = bisa dipilih, terisi = sedang dipilih.
 - Ikon khas: segel (juga ikon setelan), titik i, fusi (dua lingkaran bertemu, "Fuse Ideas"), progres (tangga naik, "Build Progress"), kepala maskot.
 - Logo sosmed: satu warna dalam ubin stiker 44px, berubah biru saat disorot. Di footer malam dan seksi biru: garis putih tipis tanpa bayangan.
 
@@ -1320,6 +1322,14 @@ a.card:hover { transform: translateY(calc(-4 * var(--u))); box-shadow: 0 calc(10
 .ikon.polos { --ikon-titik: currentColor; }   /* satu warna, mis. di atas foto */
 .ikon-16 { width: calc(16 * var(--u)); height: calc(16 * var(--u)); } .ikon-20 { width: calc(20 * var(--u)); height: calc(20 * var(--u)); } .ikon-24 { width: calc(24 * var(--u)); height: calc(24 * var(--u)); } .ikon-32 { width: calc(32 * var(--u)); height: calc(32 * var(--u)); }
 
+/* Garis jadi terisi saat aktif: <span class="ikon-pilih"><svg class="ikon"><use href="#ikon-suka"/></svg><svg class="ikon"><use href="#ikon-suka-terisi"/></svg></span>
+   Ikut aria-pressed, aria-current, aria-selected, atau :checked milik induknya; atau kelas .aktif. */
+.ikon-pilih { display: inline-grid; flex: none; vertical-align: -0.25em; }
+.ikon-pilih > .ikon { grid-area: 1 / 1; vertical-align: 0; }
+.ikon-pilih > .ikon + .ikon { display: none; }
+:is([aria-pressed="true"], [aria-selected="true"], [aria-current]:not([aria-current="false"]), input:checked + *) .ikon-pilih > .ikon, input:checked + .ikon-pilih > .ikon, .ikon-pilih.aktif > .ikon { display: none; }
+:is([aria-pressed="true"], [aria-selected="true"], [aria-current]:not([aria-current="false"]), input:checked + *) .ikon-pilih > .ikon + .ikon, input:checked + .ikon-pilih > .ikon + .ikon, .ikon-pilih.aktif > .ikon + .ikon { display: inline-block; }
+
 /* Ikon dalam ubin stiker (kartu fitur, KPI dasbor) */
 .ikon-stiker { display: inline-grid; place-items: center; flex: none; width: calc(52 * var(--u)); height: calc(52 * var(--u)); border-radius: calc(16 * var(--u)); border: var(--edge-width) solid var(--edge); background: var(--card); color: var(--ink); box-shadow: 0 calc(4 * var(--u) * var(--angkat)) 0 var(--edge-shadow); }
 .ikon-stiker .ikon { width: calc(26 * var(--u)); height: calc(26 * var(--u)); }
@@ -1965,6 +1975,7 @@ a.svc:hover { transform: translateY(calc(-4 * var(--u))); box-shadow: 0 calc(10 
 .ikon-katalog { display: grid; gap: calc(28 * var(--u)); }
 .ikon-katalog > * { min-width: 0; }
 .ikon-alat { display: flex; flex-wrap: wrap; align-items: center; gap: calc(14 * var(--u)); }
+@media (max-width: 599px) { .ikon-alat .segment { width: 100%; gap: 0; } .ikon-alat .segment label { flex: 1 1 auto; text-align: center; } .ikon-alat .segment span { padding-inline: calc(6 * var(--u)); } }
 .ikon-daftar { display: grid; gap: calc(32 * var(--u)); }
 .ikon-grup h2 { margin: 0 0 calc(12 * var(--u)); font-family: var(--f-num); font-size: calc(13 * var(--u)); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); }
 .ikon-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(112 * var(--u)), 1fr)); gap: calc(12 * var(--u)); }

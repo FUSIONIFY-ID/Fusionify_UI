@@ -138,7 +138,7 @@ private fun ItemNavigasi(t: FyTujuan, i: Int, terpilih: Boolean, s: Penanda, onP
     val w = FyTema.warna; val sumber = remember { MutableInteractionSource() }
     Column(modifier.selectable(terpilih, sumber, null, role = Role.Tab, onClick = onPilih).then(if (berlabel) Modifier else Modifier.semantics { contentDescription = t.label }).fyFokus(sumber, 16.dp).padding(vertical = 8.dp), Arrangement.spacedBy(4.dp), Alignment.CenterHorizontally) {
         Box(Modifier.size(62.dp, 34.dp).pilihan(s, i), Alignment.Center) {
-            FyIkon(t.ikon, warna = if (terpilih) w.onDark else w.ink2)
+            FyIkon(t.ikon, warna = if (terpilih) w.onDark else w.ink2, terisi = terpilih)
             if (t.lencana > 0) FyLencana(t.lencana, Modifier.align(Alignment.TopEnd))
         }
         if (berlabel) FyTeks(t.label, gaya = FyTema.teks.kecil.copy(fontSize = FyUkuranHuruf.label).let { if (terpilih) it.copy(fontWeight = FyTema.teks.tebal.fontWeight) else it }, warna = if (terpilih) w.ink else w.ink2, rata = TextAlign.Center, maksBaris = 1)

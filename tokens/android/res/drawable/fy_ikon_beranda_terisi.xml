@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FUSIONIFY UI · dibuat dari ikon/sumber.mjs (npm run build:ikon). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:pathData="M2.36 10.23l1.84-1.53c.05-.06 .1-.12 .16-.17l7-5.8c.33-.27 .78-.31 1.15-.09 .04 .03 .09 .06 .13 .09l7 5.8c.06 .05 .11 .1 .16 .17l1.84 1.53c.42 .35 .48 .99 .13 1.41-.35 .42-.99 .48-1.41 .13l-.36-.3 0 8.53q0 .83-.59 1.41-.58 .59-1.41 .59l-4.2 0 0-5.3c0-.55-.45-1-1-1l-1.6 0c-.55 0-1 .45-1 1l0 5.3-4.2 0q-.83 0-1.41-.59-.59-.58-.59-1.41l0-8.53-.36 .3c-.2 .17-.47 .25-.73 .23-.26-.03-.51-.16-.68-.36-.35-.42-.29-1.05 .13-1.41zM9.25 10.6c0 1.52 1.23 2.75 2.75 2.75 1.52 0 2.75-1.23 2.75-2.75 0-1.52-1.23-2.75-2.75-2.75-1.52 0-2.75 1.23-2.75 2.75z" android:fillColor="@color/fy_ink" android:fillType="evenOdd" />
+    <path android:pathData="M10.4 10.6a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0z" android:fillColor="@color/fy_blue_light" />
+</vector>

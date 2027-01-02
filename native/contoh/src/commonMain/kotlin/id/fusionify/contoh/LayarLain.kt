@@ -87,15 +87,15 @@ internal fun LayarKomponen() {
 
 @Composable
 internal fun LayarIkon() = FyLayar(Modifier.fillMaxSize()) {
-    val w = FyTema.warna; val snackbar = LocalFySnackbar.current; var cari by rememberSaveable { mutableStateOf("") }
-    val hasil = remember(cari) { val q = cari.trim().lowercase(); if (q.isEmpty()) FyGambar.entries else FyGambar.entries.filter { q in it.nama || q in it.kata } }
+    val w = FyTema.warna; val snackbar = LocalFySnackbar.current; var cari by rememberSaveable { mutableStateOf("") }; var terisi by rememberSaveable { mutableStateOf(0) }
+    val hasil = remember(cari, terisi) { val q = cari.trim().lowercase(); FyGambar.entries.filter { (q.isEmpty() || q in it.nama || q in it.kata) && (terisi == 0 || it.adaTerisi) } }
     LazyVerticalGrid(GridCells.Adaptive(92.dp), Modifier.fillMaxSize(), contentPadding = PaddingValues(20.dp, 24.dp, 20.dp, 40.dp), verticalArrangement = Arrangement.spacedBy(6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         item(key = "atas", span = { GridItemSpan(maxLineSpan) }) {
-            Column(Modifier.padding(bottom = 10.dp), Arrangement.spacedBy(14.dp)) { FyJudul("${FyGambar.entries.size} ikon"); FyKolomCari(cari, { cari = it }, "Cari, misalnya kopi atau kirim") }
+            Column(Modifier.padding(bottom = 10.dp), Arrangement.spacedBy(14.dp)) { FyJudul("${FyGambar.entries.size} ikon"); FyKolomCari(cari, { cari = it }, "Cari, misalnya kopi atau kirim"); FySegmen(listOf("Garis", "Terisi"), terisi, { terisi = it }) }
         }
         items(hasil, key = { it.nama }) { i ->
             Column(Modifier.clickable { snackbar.tampil("FyGambar.${i.name}") }.padding(vertical = 12.dp, horizontal = 2.dp), Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally) {
-                FyIkon(i, ukuran = 32.dp); FyTeks(i.nama.replace('-', ' '), gaya = FyTema.teks.kecil.copy(fontSize = FyUkuranHuruf.label), warna = w.ink2, rata = TextAlign.Center, maksBaris = 2)
+                FyIkon(i, ukuran = 32.dp, terisi = terisi == 1); FyTeks(i.nama.replace('-', ' '), gaya = FyTema.teks.kecil.copy(fontSize = FyUkuranHuruf.label), warna = w.ink2, rata = TextAlign.Center, maksBaris = 2)
             }
         }
         if (hasil.isEmpty()) item(key = "kosong", span = { GridItemSpan(maxLineSpan) }) { FyKeadaan(FyPose.Kosong, "Tidak ketemu", "Coba kata lain, boleh bahasa Inggris juga.", aksi = "Lihat semua", onAksi = { cari = "" }) }

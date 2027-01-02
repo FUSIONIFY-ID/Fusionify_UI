@@ -13,6 +13,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
@@ -48,16 +49,17 @@ fun FyTeks(
 
 /* ---------- Ikon ---------- */
 
-/** Ikon FUSIONIFY. [ket] dibaca pembaca layar; biarkan null kalau di sampingnya sudah ada teks. */
+/** Ikon FUSIONIFY. [terisi] = versi terisi untuk keadaan aktif (kalau ikonnya punya). [ket] dibaca pembaca layar; biarkan null kalau di sampingnya sudah ada teks. */
 @Composable
-fun FyIkon(gambar: FyGambar, ket: String? = null, modifier: Modifier = Modifier, ukuran: Dp = 24.dp, warna: Color = Color.Unspecified, titik: Color = Color.Unspecified) {
-    val jalur = remember(gambar) { PathParser().parsePathString(gambar.garis).toPath() }
+fun FyIkon(gambar: FyGambar, ket: String? = null, modifier: Modifier = Modifier, ukuran: Dp = 24.dp, warna: Color = Color.Unspecified, titik: Color = Color.Unspecified, terisi: Boolean = false) {
+    val isi = terisi && gambar.adaTerisi
+    val jalur = remember(gambar, isi) { PathParser().parsePathString(if (isi) gambar.isi else gambar.garis).toPath().apply { if (isi) fillType = PathFillType.EvenOdd } }
     val garis = warna.takeOrElse { LocalFyWarnaIsi.current }
     val bulat = titik.takeOrElse { FyTema.warna.blueLight }
     Canvas(modifier.size(ukuran).then(if (ket != null) Modifier.semantics { contentDescription = ket; role = Role.Image } else Modifier)) {
         scale(size.minDimension / 24f, pivot = Offset.Zero) {
-            drawPath(jalur, garis, style = Stroke(2f, cap = StrokeCap.Round, join = StrokeJoin.Round))
-            if (gambar.tr > 0f) drawCircle(bulat, gambar.tr, Offset(gambar.tx, gambar.ty))
+            if (isi) drawPath(jalur, garis) else drawPath(jalur, garis, style = Stroke(2f, cap = StrokeCap.Round, join = StrokeJoin.Round))
+            if (gambar.tr > 0f && (!isi || gambar.titikIsi)) drawCircle(bulat, gambar.tr, Offset(gambar.tx, gambar.ty))
         }
     }
 }
