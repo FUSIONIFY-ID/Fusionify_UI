@@ -253,6 +253,7 @@ export const Play = buatIkon("putar", "Play");
 export const PlayCircle = buatIkon("putar", "PlayCircle");
 export const Plus = buatIkon("tambah", "Plus");
 export const Podcast = buatIkon("siaran", "Podcast");
+export const Power = buatIkon("daya", "Power");
 export const Presentation = buatIkon("papan-tulis", "Presentation");
 export const Printer = buatIkon("cetak", "Printer");
 export const Puzzle = buatIkon("plugin", "Puzzle");

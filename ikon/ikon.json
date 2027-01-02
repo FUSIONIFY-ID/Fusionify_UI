@@ -1,5 +1,5 @@
 {
-  "versi": "1.21.0",
+  "versi": "1.23.0",
   "ikon": [
     {
       "nama": "acak",
@@ -12,6 +12,12 @@
       "kategori": "dasbor",
       "kata": "pulse detak monitor",
       "titik": false
+    },
+    {
+      "nama": "akun-aman",
+      "kategori": "data",
+      "kata": "akun terlindungi pengguna perisai privasi",
+      "titik": true
     },
     {
       "nama": "alarm",
@@ -347,6 +353,12 @@
       "nama": "daun",
       "kategori": "alam",
       "kata": "leaf alam ramah lingkungan eco",
+      "titik": true
+    },
+    {
+      "nama": "daya",
+      "kategori": "data",
+      "kata": "power nyala mati hidupkan sambungkan tombol",
       "titik": true
     },
     {
@@ -986,6 +998,12 @@
       "titik": true
     },
     {
+      "nama": "lokasi-server",
+      "kategori": "data",
+      "kata": "pilih negara wilayah region server",
+      "titik": true
+    },
+    {
       "nama": "lonceng",
       "kategori": "status",
       "kata": "notifikasi bell pemberitahuan",
@@ -1454,6 +1472,12 @@
       "titik": true
     },
     {
+      "nama": "sakelar-darurat",
+      "kategori": "data",
+      "kata": "kill switch putus internet blokir aman",
+      "titik": true
+    },
+    {
       "nama": "salin",
       "kategori": "aksi",
       "kata": "copy duplikat",
@@ -1736,6 +1760,18 @@
       "titik": true
     },
     {
+      "nama": "terowongan",
+      "kategori": "data",
+      "kata": "tunnel tunneling jalur",
+      "titik": true
+    },
+    {
+      "nama": "terowongan-terpisah",
+      "kategori": "data",
+      "kata": "split tunneling sebagian aplikasi jalur ganda",
+      "titik": true
+    },
+    {
       "nama": "tertawa",
       "kategori": "komunikasi",
       "kata": "laugh emoji lucu ngakak",
@@ -1906,7 +1942,25 @@
     {
       "nama": "vpn",
       "kategori": "data",
-      "kata": "tunnel aman koneksi",
+      "kata": "kunci tunnel aman koneksi sistem bar status",
+      "titik": true
+    },
+    {
+      "nama": "vpn-aktif",
+      "kategori": "data",
+      "kata": "vpn tersambung terhubung connected",
+      "titik": true
+    },
+    {
+      "nama": "vpn-menyambung",
+      "kategori": "data",
+      "kata": "vpn menghubungkan connecting proses",
+      "titik": true
+    },
+    {
+      "nama": "vpn-putus",
+      "kategori": "data",
+      "kata": "vpn terputus mati disconnected",
       "titik": true
     },
     {

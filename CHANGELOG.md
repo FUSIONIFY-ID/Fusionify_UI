@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.23.0 · 2 Januari 2027
+
+- **Keluarga ikon VPN**: `vpn` digambar ulang jadi kunci berkepala segel, sama artinya dengan ikon VPN di bar status HP. Gambar lamanya (orang di dalam perisai) tetap ada dengan nama yang lebih tepat, `akun-aman`.
+- **Sembilan ikon baru**, total 333: `akun-aman`, `vpn-aktif`, `vpn-menyambung`, `vpn-putus`, `terowongan`, `terowongan-terpisah` (split tunneling), `lokasi-server`, `daya`, dan `sakelar-darurat` (kill switch).
+- **`react/lucide.tsx`**: `Power` menunjuk `daya`.
+- `ikon/README.md`: cara memakai ikon VPN di notifikasi Android.
+
 ## 1.22.0 · 2 Januari 2027
 
 **Android**: komponen jadi, bukan lagi hanya token. Tahap 2 Stiker Hidup.
