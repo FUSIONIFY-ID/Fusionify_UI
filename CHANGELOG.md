@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.25.0 · 2 Januari 2027
+
+- **Digambar ulang supaya lebih berciri FUSIONIFY**: `web` (garis lintang gelombang, titik menyala di tepi), `edit` (pensil menulis gelombang yang berakhir di titik), `folder` (isi bergelombang), dan `awan` (berlekuk seperti segel). Ikon turunannya ikut: `folder-tambah`, `folder-buka`, `awan-unduh`, `awan-unggah`, `awan-putus`, `hujan`, `berawan`. Nama tidak berubah.
+- **Delapan ikon koneksi perangkat**: `bluetooth`, `usb`, `kartu-sim`, `hotspot`, `data-seluler`, `nfc`, `kabel-lan`, `router`. Total 341 ikon, 224 punya versi terisi.
+
 ## 1.24.0 · 2 Januari 2027
 
 **Ikon terisi**: 219 ikon punya versi isi penuh untuk keadaan aktif atau terpilih. Badannya padat, detailnya jadi lubang, dan titik i tetap menyala dengan celah di sekelilingnya.

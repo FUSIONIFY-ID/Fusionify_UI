@@ -237,7 +237,7 @@ Template ada di `dokumen/` (panduan `dokumen/README.md`):
 - Pakai Ikon FUSIONIFY: sprite `ikon/ikon.svg` lalu `<svg class="ikon" aria-hidden="true"><use href="#ikon-NAMA"/></svg>`; React `<Ikon nama="…" />`, `<IkonStiker>`, `<IkonSegel>`, `<TautanSosmed>`; Android `@drawable/fy_ikon_nama`.
 - Ciri khas: garis 2px bulat + titik i biru muda (`--ikon-titik`). Wadah `.ikon-stiker` (`.biru`, `.tint`, `.kecil`) dan `.ikon-segel` (`.biru`). Sosmed: `.sosmed` + `#sosmed-instagram|tiktok|whatsapp|telegram|x|youtube|linkedin|facebook|threads|github|discord|shopee|google-play`.
 - Produk React lama dengan lucide-react: ganti impor ke `react/lucide.tsx` (nama sama, gambar Ikon FUSIONIFY).
-- Versi terisi (219 ikon) hanya untuk keadaan aktif atau terpilih: `#ikon-NAMA-terisi` (sprite `ikon/ikon-terisi.svg`), `<IkonPilih nama aktif>`, `fy_ikon_NAMA_terisi`, `FyIkon(terisi = true)`. Di web bungkus garis + terisi dalam `.ikon-pilih`; bergantinya ikut `aria-pressed`/`aria-current`/`aria-selected`.
+- Versi terisi (224 ikon) hanya untuk keadaan aktif atau terpilih: `#ikon-NAMA-terisi` (sprite `ikon/ikon-terisi.svg`), `<IkonPilih nama aktif>`, `fy_ikon_NAMA_terisi`, `FyIkon(terisi = true)`. Di web bungkus garis + terisi dalam `.ikon-pilih`; bergantinya ikut `aria-pressed`/`aria-current`/`aria-selected`.
 - Ikon yang dibuat JavaScript: `import { ikon } from "./js/ikon-inline.js"` lalu `ikon("tutup")` (SVG lengkap, tanpa sprite); ikon gabungan lewat `svgIkon(isi("naik") + isi("urut"))`.
 - Nama ikon: lihat `ikon/ikon.json` atau `templates/ikon.html`. Jangan memakai set ikon lain atau emoji; ikon baru digambar di `ikon/sumber.mjs` lalu `npm run build:ikon`.
 

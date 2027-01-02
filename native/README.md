@@ -49,7 +49,7 @@ setContent {
 
 | Kelompok | Nama |
 | --- | --- |
-| Dasar | `FyTema`, `FyTeks`, `FyIkon` + `FyGambar` (333 ikon), `Modifier.fyStiker`, `Modifier.fyLubang` |
+| Dasar | `FyTema`, `FyTeks`, `FyIkon` + `FyGambar` (341 ikon), `Modifier.fyStiker`, `Modifier.fyLubang` |
 | Titik dan segel | `FyLayar`, `FyJudul`, `FyTitik`, `FySegelHitung`, `FyPemuat`, `FyKerja` |
 | Aksi | `FyTombol`, `FyTombolIkon`, `FyTombolTeks`, `FyFab` |
 | Isian | `FyKolom`, `FyKolomCari`, `FySakelar`, `FyCentang`, `FySegmen`, `FyChipPilih` |
