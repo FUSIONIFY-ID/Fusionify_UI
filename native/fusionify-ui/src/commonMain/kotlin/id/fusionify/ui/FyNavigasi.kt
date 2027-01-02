@@ -120,7 +120,7 @@ private fun Modifier.pilihan(s: Penanda, i: Int): Modifier = onGloballyPositione
 fun FySegmen(pilihan: List<String>, terpilih: Int, onPilih: (Int) -> Unit, modifier: Modifier = Modifier, gulir: Boolean = false) {
     val w = FyTema.warna; val s = remember { Penanda() }; val getar = LocalHapticFeedback.current
     val luar = modifier.drawBehind { kotakStiker(w.surface, w.edge, 99.dp) }.padding(5.dp)
-    Row(luar.then(if (gulir) Modifier.horizontalScroll(rememberScrollState()) else Modifier).penanda(s, terpilih, 99.dp).selectableGroup()) {
+    Row(luar.then(if (gulir) Modifier.horizontalScroll(rememberScrollState(), flingBehavior = fyLuncur()) else Modifier).penanda(s, terpilih, 99.dp).selectableGroup()) {
         pilihan.forEachIndexed { i, teks ->
             val sumber = remember { MutableInteractionSource() }
             Box((if (gulir) Modifier else Modifier.weight(1f)).pilihan(s, i).selectable(i == terpilih, sumber, null, role = Role.Tab) { if (i != terpilih) getar.performHapticFeedback(HapticFeedbackType.SegmentTick); onPilih(i) }.tangan().fyFokus(sumber, 99.dp)
@@ -172,7 +172,7 @@ fun FyRel(tujuan: List<FyTujuan>, terpilih: Int, onPilih: (Int) -> Unit, modifie
     BoxWithConstraints(modifier.fillMaxHeight().alasSisi(w)
         .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Vertical + WindowInsetsSides.Start)).width(96.dp)) {
         val cukup = maxHeight >= (with(LocalDensity.current) { FyUkuranHuruf.label.toDp() } * 1.4f + 60.dp) * tujuan.size + 24.dp
-        Column(Modifier.verticalScroll(rememberScrollState()).padding(vertical = if (cukup) 12.dp else 4.dp).penanda(s, terpilih, 99.dp).selectableGroup(), Arrangement.spacedBy(if (cukup) 6.dp else 2.dp)) {
+        Column(Modifier.verticalScroll(rememberScrollState(), flingBehavior = fyLuncur()).padding(vertical = if (cukup) 12.dp else 4.dp).penanda(s, terpilih, 99.dp).selectableGroup(), Arrangement.spacedBy(if (cukup) 6.dp else 2.dp)) {
             tujuan.forEachIndexed { i, t -> ItemNavigasi(t, i, i == terpilih, s, { onPilih(i) }, Modifier.fillMaxWidth(), cukup) }
         }
     }
@@ -185,7 +185,7 @@ fun FySisi(tujuan: List<FyTujuan>, terpilih: Int, onPilih: (Int) -> Unit, modifi
     Column(modifier.fillMaxHeight().alasSisi(w)
         .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Vertical + WindowInsetsSides.Start)).width(236.dp).padding(horizontal = 12.dp, vertical = 14.dp), Arrangement.spacedBy(12.dp)) {
         kepala?.invoke()
-        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(vertical = 4.dp).penanda(s, terpilih, FySudut.m).selectableGroup(), Arrangement.spacedBy(5.dp)) {
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState(), flingBehavior = fyLuncur()).padding(vertical = 4.dp).penanda(s, terpilih, FySudut.m).selectableGroup(), Arrangement.spacedBy(5.dp)) {
             tujuan.forEachIndexed { i, t ->
                 val sumber = remember { MutableInteractionSource() }; val disorot by sumber.collectIsHoveredAsState(); val pilih = i == terpilih
                 val isi = if (pilih) w.onDark else if (disorot) w.ink else w.ink2

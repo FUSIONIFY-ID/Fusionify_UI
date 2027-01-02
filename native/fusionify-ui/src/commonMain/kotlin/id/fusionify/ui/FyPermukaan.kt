@@ -232,7 +232,7 @@ private fun DasarLembar(terbuka: Boolean, onTutup: () -> Unit, judul: String, mo
                         Box(Modifier.align(Alignment.CenterHorizontally).padding(top = 10.dp).size(46.dp, 5.dp).background(w.line, CircleShape))
                         kepala()
                     }
-                    Column(Modifier.weight(1f, fill = false).then(if (gulir) Modifier.verticalScroll(rememberScrollState()) else Modifier).padding(bottom = 4.dp), Arrangement.spacedBy(14.dp), rata, content)
+                    Column(Modifier.weight(1f, fill = false).then(if (gulir) Modifier.verticalScroll(rememberScrollState(), flingBehavior = fyLuncur()) else Modifier).padding(bottom = 4.dp), Arrangement.spacedBy(14.dp), rata, content)
                 }
             }
         }
@@ -249,7 +249,7 @@ internal fun WadahPilih(terbuka: Boolean, onTutup: () -> Unit, judul: String, le
         Box(Modifier.fillMaxSize().clickable(remember { MutableInteractionSource() }, null, onClick = onTutup).padding(24.dp), Alignment.Center) {
             FyLayar(Modifier.widthIn(max = lebarMaks).clickable(remember { MutableInteractionSource() }, null) { }.semantics { paneTitle = judul }, sendiri = true) {
                 CompositionLocalProvider(LocalFyWarnaIsi provides FyTema.warna.ink) {
-                    Column(Modifier.fyStiker(FyTema.warna.card, FySudut.l, 6.dp).then(if (gulir) Modifier.verticalScroll(rememberScrollState()) else Modifier).padding(start = 22.dp, end = 22.dp, top = 12.dp, bottom = 20.dp), Arrangement.spacedBy(14.dp)) { kepala(); content() }
+                    Column(Modifier.fyStiker(FyTema.warna.card, FySudut.l, 6.dp).then(if (gulir) Modifier.verticalScroll(rememberScrollState(), flingBehavior = fyLuncur()) else Modifier).padding(start = 22.dp, end = 22.dp, top = 12.dp, bottom = 20.dp), Arrangement.spacedBy(14.dp)) { kepala(); content() }
                 }
             }
         }
@@ -271,7 +271,7 @@ fun FyTanya(terbuka: Boolean, onTutup: () -> Unit, judul: String, isi: String, p
     }
     if (lebar < FyKelas.sedang) DasarLembar(terbuka, onTutup, judul, Modifier, Alignment.CenterHorizontally, { Box(Modifier.height(8.dp)) }, content = badan)
     else if (terbuka) Dialog(onTutup, if (tinggi < 480.dp) sifatLembar() else DialogProperties()) {
-        FyKartu(Modifier.widthIn(max = if (tinggi < 480.dp) 560.dp else 400.dp).semantics { paneTitle = judul }, sudut = FySudut.l, jatuh = 6.dp) { FyLayar(sendiri = true) { Column(Modifier.verticalScroll(rememberScrollState()).padding(22.dp), Arrangement.spacedBy(14.dp), Alignment.CenterHorizontally, badan) } }
+        FyKartu(Modifier.widthIn(max = if (tinggi < 480.dp) 560.dp else 400.dp).semantics { paneTitle = judul }, sudut = FySudut.l, jatuh = 6.dp) { FyLayar(sendiri = true) { Column(Modifier.verticalScroll(rememberScrollState(), flingBehavior = fyLuncur()).padding(22.dp), Arrangement.spacedBy(14.dp), Alignment.CenterHorizontally, badan) } }
     }
 }
 
@@ -281,7 +281,7 @@ fun FyDialog(terbuka: Boolean, onTutup: () -> Unit, judul: String, isi: String, 
     if (!terbuka) return
     Dialog(onDismissRequest = onTutup) {
         FyKartu(Modifier.widthIn(max = 400.dp).semantics { paneTitle = judul }, sudut = FySudut.l, jatuh = 6.dp) {
-            Column(Modifier.verticalScroll(rememberScrollState()).padding(22.dp), Arrangement.spacedBy(10.dp), Alignment.CenterHorizontally) {
+            Column(Modifier.verticalScroll(rememberScrollState(), flingBehavior = fyLuncur()).padding(22.dp), Arrangement.spacedBy(10.dp), Alignment.CenterHorizontally) {
                 if (pose != null) FyMaskot(pose, tinggi = 120.dp)
                 FyTeks(judul, gaya = FyTema.teks.judulS, rata = TextAlign.Center); FyTeks(isi, warna = FyTema.warna.ink2, rata = TextAlign.Center)
                 FyTombol(setuju, { onSetuju(); onTutup() }, Modifier.fillMaxWidth().padding(top = 6.dp), if (bahaya) FyRupa.Bahaya else FyRupa.Utama)

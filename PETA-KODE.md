@@ -688,6 +688,8 @@ Uji: `KomponenTest.kt` (komponen), `AplikasiTest.kt` (alur aplikasi contoh, huru
 | `FyPermukaan.kt` `WadahPilih`, `FyIsian.kt` `KolomPilih` | Wadah (lembar di HP, kartu mulai 600dp) dan kolom yang dipakai semua pemilih |
 | `jvmTest/IsianTest.kt`, `GambarIsian.kt` | Uji (kalender dibandingkan dengan `java.time` selama 400 tahun) dan foto ke `build/gambar` |
 
+Temuan iOS: luncuran bawaan Compose (`0.998` per milidetik, berhenti saat sisa jaraknya 0,5 piksel) bergerak 3,3 detik untuk dorongan 262 titik per detik, padahal sudah terlihat diam jauh sebelumnya. Ketukan selama itu hanya menghentikan layar. `fyLuncur()` di `FyGulir.kt` mengakhirinya di 16 dp per detik.
+
 Temuan: sistem hanya menjaga kotak isian tetap terlihat saat papan ketik muncul, bukan pesan di bawahnya. `Modifier.tampilUtuh` di `FyIsian.kt` menggulir seluruh kolomnya; kolom baru wajib memakainya.
 
 Temuan: di Android, Compose menaruh `contentDescription` di simpul anak dan tanda terpilih di induknya. Uji adb harus melihat keduanya.

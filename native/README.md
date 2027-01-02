@@ -111,6 +111,7 @@ setContent {
 | Isian | `FyKolom`, `FyKolomCari`, `FySakelar`, `FyCentang`, `FySegmen`, `FyChipPilih` |
 | Tanggal dan jam | `FyPilihTanggal`, `FyPilihRentang` + `FyRentangCepat`, `FyPilihJam`, `FyKalender`, `FySegelBulan`, `FyTanggal`, `FyRentang`, `FyWaktu` |
 | Pilihan dan kode | `FyPilihCari` + `FyPilihan` (lebih dari sekitar 10 pilihan), `FyKodeOtp`, `FyKirimUlang` |
+| Gulir | `fyLuncur()` untuk `flingBehavior` di semua daftar dan layar yang digulir, `FyBilahGulir` |
 | Navigasi | `FyRangka` (bar bawah di HP, rel mulai 600dp, sidebar mulai 840dp), `FyBarBawah`, `FyRel`, `FySisi`, `LocalFySnackbar` |
 | Tetikus dan papan ketik | `FyMenu`, `FyWilayahMenu` (klik kanan), `FyPalet`, `FyTombolPalet`, `FyTombolKeyboard`, `FyBilahGulir` |
 | Jendela (Windows, Linux) | `FyJendela`, `FyBingkaiJendela`, `rememberFyJendela`, `FyTempel` |

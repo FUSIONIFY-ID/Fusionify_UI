@@ -93,7 +93,7 @@ fun <T> FyPilihCari(
         Box(Modifier.size(1.dp).semantics { if (cari.isNotEmpty()) { liveRegion = LiveRegionMode.Polite; contentDescription = if (urut.isEmpty()) b.tidakAdaYangCocok else b.jumlahPilihan(urut.size) } })
         // Tingginya tetap selama mencari, supaya lembarnya tidak naik turun setiap huruf
         Box(Modifier.weight(1f, fill = false).height(420.dp)) {
-            LazyColumn(Modifier.fillMaxWidth(), daftar) {
+            LazyColumn(Modifier.fillMaxWidth(), daftar, flingBehavior = fyLuncur()) {
                 if (urut.isEmpty()) item { FyKeadaan(FyPose.Kosong, b.tidakAdaYangCocok, "\"${cari.trim()}\"") }
                 itemsIndexed(urut) { i, p ->
                     if (p.kelompok != null && (i == 0 || urut[i - 1].kelompok != p.kelompok)) FyTeks(p.kelompok.uppercase(), Modifier.padding(start = 12.dp, top = if (i == 0) 4.dp else 14.dp, bottom = 4.dp).semantics { heading() }, FyTema.teks.label, w.ink3)
@@ -129,7 +129,7 @@ fun FyPilihJam(nilai: FyWaktu?, onPilih: (FyWaktu) -> Unit, label: String, modif
             @Composable fun Lajur(nama: String, isi: List<Int>, pilih: Int, bisa: (Int) -> Boolean, ubah: (Int) -> Unit) = Column(Modifier.weight(1f), Arrangement.spacedBy(6.dp), Alignment.CenterHorizontally) {
                 FyTeks(nama.uppercase(), gaya = FyTema.teks.label, warna = w.ink3)
                 val posisi = isi.indexOfFirst { it >= pilih }.coerceAtLeast(0); val gulir = rememberLazyListState((posisi - 2).coerceAtLeast(0))
-                LazyColumn(Modifier.fillMaxWidth().height(250.dp), gulir, horizontalAlignment = Alignment.CenterHorizontally) {
+                LazyColumn(Modifier.fillMaxWidth().height(250.dp), gulir, horizontalAlignment = Alignment.CenterHorizontally, flingBehavior = fyLuncur()) {
                     itemsIndexed(isi) { _, n ->
                         val sumber = remember { MutableInteractionSource() }; val disorot by sumber.collectIsHoveredAsState(); val ini = n == pilih; val boleh = bisa(n)
                         Box(Modifier.fillMaxWidth().padding(vertical = 2.dp).alpha(if (boleh) 1f else 0.35f).clickable(sumber, null, boleh, role = Role.Button) { getar.performHapticFeedback(HapticFeedbackType.SegmentTick); ubah(n) }.tangan(boleh).fyFokus(sumber, 14.dp, (-3).dp)

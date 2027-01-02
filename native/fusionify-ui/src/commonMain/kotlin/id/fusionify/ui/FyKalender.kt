@@ -217,7 +217,7 @@ fun FyPilihRentang(
     KolomPilih(nilai?.pendek(b).orEmpty(), petunjuk, label, FyGambar.Kalender, buka, { buka = true }, modifier, galat, bantuan, aktif)
     WadahPilih(buka, { buka = false }, label, if (dua) 760.dp else 420.dp) {
         var awal by remember { mutableStateOf(nilai?.mulai) }; var akhir by remember { mutableStateOf(nilai?.selesai) }
-        if (cepat.isNotEmpty()) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) {
+        if (cepat.isNotEmpty()) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState(), flingBehavior = fyLuncur()), Arrangement.spacedBy(8.dp)) {
             cepat.forEach { c ->
                 val r = remember(c, min, maks) { c.hitung().let { r -> val m = if (min != null && r.mulai < min) min else r.mulai; val s = if (maks != null && r.selesai > maks) maks else r.selesai; if (m <= s) FyRentang(m, s) else null } }
                 if (r != null) FyChipPilih(b.rentangCepat[c.ordinal], r.mulai == awal && r.selesai == akhir, { awal = r.mulai; akhir = r.selesai })

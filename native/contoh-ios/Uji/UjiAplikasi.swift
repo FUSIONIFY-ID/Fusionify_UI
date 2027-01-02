@@ -109,11 +109,13 @@ final class UjiAplikasi: XCTestCase {
         cari("Masuk lagi").tap(); ada(berisi("Kopi susu"), "Masuk lagi")
     }
 
+    /// Gulir sampai tampil, tunggu sampai terlihat diam (kurang dari 1 titik dalam 0,3 detik). Setelah itu satu ketukan harus cukup: layar yang diam-diam masih meluncur akan menelannya.
     private func gulirKe(_ e: XCUIElement, _ ket: String) {
+        func diam() { for _ in 0..<20 { let y = e.exists ? e.frame.minY : 0; Thread.sleep(forTimeInterval: 0.3); if e.exists && abs(e.frame.minY - y) < 1 { return } } }
         for _ in 0..<14 {
+            diam()
             if e.exists && e.isHittable && e.frame.minY > app.frame.height * 0.12 && e.frame.maxY < app.frame.height * 0.72 { return }
             let a = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.62)); a.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.42)))
-            Thread.sleep(forTimeInterval: 0.6)
         }
         foto("gagal-gulir"); XCTFail("\(ket) tidak ketemu saat digulir\n\(app.debugDescription)")
     }

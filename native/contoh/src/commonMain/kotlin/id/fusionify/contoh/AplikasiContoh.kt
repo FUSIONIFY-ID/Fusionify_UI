@@ -56,7 +56,7 @@ fun AplikasiContoh(awal: Int = 0, temaAwal: Int = 0, kendali: KendaliContoh = re
 @Composable
 internal fun LayarGulir(judul: String, ket: String? = null, content: @Composable ColumnScope.() -> Unit) = FyLayar(Modifier.fillMaxSize()) {
     val gulir = rememberScrollState()
-    Column(Modifier.fillMaxSize().verticalScroll(gulir), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(Modifier.fillMaxSize().verticalScroll(gulir, flingBehavior = fyLuncur()), horizontalAlignment = Alignment.CenterHorizontally) {
         Column(Modifier.widthIn(max = 680.dp).fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 24.dp, bottom = 32.dp), Arrangement.spacedBy(16.dp)) {
             FyJudul(judul); if (ket != null) FyTeks(ket, warna = FyTema.warna.ink2)
             content()

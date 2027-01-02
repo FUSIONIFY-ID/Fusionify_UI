@@ -13,6 +13,7 @@
 - Di HP semuanya muncul dari bawah, di layar lebar jadi kartu di tengah.
 - `FyTanggal`, `FyRentang`, `FyWaktu`: hitungan tanggal tanpa pustaka tambahan.
 - `FyTombolIkon` bisa dimatikan (`aktif = false`).
+- **Perbaikan di iPhone**: setelah layar digulir, tombol langsung bisa diketuk. Sebelumnya ketukan pertama sering tertelan karena luncurannya masih bergerak pelan setelah terlihat berhenti. Pasang `flingBehavior = fyLuncur()` di setiap daftar dan layar yang digulir.
 - **Perbaikan**: pesan galat di bawah kolom tidak lagi tertutup papan ketik. Kolom yang sedang dipakai digulir utuh bersama pesannya.
 - Web: kotak OTP yang kosong ikut bergaris putus-putus di halaman `data-hidup`.
 
