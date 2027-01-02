@@ -166,6 +166,7 @@ Di Figma, warna ada di koleksi `Warna` (grup `brand/`, `teks/`, `latar/`, `garis
 ## Aplikasi HP
 
 - Isinya HTML (web HP, PWA, Capacitor, WebView): mulai dari `templates/app-mobile.html`, tempel `snippets/pwa-head.html` + `snippets/manifest.webmanifest`, ikon di `brand/app-icons/`, pakai `initApp()`, `templates/offline.html` sebagai halaman cadangan.
+- **Keluar dan belum disimpan** (1.28): keluar akun lewat `.modal.tanya` / `FyKeluarAkun` lalu halaman pamit; form yang bisa hilang pakai `<form data-jaga>` + `fy:simpan` / `rememberFyPenjaga`; Android `FyTekanLagi`. Jangan bertanya kalau tidak ada yang berubah.
 - **Aplikasi Android Compose baru: pakai pustaka `native/fusionify-ui`** (1.22): `FyTema { FyRangka(...) { FyLayar { FyJudul("…") } } }`, `FyTombol` + `rememberFyKerja()`, `FyKolom(galat = …)`, `FyBarisLepas`, `FyLembar`, `FyIkon(FyGambar.Kopi)`. Jangan dicampur komponen Material. Daftar lengkap di `native/README.md`.
 - **Aplikasi Windows/Linux baru: pustaka yang sama** (1.26): `FyJendela(onTutup, "Nama", rememberFyJendela("id.paket")) { FyTema { FyBingkaiJendela("Nama", logo, tengah = { FyTombolPalet(...) }) { FyRangka(...) } } }`. Wajib ada `FyPalet` (Ctrl K). Menu klik kanan `FyWilayahMenu`, sidebar otomatis mulai 840dp.
 - **Aplikasi iPhone/iPad baru: pustaka yang sama** (1.27), mulai dari `native/contoh-ios`. Akar aplikasi: `ComposeUIViewController { FyTemaPerangkat(gelap); FyTema(...) { ... } }`. Getaran sudah ada di komponennya, jangan ditambah sendiri.

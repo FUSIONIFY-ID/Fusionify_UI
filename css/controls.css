@@ -38,6 +38,34 @@
 .modal .m-close { position: absolute; top: calc(12 * var(--u)); right: calc(12 * var(--u)); }
 .btn.danger { --bg: var(--danger-fill); --fg: var(--on-dark); }
 
+/* Pertanyaan singkat: <dialog class="modal tanya">. Kartu kecil di layar lebar, lembar dari bawah di HP.
+   Tombol utama ditulis pertama. Jawaban yang aman selalu ada dan bisa juga lewat Esc atau ketuk di luar. */
+.modal.tanya { width: min(calc(400 * var(--u)), calc(100vw - 32 * var(--u))); }
+.modal.tanya .m-body { justify-items: center; text-align: center; gap: calc(10 * var(--u)); padding: calc(26 * var(--u)) calc(24 * var(--u)) calc(6 * var(--u)); }
+.modal.tanya .m-body > img { width: auto; height: calc(124 * var(--u)); }
+.modal.tanya .m-foot { display: grid; grid-template-columns: minmax(0, 1fr); justify-content: stretch; gap: calc(12 * var(--u)); padding: calc(14 * var(--u)) calc(24 * var(--u)) calc(24 * var(--u)); }
+.modal.tanya .m-foot .btn { justify-content: center; width: 100%; }
+.modal.tanya .m-akun { display: inline-flex; align-items: center; gap: calc(10 * var(--u)); max-width: 100%; padding: calc(7 * var(--u)) calc(16 * var(--u)) calc(7 * var(--u)) calc(8 * var(--u)); border-radius: 999px; background: var(--surface); text-align: left; overflow-wrap: anywhere; }
+.modal.tanya .m-akun b, .modal.tanya .m-akun small { display: block; line-height: 1.3; }
+.modal.tanya .m-akun small { color: var(--ink-3); font-size: calc(13.5 * var(--u)); }
+.tanya-galat { color: var(--danger) !important; font-weight: 700; font-size: calc(14.5 * var(--u)); }
+.tanya-galat:empty { display: none; }
+/* HP mendatar: tanpa maskot dan tombolnya berjajar, supaya pertanyaannya terlihat utuh */
+@media (max-height: 480px) {
+  .modal.tanya { width: min(calc(560 * var(--u)), calc(100vw - 32 * var(--u))); }
+  .modal.tanya .m-body { padding-top: calc(20 * var(--u)); }
+  .modal.tanya .m-body > img { display: none; }
+  .modal.tanya .m-foot { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding-bottom: calc(18 * var(--u)); }
+}
+/* Pilihan ketiga yang jarang dipakai: tulisan saja, tetap 44px */
+.btn.polos { background: none; border-color: transparent; box-shadow: none; color: var(--ink-2); text-decoration: underline; text-underline-offset: 0.2em; }
+.btn.polos:hover { color: var(--danger); box-shadow: none; transform: none; }
+@media (max-width: 599px) {
+  .modal.tanya { width: 100%; max-width: 100%; margin: auto 0 0; border-bottom: 0; border-radius: var(--r-l) var(--r-l) 0 0; box-shadow: none; }
+  .modal.tanya[open] { animation: fy-sheet-up 0.42s var(--ease); }
+  .modal.tanya .m-foot { padding-bottom: calc(20 * var(--u) + env(safe-area-inset-bottom)); }
+}
+
 /* =========================================================
    TAB · <div class="tabs" data-tabs><div role="tablist">..</div><div role="tabpanel">..</div></div>
    ========================================================= */

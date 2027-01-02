@@ -1,6 +1,6 @@
 {
   "name": "@fusionify/ui",
-  "version": "1.27.0",
+  "version": "1.28.0",
   "private": true,
   "description": "Sistem desain FUSIONIFY: token, komponen CSS, gerak, segel, font, logo, dan maskot. Sumber: fusionify.id.",
   "type": "module",
@@ -18,6 +18,10 @@
     "./js/hidup": {
       "types": "./js/hidup.d.ts",
       "default": "./js/hidup.js"
+    },
+    "./js/keluar": {
+      "types": "./js/keluar.d.ts",
+      "default": "./js/keluar.js"
     },
     "./tokens/*": "./tokens/*",
     "./snippets/*": "./snippets/*",

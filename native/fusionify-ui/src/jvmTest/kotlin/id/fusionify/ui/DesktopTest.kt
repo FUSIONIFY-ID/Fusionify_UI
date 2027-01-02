@@ -43,6 +43,16 @@ class DesktopTest {
         assertEquals(Rectangle(1930, 40, 800, 600), muatkan(Rectangle(1920, 30, 1366, 738), Rectangle(1930, 40, 800, 600)))
     }
 
+    /** Menutup jendela: gagal menyimpan = tetap terbuka dengan pesan, berhasil = tertutup, dan tidak ditanya dua kali. */
+    @Test fun menutupJendelaMenungguIsian() {
+        val pintu = FyPintu(); var kotor by mutableStateOf(true); var bisa = false; var tertutup = 0
+        r.setContent { FyTema(bahasa = FyBahasa.Indonesia) { androidx.compose.runtime.CompositionLocalProvider(LocalFyPintu provides pintu) { Box(Modifier.requiredSize(900.dp, 600.dp)) { rememberFyPenjaga({ kotor }, { bisa }) } } } }
+        r.runOnIdle { pintu.lewat { tertutup++ } }; r.waitForIdle(); assertEquals(0, tertutup); r.onNodeWithText("Belum disimpan").assertExists()
+        r.onNodeWithText("Simpan").performClick(); r.waitUntil(6000) { r.onAllNodesWithText("Belum tersimpan. Coba lagi, atau lanjut mengisi dulu.").fetchSemanticsNodes().isNotEmpty() }; assertEquals(0, tertutup)
+        bisa = true; r.onNodeWithText("Simpan").performClick(); r.waitUntil(6000) { tertutup == 1 }; r.waitForIdle(); r.onNodeWithText("Belum disimpan").assertDoesNotExist()
+        kotor = false; r.runOnIdle { pintu.lewat { tertutup++ } }; assertEquals(2, tertutup)
+    }
+
     @Test fun gambarDikecilkanBertahap() {
         val g = androidx.compose.ui.graphics.ImageBitmap(420, 600); assertEquals(600, g.diperkecil(400).height); val k = g.diperkecil(64); assertEquals(75, k.height); assertEquals(53, k.width)
     }

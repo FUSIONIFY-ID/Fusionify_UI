@@ -67,6 +67,19 @@ fun layarUtama() = ComposeUIViewController {
 }
 ```
 
+## Menjaga isian yang belum disimpan
+
+```kotlin
+val jaga = rememberFyPenjaga(
+    berubah = { nama != tersimpan.nama },
+    onSimpan = { server.simpan(nama) },   // false atau galat = tetap di layar ini dengan pesan
+    onKembali = tutup,                    // tombol kembali Android
+)
+FyTombol("Kembali", { jaga.pergi(tutup) })
+```
+
+Semua jalan keluar dari layar itu, termasuk menu navigasi, lewat `jaga.pergi { ... }`. Menutup jendela di Windows dan Linux ditangani `FyJendela`. Di iPhone tidak ada yang bisa mencegah aplikasi ditutup dari daftar aplikasi, jadi untuk isian panjang simpan juga drafnya.
+
 ## Memakai di aplikasi lain
 
 Pasang kit sebagai submodule, lalu di `settings.gradle.kts` aplikasi:
@@ -99,6 +112,7 @@ setContent {
 | Navigasi | `FyRangka` (bar bawah di HP, rel mulai 600dp, sidebar mulai 840dp), `FyBarBawah`, `FyRel`, `FySisi`, `LocalFySnackbar` |
 | Tetikus dan papan ketik | `FyMenu`, `FyWilayahMenu` (klik kanan), `FyPalet`, `FyTombolPalet`, `FyTombolKeyboard`, `FyBilahGulir` |
 | Jendela (Windows, Linux) | `FyJendela`, `FyBingkaiJendela`, `rememberFyJendela`, `FyTempel` |
+| Keluar | `FyTanya`, `FyKeluarAkun`, `FyPamit`, `rememberFyPenjaga` (belum disimpan), `FyTekanLagi` dan `FyKembali` (tombol kembali Android) |
 | Permukaan | `FyKartu`, `FyIsiBaris`, `FyBarisLepas` + `rememberFyLepas`, `FyLembar`, `FyDialog` |
 | Status | `FyChip`, `FyLabelContoh`, `FyLencana`, `FyKemajuan`, `FyAvatar` |
 | Maskot | `FyMaskot`, `FyGelembung`, `FyKeadaan` |

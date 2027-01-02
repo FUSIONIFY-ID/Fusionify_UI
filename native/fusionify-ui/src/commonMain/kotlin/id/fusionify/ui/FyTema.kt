@@ -56,12 +56,31 @@ class FyBahasa(
     val pulihkan: String,
     val tempelKiri: String,
     val tempelKanan: String,
+    val keluarJudul: String,
+    val keluarIsi: String,
+    val keluar: String,
+    val tetapDiSini: String,
+    val sudahKeluar: String,
+    val sudahKeluarIsi: String,
+    val dadah: String,
+    val masukLagi: String,
+    val tekanLagi: String,
+    val belumDisimpan: String,
+    val belumDisimpanIsi: String,
+    val simpan: String,
+    val buang: String,
+    val lanjutMengisi: String,
+    val gagalSimpan: String,
 ) {
     companion object {
         val Indonesia = FyBahasa({ "$it dilepas" }, "Tempel lagi", { "Bisa ditempel lagi dalam $it detik" }, "Tutup", "Batal", "Lihat password", "Sembunyikan password", "Sedang diproses", "Hapus tulisan",
-            "Cari menu atau perintah", "Tidak ketemu. Coba kata lain.", "Kecilkan", "Penuhi layar", "Kembalikan ukuran", "Tempel di kiri", "Tempel di kanan")
+            "Cari menu atau perintah", "Tidak ketemu. Coba kata lain.", "Kecilkan", "Penuhi layar", "Kembalikan ukuran", "Tempel di kiri", "Tempel di kanan",
+            "Keluar dari akun ini?", "Datamu tetap aman. Nanti kamu perlu masuk lagi di perangkat ini.", "Keluar", "Tetap di sini", "Kamu sudah keluar", "Akunmu sudah tertutup di perangkat ini.", "Dadah!", "Masuk lagi", "Tekan sekali lagi untuk keluar",
+            "Belum disimpan", "Ada isian yang belum kamu simpan. Kalau pergi sekarang, isinya hilang.", "Simpan", "Buang", "Lanjut mengisi", "Belum tersimpan. Coba lagi, atau lanjut mengisi dulu.")
         val Inggris = FyBahasa({ "$it removed" }, "Put it back", { "Can be put back within $it seconds" }, "Close", "Cancel", "Show password", "Hide password", "Working", "Clear text",
-            "Search menus and commands", "Nothing found. Try another word.", "Minimize", "Maximize", "Restore size", "Snap to left", "Snap to right")
+            "Search menus and commands", "Nothing found. Try another word.", "Minimize", "Maximize", "Restore size", "Snap to left", "Snap to right",
+            "Sign out of this account?", "Your data stays safe. You will need to sign in again on this device.", "Sign out", "Stay here", "You are signed out", "Your account is closed on this device.", "Bye!", "Sign in again", "Press again to exit",
+            "Not saved yet", "You have changes that are not saved. If you leave now, they are gone.", "Save", "Discard", "Keep editing", "Not saved yet. Try again, or keep editing for now.")
         fun perangkat() = if (Locale.current.language in setOf("id", "in")) Indonesia else Inggris
     }
 }

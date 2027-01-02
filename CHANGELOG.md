@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.28.0 · 2 Januari 2027
+
+**Keluar dengan tenang**, di web, Android, iPhone, Windows, dan Linux.
+
+- **Keluar akun**: pertanyaan singkat dengan maskot dan akun yang sedang dipakai, lalu halaman "Kamu sudah keluar". Web: `<dialog class="modal tanya">` dan `templates/auth/keluar.html`. Aplikasi: `FyKeluarAkun`, `FyPamit`. Dashboard dan admin sudah memakainya (menu akun dan palet perintah).
+- **Isian yang belum disimpan**: simpan, lanjut mengisi, atau buang. Hanya ditanya kalau memang ada yang berubah. Web: `<form data-jaga>` (`js/keluar.js`). Aplikasi: `rememberFyPenjaga`; menutup jendela di Windows dan Linux juga ditanya.
+- **Tombol kembali Android** (`FyTekanLagi`): ke tujuan pertama dulu, lalu "Tekan sekali lagi untuk keluar".
+- Komponen `FyTanya`: lembar dari bawah di HP, kartu kecil di layar lebar, tombol berjajar di HP mendatar.
+- **Perbaikan**: `FyKerja` dari satu layar yang dipakai di dalam dialog bisa membuat tugasnya dianggap gagal (galat "layouts are not part of the same hierarchy").
+- **Perbaikan**: `[data-open-modal]` di tautan tidak lagi ikut membuka tautannya, dan fokus kembali ke tombol menu kalau modalnya dibuka dari dropdown.
+- Workflow Native sekarang juga memakai APK-nya di emulator Android.
+
 ## 1.27.0 · 2 Januari 2027
 
 **iPhone dan iPad**: komponen dan aplikasi contoh yang sama sekarang jalan di iOS (`native/`, tahap 4 Stiker Hidup).

@@ -8,7 +8,7 @@
 //
 // Yang ditangani:
 // - Dropdown / split button ([data-dropdown] + .menu berikutnya): klik luar, Esc, panah atas/bawah
-// - Modal (<dialog class="modal">): [data-open-modal="id"], [data-close], klik di luar
+// - Modal (<dialog class="modal">, .tanya = pertanyaan singkat): [data-open-modal="id"], [data-close], klik di luar
 // - Sheet (<dialog class="sheet|side-sheet">): [data-open-sheet="id"], [data-close], klik di luar, Esc, tarik ke bawah
 // - Tab ([data-tabs]), daftar isi yang mengikuti bacaan ([data-toc])
 // - Button group ([data-btn-group="single|multi"]), chip filter (.chip-btn[aria-pressed]), chip input (.chip-input .x)
@@ -38,6 +38,7 @@
 
 import { cekLisensi } from "./lisensi.js";
 import { initHidup } from "./hidup.js";
+import { initKeluar } from "./keluar.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -483,7 +484,8 @@ function openDialog(d, opener) {
   initDialog(d);
   d.showModal();
   // Dibuka dari palet perintah: fokus kembali ke pembuka paletnya, karena tombol di dalam palet sudah tersembunyi
-  d._opener = opener?.closest?.("dialog[data-palet]")?._opener || opener;
+  // Dibuka dari menu dropdown: fokus kembali ke tombol menunya, karena isi menunya sudah tertutup
+  d._opener = opener?.closest?.("dialog[data-palet]")?._opener || opener?.closest?.("[data-dropdown] + .menu")?.previousElementSibling || opener;
   if (d.matches(".sheet, .side-sheet")) document.documentElement.classList.add("sheet-open");
 }
 
@@ -1601,6 +1603,9 @@ export function initControls(root = document) {
   /* ---------- Stiker Hidup: segel, titik, lepas dan tempel (js/hidup.js) ---------- */
   initHidup(root);
 
+  /* ---------- Isian yang belum disimpan (js/keluar.js) ---------- */
+  initKeluar(root);
+
   /* ---------- Dropdown / split button ---------- */
   const closeMenus = (except) => $$("[data-dropdown][aria-expanded='true']").forEach((b) => {
     if (b === except) return;
@@ -1640,7 +1645,8 @@ export function initControls(root = document) {
   $$("dialog.modal, dialog.sheet, dialog.side-sheet", root).forEach(initDialog);
   $$("[data-open-modal], [data-open-sheet]", root).forEach((b) => {
     if (!once(b, "_fyOpen")) return;
-    b.addEventListener("click", () => openDialog(document.getElementById(b.dataset.openModal || b.dataset.openSheet), b));
+    // Boleh berupa tautan: tanpa JavaScript tetap membuka halamannya
+    b.addEventListener("click", (e) => { if (b.matches("a")) e.preventDefault(); openDialog(document.getElementById(b.dataset.openModal || b.dataset.openSheet), b); });
   });
 
   /* ---------- Palet perintah ---------- */

@@ -28,6 +28,7 @@ kotlin {
             api(libs.compose.ui)
             implementation(libs.compose.resources)
         }
+        androidMain.dependencies { implementation(libs.activity.compose) } // tombol kembali
         jvmTest.dependencies {
             implementation(kotlin("test"))
             implementation(libs.compose.ui.test)

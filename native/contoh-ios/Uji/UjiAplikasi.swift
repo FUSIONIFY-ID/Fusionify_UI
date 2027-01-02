@@ -96,6 +96,19 @@ final class UjiAplikasi: XCTestCase {
         cari("Terapkan").tap(); XCTAssertTrue(cari("Terapkan").waitForNonExistence(timeout: 5))
     }
 
+    func testKeluarDanBelumDisimpan() {
+        buka("--layar=4"); ada(cari("Keluar dari akun"), "Tombol keluar"); cari("Keluar dari akun").tap()
+        ada(cari("Tetap di sini"), "Pertanyaan keluar"); foto("4-keluar-akun"); cari("Tetap di sini").tap(); XCTAssertTrue(cari("Tetap di sini").waitForNonExistence(timeout: 5))
+        berisi("Ubah nama dan email").tap(); ada(cari("Ubah profil"), "Layar profil")
+        let k = app.textFields.allElementsBoundByIndex + app.textViews.allElementsBoundByIndex
+        k[0].tap(); ada(app.keyboards.firstMatch, "Papan ketik"); ketik("Rina", k[0]); cari("Kembali").tap()
+        ada(cari("Belum disimpan"), "Pertanyaan belum disimpan"); foto("4-belum-disimpan"); cari("Lanjut mengisi").tap(); XCTAssertTrue(cari("Lanjut mengisi").waitForNonExistence(timeout: 5))
+        XCTAssertTrue(((k[0].value as? String) ?? "").contains("Rina"), "ketikan harus tetap ada")
+        cari("Kembali").tap(); ada(cari("Buang"), "Tombol buang"); cari("Buang").tap(); ada(cari("Keluar dari akun"), "Kembali ke Setelan")
+        cari("Keluar dari akun").tap(); ada(cari("Keluar"), "Tombol keluar di pertanyaan"); cari("Keluar").tap(); ada(cari("Kamu sudah keluar"), "Layar pamit"); foto("4-pamit")
+        cari("Masuk lagi").tap(); ada(berisi("Kopi susu"), "Masuk lagi")
+    }
+
     func testMendatar() {
         buka(); ada(berisi("Kopi susu"), "Pesanan"); XCUIDevice.shared.orientation = .landscapeLeft; Thread.sleep(forTimeInterval: 1.5)
         foto("0-pesanan-mendatar"); XCTAssertTrue(cari("Setelan").isHittable || app.frame.height < 500)
