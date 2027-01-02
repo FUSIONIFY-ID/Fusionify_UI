@@ -46,7 +46,7 @@ Baca **`DESIGN.md`** sebelum mengubah tampilan apa pun. Library Figma resminya: 
 | `snippets/seo-head.html` | Blok SEO untuk `<head>` halaman publik (robots, canonical, hreflang, Open Graph, JSON-LD) |
 | `seo/` | Paket SEO, GEO, AIO, AEO: `robots.txt` (bot AI diizinkan), `sitemap.xml` (hreflang + lastmod), `llms.txt`, panduan langkah di luar kode (`seo/README.md`) |
 | `tokens/` | Token untuk **aplikasi native**: `tokens.json`, Flutter, SwiftUI, Jetpack Compose, React Native, plus resource Android XML (`tokens/android/res/`: warna terang/gelap, ukuran, huruf, drawable stiker, tema) untuk aplikasi Kotlin/Java, dan huruf TTF statis. Juga `fusionify.tokens.json` dalam format standar W3C Design Tokens 2025.10 (untuk Figma Variables, Tokens Studio, Style Dictionary). Dibuat dari `css/tokens.css` dengan `node scripts/build-tokens.mjs`. Panduan di `tokens/README.md` |
-| `native/` | **Komponen native** (Kotlin, Compose Multiplatform): pustaka `fusionify-ui/` (tombol, kolom, sakelar, navigasi, lembar, dialog, Stiker Hidup, 341 ikon), aplikasi contoh `contoh/`, dan `contoh-android/` yang menghasilkan APK. Satu kode untuk Android sekarang, lalu Windows, Linux, dan iPhone. Uji: `cd native && ./gradlew jvmTest`. Workflow `native.yml`. Panduan: `native/README.md` |
+| `native/` | **Komponen native** (Kotlin, Compose Multiplatform): pustaka `fusionify-ui/` (tombol, kolom, sakelar, navigasi, lembar, dialog, Stiker Hidup, 341 ikon), aplikasi contoh `contoh/`, `contoh-android/` (APK), dan `contoh-desktop/` (Windows `.msi`, Linux `.deb`, versi tanpa pasang). Satu kode untuk Android, Windows, dan Linux, lalu iPhone. Uji: `cd native && ./gradlew jvmTest`. Workflow `native.yml`. Panduan: `native/README.md` |
 | `fonts/` | Afacad Flux, Sansation, Caveat, Exo 2 (woff2, OFL) |
 | `brand/` | Segel Fi, wordmark (SVG), emblem; `brand/kit/` logo horizontal, vertikal, legacy; `brand/app-icons/` ikon aplikasi (192, 512, maskable, apple-touch-icon) |
 | `mascot/` | Maskot badan penuh, kepala, papan, stiker bot, termasuk pose welcome, loading, empty, paid, pay-failed, offline. `mascot/POSE-BARU.md`: cara membuat dan memasang pose baru (`scripts/mascot-import.py`, butuh Pillow) |
@@ -185,6 +185,7 @@ Layar baru memasang `data-hidup` di `<html>`. Produk lama boleh menyusul; tanpa 
 
 - Aplikasi yang isinya HTML (PWA, Capacitor, WebView): mulai dari `templates/app-mobile.html`, tempel `snippets/pwa-head.html`, pakai `initApp()` (bukan `initFusionify`).
 - **Aplikasi Android baru: pakai `native/fusionify-ui` (Compose)**, jangan membangun ulang komponennya sendiri. Aturan dan contoh di `native/README.md`.
+- **Aplikasi Windows atau Linux baru: pakai pustaka yang sama** dengan `FyJendela { FyTema { FyBingkaiJendela(...) { ... } } }`. Wajib punya palet perintah (`FyPalet`, Ctrl K) yang memuat semua menu dan aksi utama, dan setiap aksi di menu klik kanan juga harus punya tombol yang kelihatan. Aturan tampilan: DESIGN.md "Aplikasi desktop".
 - Aplikasi native lain (Flutter, SwiftUI, React Native, Android Kotlin/Java dengan XML): CSS tidak dipakai. Ambil token dari `tokens/` dan bangun ulang komponennya dengan aturan yang sama. Jangan menulis hex sendiri di kode native.
 - Target sentuh minimal 44px. Elemen yang menempel di tepi layar wajib memakai `env(safe-area-inset-*)` (komponen kit sudah).
 - Di layar sentuh semua input minimal 16px (sudah di `base.css`) supaya iOS tidak memperbesar halaman saat mengetik.
@@ -512,7 +513,18 @@ Satu sistem, lima rasa. Warna, huruf, ikon, logo, dan komponen sama; yang beruba
 - Bilah offline: kapsul kuning di atas layar dengan kepala maskot tired.
 - Pemotong foto profil: jendela dengan area kotak bermotif papan catur, lingkaran putus-putus putih sebagai batas potong, slider zoom, tombol putar. Pratinjau foto bulat bergaris stiker.
 - Android (Compose) memakai komponen jadi di `native/`, dengan aturan dan bentuk yang sama.
+- Windows dan Linux memakai komponen yang sama dari `native/`, lihat "Aplikasi desktop".
 - Aplikasi native lain memakai token dari `tokens/` dengan tampilan yang sama: garis 2px, bayangan pejal tanpa blur, huruf yang sama.
+
+## Aplikasi desktop
+
+- **Bilah judul** 48px berwarna kartu dengan garis tinta 2px di bawahnya: logo dan nama aplikasi di kiri, pembuka palet perintah di tengah, tiga tombol jendela di kanan. Tombol tutup merah saat disorot. Jendela yang tidak aktif: nama aplikasinya abu.
+- **Jendela juga stiker.** Saat diseret ke tepi layar, muncul garis putus-putus biru muda (tempat kosong), lalu jendelanya menempel di sana. Diseret lepas, ukurannya kembali.
+- **Sidebar** 236px mulai 840px: tujuan aktif kapsul biru bergaris stiker dengan ikon terisi, yang disorot berlatar `--surface`. Kaki sidebar boleh diisi maskot kecil atau akun.
+- **Sorot**: tombol dan kartu stiker terangkat 2px, tombol ikon berlatar bulat biru muda dengan petunjuk gelap setelah setengah detik.
+- **Menu klik kanan**: kartu stiker, baris 44px, aksi berbahaya merah di paling bawah setelah garis pemisah. Semua isinya juga punya tombol yang kelihatan.
+- **Pintasan** ditulis di kapsul kecil seperti tombol papan ketik. Baku: Ctrl K palet, Ctrl 1 sampai 9 pindah menu, Ctrl N baru.
+- Jendela boleh dikecilkan sampai 360 x 480; di bawah 600px navigasinya jadi bar bawah seperti di HP.
 
 ## Layout
 

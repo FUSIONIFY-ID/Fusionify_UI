@@ -1,10 +1,9 @@
 package id.fusionify.ui
 
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -14,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -29,6 +29,10 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.PointerEventType
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -44,14 +48,18 @@ import kotlinx.coroutines.launch
 
 enum class FyRupa { Utama, Garis, Bahaya }
 
-/** Cincin fokus untuk papan ketik dan remote. */
+/** Cincin fokus untuk papan ketik dan remote. Tidak muncul kalau fokusnya datang dari klik tetikus atau sentuhan. [jarak] negatif = digambar di dalam, untuk tombol yang mepet tepi. */
 @Composable
-internal fun Modifier.fyFokus(sumber: MutableInteractionSource, sudut: Dp): Modifier {
+internal fun Modifier.fyFokus(sumber: MutableInteractionSource, sudut: Dp, jarak: Dp = 4.dp): Modifier {
     val fokus by sumber.collectIsFocusedAsState(); val biru = FyTema.warna.blueLight
-    return drawWithContent {
-        drawContent()
-        if (fokus) { val j = 4.dp.toPx(); drawRoundRect(biru, Offset(-j, -j), Size(size.width + 2 * j, size.height + 2 * j), sudutPx(sudut + 4.dp), style = Stroke(3.dp.toPx())) }
-    }
+    var ditunjuk by remember { mutableStateOf(false) }
+    LaunchedEffect(fokus) { if (!fokus) ditunjuk = false }
+    return onPreviewKeyEvent { ditunjuk = false; false }
+        .pointerInput(Unit) { awaitPointerEventScope { while (true) if (awaitPointerEvent(PointerEventPass.Initial).type == PointerEventType.Press) ditunjuk = true } }
+        .drawWithContent {
+            drawContent()
+            if (fokus && !ditunjuk) { val j = jarak.toPx(); drawRoundRect(biru, Offset(-j, -j), Size(size.width + 2 * j, size.height + 2 * j), sudutPx(sudut + jarak.coerceAtLeast(0.dp)), style = Stroke(3.dp.toPx())) }
+        }
 }
 
 /**
@@ -108,10 +116,10 @@ fun FyTombol(
     val sumber = remember { MutableInteractionSource() }
     val ditekan by sumber.collectIsPressedAsState()
     val sibuk = kerja?.sibuk == true; val sedang = FyTema.bahasa.sedangBekerja
-    val tekan by animateFloatAsState(if (ditekan || sibuk) 1f else 0f, tween(90))
+    val tekan by tinggiStiker(sumber, ditekan || sibuk, aktif)
     Row(
         modifier.alpha(if (aktif) 1f else 0.5f)
-            .clickable(sumber, null, enabled = aktif && !sibuk, role = Role.Button, onClick = onClick)
+            .clickable(sumber, null, enabled = aktif && !sibuk, role = Role.Button, onClick = onClick).tangan(aktif && !sibuk)
             .then(if (sibuk) Modifier.semantics { stateDescription = sedang } else Modifier)
             .fyFokus(sumber, 99.dp).fyStiker(latar, 99.dp, 4.dp) { tekan }
             .defaultMinSize(minHeight = if (kecil) 44.dp else 52.dp).padding(horizontal = if (kecil) 16.dp else 22.dp, vertical = 8.dp),
@@ -129,10 +137,10 @@ fun FyTombol(
 @Composable
 fun FyTombolIkon(ikon: FyGambar, ket: String, onClick: () -> Unit, modifier: Modifier = Modifier, warna: Color = Color.Unspecified, terisi: Boolean = false) {
     val sumber = remember { MutableInteractionSource() }
-    val ditekan by sumber.collectIsPressedAsState()
+    val ditekan by sumber.collectIsPressedAsState(); val disorot by sumber.collectIsHoveredAsState()
     val latar = FyTema.warna.surface2
-    Box(modifier.size(48.dp).clickable(sumber, null, role = Role.Button, onClick = onClick).semantics { contentDescription = ket }.fyFokus(sumber, 99.dp)
-        .drawWithContent { if (ditekan) drawCircle(latar); drawContent() }, Alignment.Center) { FyIkon(ikon, warna = warna, terisi = terisi) }
+    Box(modifier.size(48.dp).clickable(sumber, null, role = Role.Button, onClick = onClick).tangan().semantics { contentDescription = ket }.fyFokus(sumber, 99.dp)
+        .drawWithContent { if (ditekan || disorot) drawCircle(latar); drawContent() }, Alignment.Center) { FyIkon(ikon, warna = warna, terisi = terisi); FyPetunjuk(ket, sumber) }
 }
 
 /** Aksi utama layar, melayang di kanan bawah. Satu per layar. */
@@ -140,9 +148,9 @@ fun FyTombolIkon(ikon: FyGambar, ket: String, onClick: () -> Unit, modifier: Mod
 fun FyFab(teks: String, ikon: FyGambar, onClick: () -> Unit, modifier: Modifier = Modifier, kerja: FyKerja? = null, lebar: Boolean = true) {
     val w = FyTema.warna; val sumber = remember { MutableInteractionSource() }
     val ditekan by sumber.collectIsPressedAsState(); val sibuk = kerja?.sibuk == true; val sedang = FyTema.bahasa.sedangBekerja
-    val tekan by animateFloatAsState(if (ditekan || sibuk) 1f else 0f, tween(90))
+    val tekan by tinggiStiker(sumber, ditekan || sibuk)
     Row(
-        modifier.clickable(sumber, null, enabled = !sibuk, role = Role.Button, onClick = onClick)
+        modifier.clickable(sumber, null, enabled = !sibuk, role = Role.Button, onClick = onClick).tangan(!sibuk)
             .semantics { if (!lebar) contentDescription = teks; if (sibuk) stateDescription = sedang }
             .fyFokus(sumber, 22.dp).fyStiker(w.blue, 22.dp, 5.dp) { tekan }.defaultMinSize(60.dp, 60.dp).padding(horizontal = 18.dp),
         Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally), Alignment.CenterVertically,

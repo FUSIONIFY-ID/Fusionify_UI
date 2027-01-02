@@ -50,6 +50,16 @@ class AplikasiTest {
         for (t in listOf("Pesanan", "Komponen", "Ikon", "Formulir", "Setelan")) { val b = r.onNode(hasContentDescription(t) and hasClickAction()).assertIsDisplayed().getBoundsInRoot(); assertEquals(true, b.bottom - b.top >= 48.dp, "$t terpotong: $b") }
     }
 
+    /** Lebar 840dp ke atas: sidebar penuh, dan palet bisa menjalankan semua menu. */
+    @Test fun sisiDanPalet() {
+        val k = KendaliContoh(temaAwal = 1)
+        r.setContent { Box(Modifier.requiredSize(1100.dp, 720.dp)) { AplikasiContoh(kendali = k) } }
+        r.onNodeWithText("Semua isinya contoh").assertIsDisplayed(); r.onNode(hasText("Ikon") and hasClickAction()).performClick().assertIsSelected()
+        k.palet = true; r.waitForIdle(); val kolom = r.onNodeWithContentDescription("Cari menu atau perintah")
+        kolom.performTextInput("order"); r.waitForIdle(); r.onNodeWithText("Tambah pesanan contoh").performClick(); r.waitForIdle()
+        r.onNodeWithText("2 dari 7 selesai").assertExists(); assertEquals(false, k.palet)
+    }
+
     /** HP sempit dengan huruf diperbesar: semua tombol utama tetap bisa ditekan dan tidak keluar layar. */
     @Test fun hurufBesarDiLayarSempit() {
         r.setContent { CompositionLocalProvider(LocalDensity provides Density(1f, 1.6f)) { Box(Modifier.requiredSize(320.dp, 640.dp)) { AplikasiContoh(awal = 3) } } }

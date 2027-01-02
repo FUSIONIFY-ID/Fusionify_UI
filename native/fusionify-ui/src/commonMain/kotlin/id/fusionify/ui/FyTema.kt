@@ -49,10 +49,19 @@ class FyBahasa(
     val sembunyikanSandi: String,
     val sedangBekerja: String,
     val hapusTeks: String,
+    val cariPerintah: String,
+    val tidakKetemu: String,
+    val kecilkan: String,
+    val besarkan: String,
+    val pulihkan: String,
+    val tempelKiri: String,
+    val tempelKanan: String,
 ) {
     companion object {
-        val Indonesia = FyBahasa({ "$it dilepas" }, "Tempel lagi", { "Bisa ditempel lagi dalam $it detik" }, "Tutup", "Batal", "Lihat password", "Sembunyikan password", "Sedang diproses", "Hapus tulisan")
-        val Inggris = FyBahasa({ "$it removed" }, "Put it back", { "Can be put back within $it seconds" }, "Close", "Cancel", "Show password", "Hide password", "Working", "Clear text")
+        val Indonesia = FyBahasa({ "$it dilepas" }, "Tempel lagi", { "Bisa ditempel lagi dalam $it detik" }, "Tutup", "Batal", "Lihat password", "Sembunyikan password", "Sedang diproses", "Hapus tulisan",
+            "Cari menu atau perintah", "Tidak ketemu. Coba kata lain.", "Kecilkan", "Penuhi layar", "Kembalikan ukuran", "Tempel di kiri", "Tempel di kanan")
+        val Inggris = FyBahasa({ "$it removed" }, "Put it back", { "Can be put back within $it seconds" }, "Close", "Cancel", "Show password", "Hide password", "Working", "Clear text",
+            "Search menus and commands", "Nothing found. Try another word.", "Minimize", "Maximize", "Restore size", "Snap to left", "Snap to right")
         fun perangkat() = if (Locale.current.language in setOf("id", "in")) Indonesia else Inggris
     }
 }
@@ -95,6 +104,6 @@ fun FyTema(
     )
 }
 
-/** Pengaturan "hapus animasi" di Android. Di desktop selalu false. */
+/** Pengaturan "hapus animasi" di Android, "efek animasi" di Windows, dan "animasi" di GNOME. */
 @Composable
 internal expect fun perangkatMintaDiam(): Boolean

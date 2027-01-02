@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
@@ -51,8 +52,9 @@ internal fun FabPesanan(d: DaftarPesanan, lebar: Boolean) {
 
 @Composable
 internal fun LayarPesanan(d: DaftarPesanan, lepas: FyLepas<Int>) = FyLayar(Modifier.fillMaxSize()) {
-    val w = FyTema.warna; val total = d.isi.size + d.selesai
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 24.dp, bottom = 110.dp), verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    val w = FyTema.warna; val total = d.isi.size + d.selesai; val gulir = rememberLazyListState()
+    Box(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), gulir, contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 24.dp, bottom = 110.dp), verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         item(key = "judul") {
             Row(Modifier.lebar(), Arrangement.SpaceBetween, Alignment.CenterVertically) { FyJudul("Pesanan"); FyLabelContoh() }
         }
@@ -66,10 +68,14 @@ internal fun LayarPesanan(d: DaftarPesanan, lepas: FyLepas<Int>) = FyLayar(Modif
         }
         items(d.isi, key = { it.id }) { p ->
             FyBarisLepas(lepas, p.id, p.nama, Modifier.lebar().animateItem()) { buang ->
-                FyKartu { FyIsiBaris(p.nama, ket = p.ket, awal = { FyIkon(p.ikon, ukuran = 28.dp) }, akhir = { FyTombolIkon(FyGambar.Hapus, "Buang ${p.nama}", buang, warna = w.ink2) }) }
+                FyWilayahMenu({ listOf(FyIsiMenu("Pindah ke atas", FyGambar.Naik, aktif = d.isi.firstOrNull() != p) { d.isi.remove(p); d.isi.add(0, p) }, FyIsiMenu("Buang", FyGambar.Hapus, bahaya = true, pisah = true, onPilih = buang)) }) {
+                    FyKartu { FyIsiBaris(p.nama, ket = p.ket, awal = { FyIkon(p.ikon, ukuran = 28.dp) }, akhir = { FyTombolIkon(FyGambar.Hapus, "Buang ${p.nama}", buang, warna = w.ink2) }) }
+                }
             }
         }
         if (d.isi.isEmpty()) item(key = "kosong") { Box(Modifier.lebar()) { FyKeadaan(FyPose.Kosong, "Belum ada pesanan", "Tekan Tambah untuk membuat pesanan contoh.") } }
+    }
+    FyBilahGulir(gulir)
     }
 }
 

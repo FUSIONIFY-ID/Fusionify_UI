@@ -1,4 +1,4 @@
-# FUSIONIFY UI · uji dan bangun komponen native (folder native/). APK contoh ada di bagian Artifacts.
+# FUSIONIFY UI · uji dan bangun komponen native (folder native/). APK, pemasang Windows, dan paket Linux ada di bagian Artifacts.
 name: Native
 
 on:
@@ -52,3 +52,54 @@ jobs:
             native/contoh-android/build/outputs/apk/release/*.apk
             native/contoh/build/gambar/*.png
           if-no-files-found: warn
+
+  # Aplikasinya dibuka dan difoto (--foto). Gagal kalau jendelanya tidak tergambar.
+  desktop:
+    name: desktop (${{ matrix.nama }})
+    runs-on: ${{ matrix.mesin }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { nama: windows, mesin: windows-latest, paket: packageMsi }
+          - { nama: linux, mesin: ubuntu-24.04, paket: packageDeb }
+    defaults:
+      run:
+        shell: bash
+        working-directory: native
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - name: Bangun aplikasi dan pemasangnya
+        run: ./gradlew :contoh-desktop:createDistributable :contoh-desktop:${{ matrix.paket }} --no-daemon
+      - name: Alat layar tiruan
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y xvfb openbox
+      - name: Buka aplikasinya dan foto
+        run: |
+          mkdir -p hasil && A="contoh-desktop/build/compose/binaries/main/app/FUSIONIFY UI Contoh"
+          if [ "$RUNNER_OS" = Windows ]; then
+            "$A/FUSIONIFY UI Contoh.exe" "--foto=$(cygpath -w "$PWD/hasil/foto-windows.png")"
+            "$A/FUSIONIFY UI Contoh.exe" --layar=1 --gelap "--foto=$(cygpath -w "$PWD/hasil/foto-windows-gelap.png")"
+          else
+            xvfb-run -a -s "-screen 0 1440x900x24" bash -c "openbox & sleep 2; '$A/bin/FUSIONIFY UI Contoh' --foto=$PWD/hasil/foto-linux.png"
+          fi
+          test -s hasil/foto-${{ matrix.nama }}.png
+      - name: Kumpulkan hasil
+        run: |
+          cp contoh-desktop/build/compose/binaries/main/*/*.{msi,deb} hasil/ 2>/dev/null || true
+          cd contoh-desktop/build/compose/binaries/main/app
+          if [ "$RUNNER_OS" = Windows ]; then 7z a -bd "$GITHUB_WORKSPACE/native/hasil/FUSIONIFY-UI-Contoh-windows-tanpa-pasang.zip" "FUSIONIFY UI Contoh" >/dev/null
+          else tar czf "$GITHUB_WORKSPACE/native/hasil/FUSIONIFY-UI-Contoh-linux-tanpa-pasang.tar.gz" "FUSIONIFY UI Contoh"; fi
+          ls -la "$GITHUB_WORKSPACE/native/hasil"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fusionify-ui-contoh-${{ matrix.nama }}
+          path: native/hasil/
+          if-no-files-found: error

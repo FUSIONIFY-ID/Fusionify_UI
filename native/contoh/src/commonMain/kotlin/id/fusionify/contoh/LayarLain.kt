@@ -3,6 +3,7 @@ package id.fusionify.contoh
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -15,6 +16,7 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -76,7 +78,7 @@ internal fun LayarKomponen() {
             FyKartu(onClick = { snackbar.tampil("Kartu ditekan", "Batalkan") }) { FyIsiBaris("Rina Amelia", ket = "Kartu yang bisa ditekan", awal = { FyAvatar("Rina Amelia") }, akhir = { FyIkon(FyGambar.ChevronKanan) }) }
             FyTombol("Buka lembar bawah", { lembar = true }, Modifier.fillMaxWidth(), FyRupa.Garis, FyGambar.ChevronAtas)
         }
-        Bagian("Maskot") { Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) { FyMaskot(FyPose.Sambut, tinggi = 170.dp); FyGelembung("Hai, aku ikut ke Android!", Modifier.weight(1f, fill = false).padding(top = 12.dp)) } }
+        Bagian("Maskot") { Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) { FyMaskot(FyPose.Sambut, tinggi = 170.dp); FyGelembung("Hai, aku juga ada di sini!", Modifier.weight(1f, fill = false).padding(top = 12.dp)) } }
     }
     FyLembar(lembar, { lembar = false }, "Saring pesanan") {
         var x by remember { mutableStateOf("") }
@@ -89,7 +91,8 @@ internal fun LayarKomponen() {
 internal fun LayarIkon() = FyLayar(Modifier.fillMaxSize()) {
     val w = FyTema.warna; val snackbar = LocalFySnackbar.current; var cari by rememberSaveable { mutableStateOf("") }; var terisi by rememberSaveable { mutableStateOf(0) }
     val hasil = remember(cari, terisi) { val q = cari.trim().lowercase(); FyGambar.entries.filter { (q.isEmpty() || q in it.nama || q in it.kata) && (terisi == 0 || it.adaTerisi) } }
-    LazyVerticalGrid(GridCells.Adaptive(92.dp), Modifier.fillMaxSize(), contentPadding = PaddingValues(20.dp, 24.dp, 20.dp, 40.dp), verticalArrangement = Arrangement.spacedBy(6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    val gulir = rememberLazyGridState()
+    LazyVerticalGrid(GridCells.Adaptive(92.dp), Modifier.fillMaxSize(), gulir, contentPadding = PaddingValues(20.dp, 24.dp, 20.dp, 40.dp), verticalArrangement = Arrangement.spacedBy(6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         item(key = "atas", span = { GridItemSpan(maxLineSpan) }) {
             Column(Modifier.padding(bottom = 10.dp), Arrangement.spacedBy(14.dp)) { FyJudul("${FyGambar.entries.size} ikon"); FyKolomCari(cari, { cari = it }, "Cari, misalnya kopi atau kirim"); FySegmen(listOf("Garis", "Terisi"), terisi, { terisi = it }) }
         }
@@ -100,6 +103,7 @@ internal fun LayarIkon() = FyLayar(Modifier.fillMaxSize()) {
         }
         if (hasil.isEmpty()) item(key = "kosong", span = { GridItemSpan(maxLineSpan) }) { FyKeadaan(FyPose.Kosong, "Tidak ketemu", "Coba kata lain, boleh bahasa Inggris juga.", aksi = "Lihat semua", onAksi = { cari = "" }) }
     }
+    Box(Modifier.fillMaxSize()) { FyBilahGulir(gulir) }
 }
 
 @Composable

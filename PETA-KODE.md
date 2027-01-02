@@ -656,3 +656,16 @@ Kit dibandingkan dengan fusionify.id yang live, elemen demi elemen (gaya terhitu
 | `FyPermukaan.kt` | Kartu, chip, lencana, avatar, baris, progres, maskot, keadaan, `FyLembar`, `FyDialog` |
 
 Uji: `KomponenTest.kt` (komponen), `AplikasiTest.kt` (alur aplikasi contoh, huruf besar di layar 320dp), `Gambar.kt` (foto semua layar, dilihat mata). Semuanya jalan di JVM tanpa emulator. `waitForIdle()` tidak menunggu `delay()`; pakai `waitUntil`.
+
+### Tambahan 1.26.0: desktop
+
+| File | Isi |
+| --- | --- |
+| `commonMain/FyMelayang.kt` | `tinggiStiker` (terangkat saat disorot), `FyPetunjuk`, `FyBilahGulir` (expect; kosong di Android), `FyMenu`, `FyWilayahMenu`, `FyPalet`, `FyTombolPalet`, `FyTombolKeyboard` |
+| `commonMain/FyNavigasi.kt` | `FySisi`; `FyRangka` memilih bar bawah, rel, atau sidebar |
+| `jvmMain/FyJendela.kt` | `FyJendela`, `FyBingkaiJendela`, `FyKeadaanJendela` (tempel, simpan, pulihkan), `zonaTempel`, `tempatTempel`, `Bayangan` (garis putus-putus di layar) |
+| `jvmMain/Perangkat.jvm.kt` | Baca "kurangi gerakan" dari Windows dan GNOME |
+| `contoh/Kendali.kt` | Keadaan aplikasi contoh, pintasan, dan isi palet |
+| `contoh-desktop/` | `Utama.kt` (`--foto`, `--layar`, `--gelap`, `--bingkai-sistem`), ikon `.ico`/`.png` |
+
+Temuan: jendela tanpa bingkai yang dimaksimalkan lewat sistem menutupi taskbar di Windows, jadi "Penuhi layar" menghitung area kerjanya sendiri. `resizable = false` bersamaan dengan mengubah ukuran membuat ukurannya tidak ikut di X11. Uji: `DesktopTest.kt`; gerakan jendela diuji tangan di Xvfb + openbox dengan `xdotool`.

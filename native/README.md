@@ -7,7 +7,7 @@ Komponen FUSIONIFY untuk aplikasi **Android, Windows, Linux, dan iPhone**, ditul
 | `fusionify-ui/` | Pustaka komponen. Android dan JVM (Windows, Linux) | siap dipakai |
 | `contoh/` | Isi aplikasi contoh, dipakai bersama semua platform | siap |
 | `contoh-android/` | Pembungkus Android, hasilnya APK | siap |
-| Windows dan Linux | Pembungkus desktop | belum, tahap 3 |
+| `contoh-desktop/` | Pembungkus Windows dan Linux, hasilnya `.msi`, `.deb`, atau folder tanpa pasang | siap |
 | iPhone | Target iOS dan pembungkusnya | belum, tahap 4, butuh Mac dengan Xcode |
 
 Aplikasi Android lama yang memakai layout XML tetap bisa memakai `tokens/android/res/` (warna, gaya, ikon) tanpa Compose.
@@ -23,6 +23,28 @@ cd native
 ```
 
 APK contoh juga dibuat otomatis di GitHub Actions (workflow **Native**, bagian Artifacts). Kunci tanda tangannya kunci debug komputer yang membangun, jadi kalau pemasangan ditolak karena tanda tangan beda, hapus dulu versi lamanya. Aplikasi sungguhan wajib memakai kunci rilis sendiri yang disimpan di luar repo.
+
+## Membangun aplikasi desktop
+
+```bash
+./gradlew :contoh-desktop:run                   # langsung jalankan
+./gradlew :contoh-desktop:createDistributable   # folder tanpa pasang, membawa Java sendiri
+./gradlew :contoh-desktop:packageMsi            # hanya bisa di Windows
+./gradlew :contoh-desktop:packageDeb            # hanya bisa di Linux
+```
+
+Keduanya juga dibuat GitHub Actions (workflow **Native**). Pemasangnya belum ditandatangani, jadi Windows SmartScreen akan memperingatkan. Aplikasi sungguhan butuh sertifikat code signing. Paket `.deb` mengikuti versi Ubuntu yang membangunnya (24.04); untuk distro lain pakai versi tanpa pasang.
+
+```kotlin
+fun main() = application {
+    FyJendela(::exitApplication, "Nama aplikasi", rememberFyJendela("id.fusionify.nama"), ikon = logo, onTombol = ::pintasan) {
+        FyTema {
+            FyBingkaiJendela("Nama aplikasi", logo, tengah = { sempit -> FyTombolPalet({ palet = true }, sempit = sempit) }) { FyRangka(...) { } }
+            FyPalet(palet, { palet = false }, perintah)
+        }
+    }
+}
+```
 
 ## Memakai di aplikasi lain
 
@@ -53,7 +75,9 @@ setContent {
 | Titik dan segel | `FyLayar`, `FyJudul`, `FyTitik`, `FySegelHitung`, `FyPemuat`, `FyKerja` |
 | Aksi | `FyTombol`, `FyTombolIkon`, `FyTombolTeks`, `FyFab` |
 | Isian | `FyKolom`, `FyKolomCari`, `FySakelar`, `FyCentang`, `FySegmen`, `FyChipPilih` |
-| Navigasi | `FyRangka` (bar bawah di HP, rel mulai 600dp), `FyBarBawah`, `FyRel`, `LocalFySnackbar` |
+| Navigasi | `FyRangka` (bar bawah di HP, rel mulai 600dp, sidebar mulai 840dp), `FyBarBawah`, `FyRel`, `FySisi`, `LocalFySnackbar` |
+| Tetikus dan papan ketik | `FyMenu`, `FyWilayahMenu` (klik kanan), `FyPalet`, `FyTombolPalet`, `FyTombolKeyboard`, `FyBilahGulir` |
+| Jendela (Windows, Linux) | `FyJendela`, `FyBingkaiJendela`, `rememberFyJendela`, `FyTempel` |
 | Permukaan | `FyKartu`, `FyIsiBaris`, `FyBarisLepas` + `rememberFyLepas`, `FyLembar`, `FyDialog` |
 | Status | `FyChip`, `FyLabelContoh`, `FyLencana`, `FyKemajuan`, `FyAvatar` |
 | Maskot | `FyMaskot`, `FyGelembung`, `FyKeadaan` |
@@ -91,4 +115,4 @@ items(pesanan, key = { it.id }) { p ->
 
 ## Yang belum ada
 
-Pemilih tanggal dan jam, daftar pilihan dengan pencarian, kode OTP, unggah file, slider, carousel, dan grafik. Versi webnya ada di `css/controls.css`. Pembagian layar di engsel HP lipat juga belum; yang sudah baru perpindahan bar bawah ke rel.
+Pemilih tanggal dan jam, daftar pilihan dengan pencarian, kode OTP, unggah file, slider, carousel, dan grafik. Versi webnya ada di `css/controls.css`. Di desktop: pintasan Windows + panah tidak menempelkan jendela (pakai seret, klik dua kali, atau klik kanan di bilah judul), dan tema "ikut sistem" di Linux tergantung desktopnya. Pembagian layar di engsel HP lipat juga belum; yang sudah baru perpindahan bar bawah ke rel.
