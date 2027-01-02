@@ -6,7 +6,7 @@ final class UjiAplikasi: XCTestCase {
     let app = XCUIApplication()
     let jejak = NSTemporaryDirectory() + "jejak.txt"
 
-    override func setUp() { continueAfterFailure = false; XCUIDevice.shared.orientation = .portrait }
+    override func setUp() { continueAfterFailure = false }
 
     private func buka(_ arg: String...) { app.launchArguments = arg; app.launchEnvironment["JEJAK"] = jejak; app.launch() }
 
@@ -136,7 +136,7 @@ final class UjiAplikasi: XCTestCase {
     }
 
     func testMendatar() {
-        buka(); ada(berisi("Kopi susu"), "Pesanan"); XCUIDevice.shared.orientation = .landscapeLeft; Thread.sleep(forTimeInterval: 1.5)
+        buka(); ada(berisi("Kopi susu"), "Pesanan"); XCUIDevice.shared.orientation = .landscapeLeft; defer { XCUIDevice.shared.orientation = .portrait }; Thread.sleep(forTimeInterval: 1.5)
         foto("0-pesanan-mendatar"); XCTAssertTrue(cari("Setelan").isHittable || app.frame.height < 500)
     }
 }

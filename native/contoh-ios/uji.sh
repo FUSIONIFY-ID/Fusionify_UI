@@ -26,7 +26,7 @@ xcodebuild build-for-testing "${ATUR[@]}" -destination 'generic/platform=iOS Sim
 GAGAL=0
 while read -r PERAN UDID NAMA; do
   F="$PWD/build/foto/$PERAN"; mkdir -p "$F"; echo "== $PERAN: $NAMA"
-  PILIH=(); [ "$PERAN" = iphone ] || PILIH=(-only-testing:Uji/UjiAplikasi/testSemuaLayar -only-testing:Uji/UjiAplikasi/testMendatar -only-testing:Uji/UjiAplikasi/testMengisiFormulir)
+  PILIH=(); [ "$PERAN" = iphone ] || PILIH=(-only-testing:Uji/UjiAplikasi/testSemuaLayar -only-testing:Uji/UjiAplikasi/testTanggalDanPilihan -only-testing:Uji/UjiAplikasi/testMendatar -only-testing:Uji/UjiAplikasi/testMengisiFormulir)
   xcrun simctl boot "$UDID" 2>/dev/null || true; xcrun simctl bootstatus "$UDID" -b >/dev/null
   # Papan ketik layar harus tampil, dan tanpa layar perkenalan "geser untuk mengetik"
   xcrun simctl spawn "$UDID" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
