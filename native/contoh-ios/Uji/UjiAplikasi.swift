@@ -91,4 +91,18 @@ final class UjiAplikasi: XCTestCase {
         buka(); ada(berisi("Kopi susu"), "Pesanan"); XCUIDevice.shared.orientation = .landscapeLeft; Thread.sleep(forTimeInterval: 1.5)
         foto("0-pesanan-mendatar"); XCTAssertTrue(cari("Setelan").isHittable || app.frame.height < 500)
     }
+
+    func testSentuhBerulang() {
+        continueAfterFailure = true; let j = NSTemporaryDirectory() + "jejak.txt"; var hilang = 0
+        for i in 1...45 {
+            let gelap = i % 2 == 0; try? FileManager.default.removeItem(atPath: j)
+            app.launchEnvironment["JEJAK"] = j; app.launchArguments = gelap ? ["--gelap"] : []; app.launch()
+            ada(cari("Komponen"), "Menu"); cari("Komponen").tap(); let t = Date(); var ok = false
+            while Date().timeIntervalSince(t) < 6 { if cari("Komponen").isSelected { ok = true; break }; Thread.sleep(forTimeInterval: 0.1) }
+            let isi = (try? String(contentsOfFile: j, encoding: .utf8))?.replacingOccurrences(of: "\n", with: " | ") ?? "tidak ada"
+            if !ok { hilang += 1; cari("Komponen").tap(); Thread.sleep(forTimeInterval: 1); let kedua = cari("Komponen").isSelected; let isi2 = (try? String(contentsOfFile: j, encoding: .utf8))?.replacingOccurrences(of: "\n", with: " | ") ?? ""; print("SENTUH \(i) HILANG gelap=\(gelap) jejak=[\(isi)] sentuhan kedua=\(kedua) [\(isi2)]") }
+            else { print("SENTUH \(i) ok gelap=\(gelap) jejak=[\(isi)]") }
+        }
+        print("SENTUH selesai, hilang \(hilang) dari 45")
+    }
 }

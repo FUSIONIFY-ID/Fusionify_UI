@@ -1,152 +1,18 @@
-# FUSIONIFY UI · uji dan bangun komponen native (folder native/). APK, pemasang Windows, dan paket Linux ada di bagian Artifacts.
-name: Native
-
-on:
-  push:
-    branches: [main]
-    paths:
-      - "native/**"
-      - "tokens/fonts-ttf/**"
-      - "mascot/**"
-      - "css/tokens.css"
-      - "ikon/sumber.mjs"
-      - ".github/workflows/native.yml"
-  pull_request:
-    paths:
-      - "native/**"
-      - "tokens/fonts-ttf/**"
-      - "mascot/**"
-      - "css/tokens.css"
-      - "ikon/sumber.mjs"
-      - ".github/workflows/native.yml"
-  workflow_dispatch:
-
-concurrency:
-  group: native-${{ github.ref }}
-  cancel-in-progress: true
-
+name: Sementara
+on: { push: { branches: [fy-uji-sentuh] } }
 jobs:
-  android:
-    name: native (uji dan APK)
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    defaults:
-      run:
-        working-directory: native
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 21
-          cache: gradle
-      - name: Uji komponen dan aplikasi contoh
-        run: ./gradlew jvmTest --no-daemon
-      - name: Bangun APK contoh
-        run: ./gradlew :contoh-android:assembleRelease --no-daemon
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: fusionify-ui-contoh
-          path: |
-            native/contoh-android/build/outputs/apk/release/*.apk
-            native/contoh/build/gambar/*.png
-          if-no-files-found: warn
-
-  # Aplikasinya dibuka dan difoto (--foto). Gagal kalau jendelanya tidak tergambar.
-  desktop:
-    name: desktop (${{ matrix.nama }})
-    runs-on: ${{ matrix.mesin }}
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { nama: windows, mesin: windows-latest, paket: packageMsi }
-          - { nama: linux, mesin: ubuntu-24.04, paket: packageDeb }
-    defaults:
-      run:
-        shell: bash
-        working-directory: native
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 21
-          cache: gradle
-      - name: Bangun aplikasi dan pemasangnya
-        run: ./gradlew :contoh-desktop:createDistributable :contoh-desktop:${{ matrix.paket }} --no-daemon
-      - name: Alat layar tiruan
-        if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y xvfb openbox
-      - name: Buka aplikasinya dan foto
-        run: |
-          mkdir -p hasil && A="contoh-desktop/build/compose/binaries/main/app/FUSIONIFY UI Contoh"
-          if [ "$RUNNER_OS" = Windows ]; then
-            "$A/FUSIONIFY UI Contoh.exe" "--foto=$(cygpath -w "$PWD/hasil/foto-windows.png")"
-            "$A/FUSIONIFY UI Contoh.exe" --layar=1 --gelap "--foto=$(cygpath -w "$PWD/hasil/foto-windows-gelap.png")"
-          else
-            xvfb-run -a -s "-screen 0 1440x900x24" bash -c "openbox & sleep 2; '$A/bin/FUSIONIFY UI Contoh' --foto=$PWD/hasil/foto-linux.png"
-          fi
-          test -s hasil/foto-${{ matrix.nama }}.png
-      - name: Kumpulkan hasil
-        run: |
-          cp contoh-desktop/build/compose/binaries/main/*/*.{msi,deb} hasil/ 2>/dev/null || true
-          cd contoh-desktop/build/compose/binaries/main/app
-          if [ "$RUNNER_OS" = Windows ]; then 7z a -bd "$GITHUB_WORKSPACE/native/hasil/FUSIONIFY-UI-Contoh-windows-tanpa-pasang.zip" "FUSIONIFY UI Contoh" >/dev/null
-          else tar czf "$GITHUB_WORKSPACE/native/hasil/FUSIONIFY-UI-Contoh-linux-tanpa-pasang.tar.gz" "FUSIONIFY UI Contoh"; fi
-          ls -la "$GITHUB_WORKSPACE/native/hasil"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: fusionify-ui-contoh-${{ matrix.nama }}
-          path: native/hasil/
-          if-no-files-found: error
-
-  # Aplikasinya dipakai di simulator (sentuh, ketik, geser, putar), lalu dibangun untuk iPhone asli tanpa tanda tangan.
-  iphone:
-    name: iphone (simulator dan ipa)
+  sentuh:
     runs-on: macos-latest
-    timeout-minutes: 90
-    defaults:
-      run:
-        working-directory: native
+    timeout-minutes: 60
+    defaults: { run: { working-directory: native/contoh-ios } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 21
-          cache: gradle
-      - uses: actions/cache/restore@v4
-        id: konan
-        with:
-          path: ~/.konan
-          key: konan-${{ runner.os }}-${{ hashFiles('native/gradle/libs.versions.toml') }}
-      - name: Pakai aplikasinya di simulator
-        run: ./contoh-ios/uji.sh
-        env:
-          ULANG: 8
-      - uses: actions/cache/save@v4
-        if: always() && steps.konan.outputs.cache-hit != 'true'
-        with:
-          path: ~/.konan
-          key: konan-${{ runner.os }}-${{ hashFiles('native/gradle/libs.versions.toml') }}
-      - name: Bangun untuk iPhone asli (tanpa tanda tangan)
-        if: always()
-        working-directory: native/contoh-ios
-        run: |
-          V=$(sed -n 's/.*"version": "\(.*\)".*/\1/p' ../../package.json | head -1)
-          xcodebuild build -project Contoh.xcodeproj -scheme Contoh -configuration Release -destination 'generic/platform=iOS' -derivedDataPath build/dd MARKETING_VERSION=$V CODE_SIGNING_ALLOWED=NO -quiet
-          mkdir -p build/ipa/Payload && cp -R build/dd/Build/Products/Release-iphoneos/Contoh.app build/ipa/Payload/
-          cd build/ipa && zip -qry ../FUSIONIFY-UI-Contoh-belum-ditandatangani.ipa Payload && ls -la ..
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: fusionify-ui-contoh-iphone
-          path: |
-            native/contoh-ios/build/foto/
-            native/contoh-ios/build/*.log
-            native/contoh-ios/build/*.ipa
-          if-no-files-found: error
+        with: { distribution: temurin, java-version: 21 }
+      - run: |
+          set -o pipefail
+          U=$(xcrun simctl list devices available | grep "iPhone 17e" | tail -1 | grep -oE "[0-9A-F-]{36}")
+          A=(-project Contoh.xcodeproj -scheme Contoh -derivedDataPath build/dd)
+          xcodebuild build-for-testing "${A[@]}" -destination 'generic/platform=iOS Simulator' ARCHS=arm64 -quiet
+          xcrun simctl boot $U; xcrun simctl bootstatus $U -b >/dev/null
+          for k in 1 2; do xcodebuild test-without-building "${A[@]}" -destination "id=$U" -only-testing:Uji/UjiAplikasi/testSentuhBerulang 2>&1 | grep -E "SENTUH|error:|passed|failed" || true; done
