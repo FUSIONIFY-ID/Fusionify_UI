@@ -49,6 +49,7 @@ import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -176,14 +177,14 @@ fun FyUnggah(keadaan: FyUnggahan, label: String, modifier: Modifier = Modifier, 
         Row(Modifier.clearAndSetSemantics { }, Arrangement.spacedBy(7.dp), Alignment.CenterVertically) { FyTeks(label, gaya = g.tebal); Box(Modifier.size(11.dp).fySasaran(sasaran)) }
         if (!keadaan.penuh && !(keadaan.maksBerkas == 1 && keadaan.isi.isNotEmpty())) Column(
             Modifier.fillMaxWidth().clickable(sumber, null, aktif, role = Role.Button, onClick = buka).tangan(aktif).fyFokus(sumber, FySudut.m)
-                .semantics(mergeDescendants = true) { contentDescription = "$label, ${b.pilihBerkas}"; if (salah != null) error(salah) }
+                .semantics(mergeDescendants = true) { contentDescription = "$label, ${b.pilihBerkas}"; stateDescription = batas; if (salah != null) error(salah) }
                 .drawBehind {
                     val r = sudutPx(FySudut.m); drawRoundRect(if (diAtas || ditekan || disorot) w.surface2 else w.surface, cornerRadius = r)
                     if (diAtas) kotakStiker(w.surface2, w.textBlue, FySudut.m, 3.dp) else lubang(if (salah != null) w.danger else w.textBlue, Offset.Zero, size, r.x)
                 }.padding(horizontal = 18.dp, vertical = 20.dp), Arrangement.spacedBy(5.dp), Alignment.CenterHorizontally,
         ) {
             FyIkon(if (FyBerkas.GAMBAR.containsAll(keadaan.jenis) && keadaan.jenis.isNotEmpty()) FyGambar.Gambar else FyGambar.Unggah, ukuran = 32.dp, warna = w.textBlue)
-            FyTeks(if (bisaDiseret) b.seretBerkas else b.pilihBerkas, gaya = g.tebal, warna = w.textBlueDeep, rata = TextAlign.Center); FyTeks(batas, gaya = g.kecil, warna = w.ink2, rata = TextAlign.Center)
+            FyTeks(if (bisaDiseret) b.seretBerkas else b.pilihBerkas, Modifier.clearAndSetSemantics { }, gaya = g.tebal, warna = w.textBlueDeep, rata = TextAlign.Center); FyTeks(batas, Modifier.clearAndSetSemantics { }, gaya = g.kecil, warna = w.ink2, rata = TextAlign.Center)
         }
         PesanKolom(salah, bantuan)
         keadaan.isi.forEach { i -> key(i) { BarisUnggah(i, keadaan, aktif) { keadaan.buang(i); onBuang(i) } } }

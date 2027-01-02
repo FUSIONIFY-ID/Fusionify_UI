@@ -91,7 +91,7 @@ final class UjiAplikasi: XCTestCase {
 
     func testLembarBawah() {
         buka("--layar=1"); let t = cari("Buka lembar bawah")
-        for _ in 0..<6 where !(t.exists && t.isHittable) { app.swipeUp() }
+        gulirKe(t, "Tombol lembar bawah")
         t.tap(); ada(cari("Terapkan"), "Isi lembar"); foto("1-lembar")
         cari("Terapkan").tap(); XCTAssertTrue(cari("Terapkan").waitForNonExistence(timeout: 5))
     }
@@ -115,7 +115,9 @@ final class UjiAplikasi: XCTestCase {
         for _ in 0..<26 {
             diam()
             if e.exists && e.isHittable && e.frame.minY > app.frame.height * 0.12 && e.frame.maxY < app.frame.height * 0.72 { return }
-            let a = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.62)); a.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.42)))
+// Sudah terlewat = balik arah
+            let naik = e.exists && e.frame.minY < app.frame.height * 0.12; let dari = naik ? 0.45 : 0.68, ke = naik ? 0.6 : 0.38
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: dari)).press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: ke)))
         }
         foto("gagal-gulir"); XCTFail("\(ket) tidak ketemu saat digulir\n\(app.debugDescription)")
     }

@@ -119,7 +119,7 @@ if not cari("bukti-uji.txt"):  # dibuka di "Terbaru" yang masih kosong: pindah k
         if cari(n): sentuh(n); time.sleep(2); break
 sentuh("bukti-uji.txt"); ada("bukti-uji.txt"); ada("terunggah", 15, persis=False); foto("unggah-selesai")
 gulirKe("Anggap internetnya putus"); sentuh("Anggap internetnya putus"); sentuh("Foto produk, Pilih file"); time.sleep(4); foto("pemilih-foto")
-f = [n for n in layar() if any(k in (n.get("content-desc") or "") for k in ("Photo taken", "Photo", "Foto", "foto-uji"))] or cari("foto-uji.png")
+f = [n for n in layar() if (n.get("content-desc") or "").startswith(("Photo taken", "Foto diambil"))] or cari("foto-uji.png")
 if not f: gagal("tidak ada foto di pemilih")
 a, b, c, d = map(int, re.findall(r"\d+", f[-1].get("bounds"))); adb("shell", "input", "tap", str((a + c) // 2), str((b + d) // 2)); time.sleep(1.5)
 ada("Internet terputus. Coba lagi.", 15); foto("unggah-gagal"); sentuh("Anggap internetnya putus")
