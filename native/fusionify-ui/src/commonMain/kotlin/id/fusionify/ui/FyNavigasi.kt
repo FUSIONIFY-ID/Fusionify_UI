@@ -30,9 +30,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
@@ -53,13 +53,15 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.geometry.lerp
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -116,12 +118,12 @@ private fun Modifier.pilihan(s: Penanda, i: Int): Modifier = onGloballyPositione
 /** Pilihan pendek yang sejajar (2 sampai 4), atau tab yang bisa digulir kalau [gulir] true. */
 @Composable
 fun FySegmen(pilihan: List<String>, terpilih: Int, onPilih: (Int) -> Unit, modifier: Modifier = Modifier, gulir: Boolean = false) {
-    val w = FyTema.warna; val s = remember { Penanda() }
+    val w = FyTema.warna; val s = remember { Penanda() }; val getar = LocalHapticFeedback.current
     val luar = modifier.drawBehind { kotakStiker(w.surface, w.edge, 99.dp) }.padding(5.dp)
     Row(luar.then(if (gulir) Modifier.horizontalScroll(rememberScrollState()) else Modifier).penanda(s, terpilih, 99.dp).selectableGroup()) {
         pilihan.forEachIndexed { i, teks ->
             val sumber = remember { MutableInteractionSource() }
-            Box((if (gulir) Modifier else Modifier.weight(1f)).pilihan(s, i).selectable(i == terpilih, sumber, null, role = Role.Tab) { onPilih(i) }.tangan().fyFokus(sumber, 99.dp)
+            Box((if (gulir) Modifier else Modifier.weight(1f)).pilihan(s, i).selectable(i == terpilih, sumber, null, role = Role.Tab) { if (i != terpilih) getar.performHapticFeedback(HapticFeedbackType.SegmentTick); onPilih(i) }.tangan().fyFokus(sumber, 99.dp)
                 .defaultMinSize(minHeight = 46.dp).padding(horizontal = 14.dp), Alignment.Center) {
                 FyTeks(teks, gaya = FyTema.teks.kecil.copy(fontWeight = FyTema.teks.tebal.fontWeight), warna = if (i == terpilih) w.onDark else w.ink, rata = TextAlign.Center, maksBaris = 1)
             }

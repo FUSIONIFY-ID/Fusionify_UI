@@ -1,0 +1,72 @@
+import XCTest
+
+/// Membuka aplikasinya di simulator dan memakainya seperti orang: menyentuh, mengetik, menggeser, memutar layar.
+/// Foto disimpan ke folder FOTO (diisi lewat TEST_RUNNER_FOTO) kalau ada.
+final class UjiAplikasi: XCTestCase {
+    let app = XCUIApplication()
+
+    override func setUp() { continueAfterFailure = false; XCUIDevice.shared.orientation = .portrait }
+
+    private func buka(_ arg: String...) { app.launchArguments = arg; app.launch() }
+
+    private func cari(_ teks: String) -> XCUIElement {
+        app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", teks)).firstMatch
+    }
+
+    private func berisi(_ teks: String) -> XCUIElement {
+        app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@ OR value CONTAINS %@", teks, teks)).firstMatch
+    }
+
+    private func ada(_ e: XCUIElement, _ ket: String, _ detik: TimeInterval = 15) {
+        if !e.waitForExistence(timeout: detik) { foto("gagal"); XCTFail("\(ket) tidak ada\n\(app.debugDescription)") }
+    }
+
+    private func foto(_ nama: String) {
+        Thread.sleep(forTimeInterval: 0.8)
+        let s = XCUIScreen.main.screenshot()
+        let l = XCTAttachment(screenshot: s); l.name = nama; l.lifetime = .keepAlways; add(l)
+        if let f = ProcessInfo.processInfo.environment["FOTO"] { try? s.pngRepresentation.write(to: URL(fileURLWithPath: f).appendingPathComponent(nama + ".png")) }
+    }
+
+    func testSemuaLayar() {
+        buka()
+        for (i, n) in ["Pesanan", "Komponen", "Ikon", "Formulir", "Setelan"].enumerated() {
+            ada(cari(n), "Menu \(n)"); cari(n).tap(); foto("\(i)-\(n.lowercased())-terang")
+        }
+    }
+
+    func testGelap() {
+        buka("--layar=0", "--gelap"); ada(berisi("Kopi susu"), "Pesanan"); foto("0-pesanan-gelap")
+        cari("Komponen").tap(); foto("1-komponen-gelap")
+    }
+
+    func testMengisiFormulir() {
+        buka("--layar=3"); ada(cari("Daftar"), "Tombol Daftar"); cari("Daftar").tap()
+        ada(berisi("Nama wajib diisi"), "Pesan nama kosong"); foto("3-formulir-salah")
+        let k = app.textFields.allElementsBoundByIndex + app.textViews.allElementsBoundByIndex
+        XCTAssertGreaterThanOrEqual(k.count, 1, app.debugDescription)
+        k[0].tap(); ada(app.keyboards.firstMatch, "Papan ketik"); app.typeText("Rina Amelia"); foto("3-formulir-mengetik")
+        app.typeText("\n"); app.typeText("rina@contoh.id\n"); app.typeText("rahasia123\n")
+        ada(berisi("Contoh pendaftaran berhasil"), "Layar selesai"); foto("3-formulir-selesai")
+    }
+
+    func testBuangLaluTempelLagi() {
+        buka(); let kopi = berisi("Kopi susu"); ada(kopi, "Baris kopi")
+        let mulai = kopi.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5))
+        mulai.press(forDuration: 0.05, thenDragTo: mulai.withOffset(CGVector(dx: 230, dy: 0)))
+        ada(cari("Tempel lagi"), "Tempel lagi"); foto("0-pesanan-dilepas")
+        cari("Tempel lagi").tap(); ada(berisi("Kopi susu"), "Kopi kembali")
+    }
+
+    func testLembarBawah() {
+        buka("--layar=1"); let t = cari("Buka lembar bawah")
+        for _ in 0..<6 where !(t.exists && t.isHittable) { app.swipeUp() }
+        t.tap(); ada(cari("Terapkan"), "Isi lembar"); foto("1-lembar")
+        cari("Terapkan").tap(); XCTAssertTrue(cari("Terapkan").waitForNonExistence(timeout: 5))
+    }
+
+    func testMendatar() {
+        buka(); ada(berisi("Kopi susu"), "Pesanan"); XCUIDevice.shared.orientation = .landscapeLeft; Thread.sleep(forTimeInterval: 1.5)
+        foto("0-pesanan-mendatar"); XCTAssertTrue(cari("Setelan").isHittable || app.frame.height < 500)
+    }
+}

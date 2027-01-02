@@ -104,6 +104,6 @@ fun FyTema(
     )
 }
 
-/** Pengaturan "hapus animasi" di Android, "efek animasi" di Windows, dan "animasi" di GNOME. */
+/** Pengaturan "hapus animasi" di Android, "efek animasi" di Windows, "animasi" di GNOME, dan "Kurangi Gerakan" di iPhone. */
 @Composable
 internal expect fun perangkatMintaDiam(): Boolean

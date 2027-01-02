@@ -11,6 +11,7 @@ import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.isAltPressed
 import androidx.compose.ui.input.key.isCtrlPressed
+import androidx.compose.ui.input.key.isMetaPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
 import id.fusionify.ui.*
@@ -24,9 +25,9 @@ class KendaliContoh(awal: Int = 0, temaAwal: Int = 0, diamAwal: Boolean = false)
     var palet by mutableStateOf(false)
     internal val pesanan = DaftarPesanan()
 
-    /** Ctrl K = palet, Ctrl 1 sampai 5 = pindah layar, Ctrl N = pesanan baru. */
+    /** Ctrl (atau Cmd di iPad) K = palet, Ctrl 1 sampai 5 = pindah layar, Ctrl N = pesanan baru. */
     fun tombol(e: KeyEvent): Boolean {
-        if (e.type != KeyEventType.KeyDown || !e.isCtrlPressed || e.isAltPressed) return false
+        if (e.type != KeyEventType.KeyDown || !(e.isCtrlPressed || e.isMetaPressed) || e.isAltPressed) return false
         val angka = listOf(Key.One, Key.Two, Key.Three, Key.Four, Key.Five).indexOf(e.key)
         when { angka >= 0 -> { palet = false; layar = angka }; e.key == Key.K -> palet = !palet; e.key == Key.N -> baru(); else -> return false }
         return true
