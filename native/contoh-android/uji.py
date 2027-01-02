@@ -61,6 +61,9 @@ def tertutup():
         time.sleep(0.3)
     return False
 
+# Peluncur bawaan emulator kadang macet dan kotak pesannya menutupi aplikasi. Kotaknya disembunyikan; macet atau berhentinya aplikasi kita tetap diperiksa lewat log di akhir.
+adb("shell", "settings", "put", "global", "hide_error_dialogs", "1"); adb("logcat", "-c")
+for n in cari("Wait"): a, b, c, d = map(int, re.findall(r"\d+", n.get("bounds"))); adb("shell", "input", "tap", str((a + c) // 2), str((b + d) // 2)); time.sleep(1)
 print(adb("install", "-r", APK).strip()); adb("shell", "pm", "clear", PAKET); buka(); foto("0-pesanan")
 
 print("== tombol kembali di tujuan pertama")
@@ -103,4 +106,4 @@ print("== keluar akun")
 sentuh("Setelan")
 sentuh("Keluar dari akun"); ada("Keluar dari akun ini?"); foto("keluar-akun"); kembali(); hilang("Keluar dari akun ini?"); ada("Keluar dari akun")
 sentuh("Keluar dari akun"); sentuh("Keluar"); ada("Kamu sudah keluar"); foto("pamit"); sentuh("Masuk lagi"); ada("2 dari 6 selesai")
-g = adb("logcat", "-d", "-s", "AndroidRuntime:E"); harus("FATAL" not in g, "tidak pernah berhenti tiba-tiba"); print("SEMUA LOLOS")
+g = adb("logcat", "-d", "-s", "AndroidRuntime:E"); harus("FATAL" not in g, "tidak pernah berhenti tiba-tiba"); harus(f"ANR in {PAKET}" not in adb("logcat", "-d", "-s", "ActivityManager:E"), "tidak pernah macet"); print("SEMUA LOLOS")
