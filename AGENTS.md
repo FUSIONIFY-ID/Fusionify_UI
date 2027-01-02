@@ -184,6 +184,8 @@ Layar baru memasang `data-hidup` di `<html>`. Produk lama boleh menyusul; tanpa 
 - Aplikasi yang isinya HTML (PWA, Capacitor, WebView): mulai dari `templates/app-mobile.html`, tempel `snippets/pwa-head.html`, pakai `initApp()` (bukan `initFusionify`).
 - **Aplikasi Android baru: pakai `native/fusionify-ui` (Compose)**, jangan membangun ulang komponennya sendiri. Aturan dan contoh di `native/README.md`.
 - Tanggal, rentang, jam, pilihan panjang, dan kode OTP di aplikasi memakai `FyPilihTanggal`, `FyPilihRentang`, `FyPilihJam`, `FyPilihCari`, `FyKodeOtp`. Jangan memakai pemilih bawaan Android atau iOS, dan simpan nilainya sebagai `iso`.
+- Grafik di aplikasi memakai `FyGrafikBatang`, `FyGrafikGaris`, `FyGrafikSegel`, `FyKpi`. Data yang belum ada diisi `null`, bukan 0. Angka contoh wajib didampingi `FyLabelContoh`.
+- Unggah file memakai `FyUnggah`. Laporkan kemajuan asli, jangan dibuat-buat, dan periksa ulang jenis serta ukuran file di server.
 - Setiap `verticalScroll`, `horizontalScroll`, `LazyColumn`, dan `LazyVerticalGrid` di aplikasi memakai `flingBehavior = fyLuncur()`. Tanpa itu, di iPhone ketukan pertama setelah menggulir sering tertelan.
 - **Aplikasi Windows atau Linux baru: pakai pustaka yang sama** dengan `FyJendela { FyTema { FyBingkaiJendela(...) { ... } } }`. Wajib punya palet perintah (`FyPalet`, Ctrl K) yang memuat semua menu dan aksi utama, dan setiap aksi di menu klik kanan juga harus punya tombol yang kelihatan. Aturan tampilan: DESIGN.md "Aplikasi desktop".
 - **Aplikasi iPhone atau iPad baru: pakai pustaka yang sama**, mulai dari `native/contoh-ios`. Panggil `FyTemaPerangkat(gelap)` di akar aplikasi. Jangan membuat ulang layarnya di SwiftUI.

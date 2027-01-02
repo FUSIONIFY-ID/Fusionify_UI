@@ -677,6 +677,18 @@ Uji: `KomponenTest.kt` (komponen), `AplikasiTest.kt` (alur aplikasi contoh, huru
 | `contoh-ios/` | Proyek Xcode, `Aplikasi/ContohApp.swift`, `Uji/UjiAplikasi.swift` (uji sentuh), `uji.sh` |
 | `FyTombol.kt`, `FyIsian.kt`, `FyNavigasi.kt`, `FyLepas.kt` | Getaran lewat `LocalHapticFeedback` |
 
+### Tambahan 1.30.0: grafik dan unggah di aplikasi
+
+| File | Isi |
+| --- | --- |
+| `commonMain/FyGrafik.kt` | `Bidang` (bacaan, sumbu, sentuhan, papan ketik, pembaca layar) dipakai batang dan garis; `FyGrafikSegel`; `FyKpi` |
+| `commonMain/FyAngka.kt` | Penulisan angka, `garisSkala` (sumbu bulat yang memuat nol), `persenPas` (jumlahnya selalu 100) |
+| `commonMain/FyUnggah.kt` | `FyUnggahan` (daftar, pemeriksaan, antrean dua sekaligus), `FyUnggah` |
+| `FyUnggah.android.kt`, `.ios.kt`, `.jvm.kt` | Pemilih file dan foto tiap sistem, seret file (desktop), `gambarKecil` |
+| `jvmTest/GrafikUnggahTest.kt`, `GambarGrafik.kt` | Uji dan foto ke `build/gambar` |
+
+Warna porsi: biru, `warnFill`, `blueLight`, lalu abu untuk "Lainnya". Sudah diuji untuk buta warna (jarak terkecil 25, batas aman 8). Warna keempat dari token yang ada tidak lolos, jadi jangan ditambah.
+
 ### Tambahan 1.29.0: tanggal, pilihan, dan kode di aplikasi
 
 | File | Isi |

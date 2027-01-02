@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.30.0 · 3 Januari 2027
+
+**Grafik dan unggah file untuk aplikasi** (Android, iPhone, iPad, Windows, Linux).
+
+- **Angka dibaca di atas grafik**, bukan di kotak kecil yang tertutup jari. Sentuh, geser, arahkan tetikus, atau pakai tombol panah. Pembaca layar juga bisa menelusuri tiap datanya.
+- `FyGrafikBatang` dan `FyGrafikGaris`: data yang belum ada digambar sebagai tempat kosong, tidak pernah sebagai nol. `FyPembanding` (mis. minggu lalu) digambar sebagai bekas bergaris putus-putus.
+- `FyGrafikSegel`: porsi dari keseluruhan berbentuk segel. Sudutnya persis sesuai nilainya, persennya selalu berjumlah 100, dan lebih dari empat bagian digabung jadi "Lainnya" supaya warnanya tetap bisa dibedakan.
+- `FyKpi`: kartu angka dengan perubahan dan garis tren kecil. Angkanya mengecil sendiri kalau kartunya sempit.
+- `FyUnggah`: pilih file atau foto, di Windows dan Linux juga bisa diseret dari folder. Segel menghitung kemajuan kirim; yang gagal bisa dicoba lagi satu per satu, yang dihapus langsung batal dikirim.
+- Di HP, unggahan khusus gambar membuka galeri foto tanpa meminta izin apa pun. Foto iPhone (HEIC) otomatis jadi JPEG.
+- Penulisan angka Indonesia dan Inggris: `angka`, `ringkas` (1,2jt), `rupiah`, `ukuranBerkas`.
+
 ## 1.29.0 · 2 Januari 2027
 
 **Tanggal, jam, pilihan, dan kode OTP untuk aplikasi** (Android, iPhone, iPad, Windows, Linux).

@@ -112,7 +112,7 @@ final class UjiAplikasi: XCTestCase {
     /// Gulir sampai tampil, tunggu sampai terlihat diam (kurang dari 1 titik dalam 0,3 detik). Setelah itu satu ketukan harus cukup: layar yang diam-diam masih meluncur akan menelannya.
     private func gulirKe(_ e: XCUIElement, _ ket: String) {
         func diam() { for _ in 0..<20 { let y = e.exists ? e.frame.minY : 0; Thread.sleep(forTimeInterval: 0.3); if e.exists && abs(e.frame.minY - y) < 1 { return } } }
-        for _ in 0..<14 {
+        for _ in 0..<26 {
             diam()
             if e.exists && e.isHittable && e.frame.minY > app.frame.height * 0.12 && e.frame.maxY < app.frame.height * 0.72 { return }
             let a = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.62)); a.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.42)))
@@ -136,6 +136,19 @@ final class UjiAplikasi: XCTestCase {
         app.typeText("123456"); let pesan = cari("Kodenya belum cocok. Coba cek lagi."); ada(pesan, "Pesan kode salah"); foto("1-kode-salah")
         XCTAssertLessThan(pesan.frame.maxY, app.keyboards.firstMatch.frame.minY, "pesan galat tertutup papan ketik")
         app.typeText("482913"); ada(berisi("Kode diterima"), "Kode diterima"); foto("1-kode-benar")
+    }
+
+    func testGrafikDanUnggah() {
+        buka("--layar=1"); let g = berisi("Pesanan per hari: Senin"); gulirKe(cari("Data contoh"), "Bagian grafik"); foto("1-grafik-kpi")
+        ada(g, "Grafik batang"); app.swipeUp(); Thread.sleep(forTimeInterval: 1.5); foto("1-grafik")
+        // Pemilih dokumen terbuka dan bisa dibatalkan
+        let file = cari("Bukti dan dokumen, Pilih file"); gulirKe(file, "Unggah file"); file.tap(); Thread.sleep(forTimeInterval: 4); foto("1-pemilih-file")
+        let batal = app.buttons.matching(NSPredicate(format: "label IN {'Cancel', 'Batal', 'Close', 'Tutup'}")).firstMatch; ada(batal, "Tombol batal di pemilih file"); batal.tap(); ada(file, "Kembali dari pemilih file")
+        // Foto dari galeri bawaan simulator
+        let foto1 = cari("Foto produk, Pilih file"); gulirKe(foto1, "Unggah foto"); foto1.tap()
+        let gambar = app.images.matching(NSPredicate(format: "label CONTAINS 'Photo' OR label CONTAINS 'Foto' OR identifier == 'PXGGridLayout-Info'")).firstMatch
+        ada(gambar, "Foto di galeri", 30); Thread.sleep(forTimeInterval: 2); foto("1-galeri"); gambar.tap()
+        ada(berisi("terunggah"), "Foto terunggah", 30); foto("1-unggah")
     }
 
     func testMendatar() {

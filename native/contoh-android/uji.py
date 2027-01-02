@@ -43,7 +43,7 @@ def hilang(t, detik=10):
 def sentuh(t):
     a, b, c, d = map(int, re.findall(r"\d+", ada(t).get("bounds"))); adb("shell", "input", "tap", str((a + c) // 2), str((b + d) // 2)); time.sleep(0.7)
 
-def gulirKe(t, kali=14):
+def gulirKe(t, kali=26):
     """Gulir ke bawah sampai elemennya tampil dan tidak tertutup bar bawah."""
     l, h = map(int, re.findall(r"(\d+)x(\d+)", adb("shell", "wm", "size"))[-1])
     for _ in range(kali):
@@ -67,6 +67,8 @@ def tertutup():
 # Peluncur bawaan emulator kadang macet dan kotak pesannya menutupi aplikasi. Kotaknya disembunyikan; macet atau berhentinya aplikasi kita tetap diperiksa lewat log di akhir.
 adb("shell", "settings", "put", "global", "hide_error_dialogs", "1"); adb("logcat", "-c")
 for n in cari("Wait"): a, b, c, d = map(int, re.findall(r"\d+", n.get("bounds"))); adb("shell", "input", "tap", str((a + c) // 2), str((b + d) // 2)); time.sleep(1)
+Path("/tmp/bukti-uji.txt").write_text("bukti contoh\n" * 200); adb("push", "/tmp/bukti-uji.txt", "/sdcard/Download/bukti-uji.txt")
+adb("push", str(Path(__file__).resolve().parents[2] / "brand/app-icons/icon-512.png"), "/sdcard/Pictures/foto-uji.png"); adb("shell", "content", "call", "--uri", "content://media", "--method", "scan_volume", "--arg", "external_primary"); time.sleep(2)
 print(adb("install", "-r", APK).strip()); adb("shell", "pm", "clear", PAKET); buka(); foto("0-pesanan")
 
 print("== tombol kembali di tujuan pertama")
@@ -104,6 +106,25 @@ print("== kode verifikasi")
 K = "Kode dari SMS, 6 digit"; gulirKe(K); sentuh(K); adb("shell", "input", "text", "123456"); ada("Kodenya belum cocok. Coba cek lagi."); foto("kode-salah")
 sentuh(K); adb("shell", "input", "text", "482913"); ada("Kode diterima", 4); foto("kode-benar"); hilang("Kodenya belum cocok. Coba cek lagi."); time.sleep(0.8)  # papan ketik menutup sendiri setelah kodenya benar
 if not cari("Setelan"): gagal("bar bawah tidak kembali setelah papan ketik ditutup")
+
+print("== grafik")
+gulirKe("Data contoh"); foto("grafik-kpi"); adb("shell", "input", "swipe", "540", "1500", "540", "500", "600"); time.sleep(1); foto("grafik")
+
+print("== unggah file")
+gulirKe("Bukti dan dokumen, Pilih file"); sentuh("Bukti dan dokumen, Pilih file"); time.sleep(3); foto("pemilih-file")
+if not cari("bukti-uji.txt"):  # dibuka di "Terbaru" yang masih kosong: pindah ke Download
+    for n in ("Show roots", "Tampilkan root"):
+        if cari(n): sentuh(n); time.sleep(1); break
+    for n in ("Downloads", "Download"):
+        if cari(n): sentuh(n); time.sleep(2); break
+sentuh("bukti-uji.txt"); ada("bukti-uji.txt"); ada("terunggah", 15, persis=False); foto("unggah-selesai")
+gulirKe("Anggap internetnya putus"); sentuh("Anggap internetnya putus"); sentuh("Foto produk, Pilih file"); time.sleep(4); foto("pemilih-foto")
+f = [n for n in layar() if any(k in (n.get("content-desc") or "") for k in ("Photo taken", "Photo", "Foto", "foto-uji"))] or cari("foto-uji.png")
+if not f: gagal("tidak ada foto di pemilih")
+a, b, c, d = map(int, re.findall(r"\d+", f[-1].get("bounds"))); adb("shell", "input", "tap", str((a + c) // 2), str((b + d) // 2)); time.sleep(1.5)
+ada("Internet terputus. Coba lagi.", 15); foto("unggah-gagal"); sentuh("Anggap internetnya putus")
+n = [x for x in layar() if (x.get("content-desc") or "").startswith("Coba lagi: ")]; harus(bool(n), "ada tombol coba lagi"); sentuh(n[0].get("content-desc")); hilang("Internet terputus. Coba lagi."); time.sleep(3); foto("unggah-diulang")
+harus(len(cari("terunggah", persis=False)) >= 1, "foto terunggah setelah dicoba lagi")
 
 print("== keluar akun")
 sentuh("Setelan")

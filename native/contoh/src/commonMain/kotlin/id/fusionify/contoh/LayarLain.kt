@@ -40,6 +40,8 @@ import id.fusionify.ui.*
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
+private val HARI = "Senin Selasa Rabu Kamis Jumat Sabtu Minggu".split(' ')
+private val UANG = listOf(320.0, 410.0, 280.0, 365.0, 520.0, 610.0, 450.0, 390.0, 480.0, 555.0).map { it * 1000 }
 private val KOTA = listOf(
     "Jawa Barat" to "Bogor Depok Bekasi Bandung Cimahi Cirebon Sukabumi Tasikmalaya Banjar", "Banten" to "Tangerang Serang Cilegon", "Jawa Tengah" to "Semarang Surakarta Magelang Pekalongan Salatiga Tegal",
     "Jawa Timur" to "Surabaya Malang Batu Blitar Kediri Madiun Mojokerto Pasuruan Probolinggo", "Sumatera Utara" to "Medan Binjai Padangsidimpuan Sibolga", "Sulawesi Selatan" to "Makassar Palopo Parepare",
@@ -55,7 +57,7 @@ internal fun LayarKomponen() {
     var tab by rememberSaveable { mutableIntStateOf(0) }; var a by rememberSaveable { mutableStateOf(true) }; var b by rememberSaveable { mutableStateOf(false) }
     var c1 by rememberSaveable { mutableStateOf(true) }; var c2 by rememberSaveable { mutableStateOf(false) }; var saring by rememberSaveable { mutableIntStateOf(0) }
     var lembar by remember { mutableStateOf(false) }; var dialog by remember { mutableStateOf(false) }; var maju by rememberSaveable { mutableFloatStateOf(0.58f) }
-    val papan = LocalFocusManager.current
+    val papan = LocalFocusManager.current; var putus by rememberSaveable { mutableStateOf(false) }
     var tanggal by remember { mutableStateOf<FyTanggal?>(null) }; var rentang by remember { mutableStateOf<FyRentang?>(null) }; var jam by remember { mutableStateOf<FyWaktu?>(null) }
     var kota by rememberSaveable { mutableStateOf<String?>(null) }; var kode by rememberSaveable { mutableStateOf("") }; var salah by remember { mutableStateOf<String?>(null) }
     LayarGulir("Komponen", "Coba sentuh semuanya. Yang melayang bisa ditekan, yang rata sedang dipakai.") {
@@ -83,6 +85,22 @@ internal fun LayarKomponen() {
         Bagian("Kode verifikasi") {
             FyKodeOtp(kode, { kode = it; salah = null }, "Kode dari SMS", onLengkap = { if (it == "123456") { salah = "Kodenya belum cocok. Coba cek lagi."; kode = "" } else { papan.clearFocus(); snackbar.tampil("Kode diterima") } }, galat = salah, bantuan = "Contoh: 123456 dianggap salah, yang lain diterima.")
             FyKirimUlang({ snackbar.tampil("Ini contoh, tidak ada SMS yang dikirim") })
+        }
+        Bagian("Grafik") {
+            FyLabelContoh(); val bhs = FyTema.bahasa
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                FyKpi("Pemasukan", bhs.rupiah(3_840_000.0, pendek = true), Modifier.weight(1f), FyGambar.Dompet, 12.4, "dari minggu lalu", tren = UANG, utama = true)
+                FyKpi("Dibatalkan", "3", Modifier.weight(1f), FyGambar.Keranjang, -25.0, "dari minggu lalu", naikItuBaik = false, tren = listOf(4.0, 2.0, 3.0, 1.0, 0.0))
+            }
+            FyKartu { FyGrafikBatang("Pesanan per hari", listOf(4.0, 7.0, 5.0, 8.0, 11.0, null, null).mapIndexed { i, v -> FyNilai(HARI[i].take(3), v, HARI[i]) }, Modifier.padding(16.dp), FyPembanding("Minggu lalu", listOf(5.0, 4.0, 6.0, 6.0, 9.0, 12.0, 8.0)), tulis = { "${bhs.angka(it)} pesanan" }) }
+            FyKartu { FyGrafikGaris("Pemasukan per hari", UANG.mapIndexed { i, v -> FyNilai("${i + 1}", v, "${i + 1} Januari") }, Modifier.padding(16.dp), tulis = { bhs.rupiah(it) }) }
+            FyKartu { FyGrafikSegel("Porsi penjualan", listOf(FyBagian("Kopi susu", 46.0), FyBagian("Roti bakar", 27.0), FyBagian("Teh tarik", 18.0), FyBagian("Donat", 6.0), FyBagian("Air mineral", 3.0)), Modifier.padding(16.dp)) }
+        }
+        Bagian("Unggah file") {
+            val kirim: suspend (FyBerkas, (Float) -> Unit) -> Unit = { _, m -> for (i in 1..24) { delay(90); m(i / 24f); if (putus && i == 14) throw FyGagalUnggah("Internet terputus. Coba lagi.") } }
+            FyUnggah(rememberFyUnggahan(setOf("pdf", "jpg", "png", "webp", "txt"), maksBerkas = 3, onUnggah = kirim), "Bukti dan dokumen", bantuan = "Ini contoh, tidak ada file yang benar-benar dikirim.")
+            FyUnggah(rememberFyUnggahan(FyBerkas.GAMBAR, maksMb = 10.0, onUnggah = kirim), "Foto produk")
+            FyCentang(putus, { putus = it }, "Anggap internetnya putus")
         }
         Bagian("Status dan hitungan") {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { FyChip("Aktif", FyStatus.Aktif); FyChip("Beta", FyStatus.Beta); FyChip("Dalam pengembangan", FyStatus.Dikembangkan); FyChip("Direncanakan", FyStatus.Direncanakan); FyChip("Layanan berakhir", FyStatus.Berakhir) }
