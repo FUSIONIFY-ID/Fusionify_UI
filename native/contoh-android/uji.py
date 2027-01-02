@@ -20,10 +20,8 @@ def layar():
 
 def cari(t, persis=True): return [n for n in layar() for v in (n.get("text"), n.get("content-desc")) if v and (v == t if persis else t in v)]
 def terpilih(t):
-    """Compose menaruh nama di simpul anak dan tanda terpilih di induknya, jadi induk setinggi satu baris ikut dilihat."""
-    def k(n): return list(map(int, re.findall(r"-?\d+", n.get("bounds"))))
-    s = layar(); nama = [k(n) for n in s if t in (n.get("text"), n.get("content-desc"))]; tanda = [k(n) for n in s if "true" in (n.get("selected"), n.get("checked"))]
-    return any(i[0] <= a[0] and i[1] <= a[1] and i[2] >= a[2] and i[3] >= a[3] and i[3] - i[1] < 220 for a in nama for i in tanda)
+    """Compose menaruh nama di simpul anak dan tanda terpilih di induknya, jadi yang dicari: simpul bertanda yang isinya memuat nama itu."""
+    return any("true" in (n.get("selected"), n.get("checked")) and any(t in (c.get("text"), c.get("content-desc")) for c in n.iter()) for n in layar())
 def foto(n): (FOTO / f"{n}.png").write_bytes(adb("exec-out", "screencap", "-p", biner=True))
 def gagal(p): foto("gagal"); print("GAGAL:", p, [n.attrib for n in layar() if "true" in (n.get("selected"), n.get("checked"))][:6], [n.get("text") or n.get("content-desc") for n in layar() if n.get("text") or n.get("content-desc")]); sys.exit(1)
 
