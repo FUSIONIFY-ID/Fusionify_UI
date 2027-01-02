@@ -4,10 +4,11 @@ import XCTest
 /// Foto disimpan ke folder FOTO (diisi lewat TEST_RUNNER_FOTO) kalau ada.
 final class UjiAplikasi: XCTestCase {
     let app = XCUIApplication()
+    let jejak = NSTemporaryDirectory() + "jejak.txt"
 
     override func setUp() { continueAfterFailure = false; XCUIDevice.shared.orientation = .portrait }
 
-    private func buka(_ arg: String...) { app.launchArguments = arg; app.launch() }
+    private func buka(_ arg: String...) { app.launchArguments = arg; app.launchEnvironment["JEJAK"] = jejak; app.launch() }
 
     private func cari(_ teks: String) -> XCUIElement {
         app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", teks)).firstMatch
@@ -21,15 +22,23 @@ final class UjiAplikasi: XCTestCase {
         if !e.waitForExistence(timeout: detik) { foto("gagal"); XCTFail("\(ket) tidak ada\n\(app.debugDescription)") }
     }
 
-    /// Sentuh menu, lalu pastikan menunya benar-benar terpilih. Lamanya dicatat; lebih dari 10 detik berarti sentuhannya hilang.
+    /// Sentuh menu, lalu pastikan menunya benar-benar terpilih.
+    /// Kalau iOS sudah mengirim sentuhannya tapi aplikasinya diam, uji gagal. Kalau simulatornya tidak pernah mengirim, disentuh sekali lagi.
     private func pindah(_ menu: String) {
-        ada(cari(menu), "Menu \(menu)"); let t0 = Date(); cari(menu).tap(); let t1 = Date()
-        while !cari(menu).isSelected {
-            if Date().timeIntervalSince(t1) > 10 { foto("gagal-pindah"); XCTFail("sentuhan ke \(menu) hilang\n\(app.debugDescription)"); return }
-            Thread.sleep(forTimeInterval: 0.1)
+        ada(cari(menu), "Menu \(menu)")
+        for kali in 1...2 {
+            let dulu = sampai(); cari(menu).tap(); let t = Date()
+            while Date().timeIntervalSince(t) < 10 {
+                if cari(menu).isSelected { print(String(format: "PINDAH %@ %.2f detik", menu, Date().timeIntervalSince(t))); return }
+                Thread.sleep(forTimeInterval: 0.1)
+            }
+            if sampai() > dulu || kali == 2 { foto("gagal-pindah"); XCTFail("\(menu) disentuh tapi tidak terpilih. Sentuhan yang sampai: \(sampai() - dulu)\n\(app.debugDescription)"); return }
+            print("PINDAH \(menu): simulator tidak mengirim sentuhannya, diulang")
         }
-        print(String(format: "PINDAH %@ %.2f detik setelah disentuh (sentuhannya sendiri %.2f)", menu, Date().timeIntervalSince(t1), t1.timeIntervalSince(t0)))
     }
+
+    /// Banyaknya sentuhan yang benar-benar diterima aplikasi dari iOS (dicatat Jejak di ContohApp.swift)
+    private func sampai() -> Int { ((try? String(contentsOfFile: jejak, encoding: .utf8)) ?? "").components(separatedBy: "turun ").count - 1 }
 
     /// Ketik, lalu pastikan tulisannya benar-benar masuk. Kalau tidak, tekan satu tombol di layar supaya ketahuan yang macet simulatornya atau aplikasinya.
     private func ketik(_ teks: String, _ kolom: XCUIElement) {

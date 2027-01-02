@@ -108,7 +108,7 @@ jobs:
   iphone:
     name: iphone (simulator dan ipa)
     runs-on: macos-latest
-    timeout-minutes: 90
+    timeout-minutes: 75
     defaults:
       run:
         working-directory: native
@@ -126,8 +126,6 @@ jobs:
           key: konan-${{ runner.os }}-${{ hashFiles('native/gradle/libs.versions.toml') }}
       - name: Pakai aplikasinya di simulator
         run: ./contoh-ios/uji.sh
-        env:
-          ULANG: 8
       - uses: actions/cache/save@v4
         if: always() && steps.konan.outputs.cache-hit != 'true'
         with:
